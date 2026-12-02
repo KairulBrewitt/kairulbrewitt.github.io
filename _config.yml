@@ -1,0 +1,3 @@
+# GitHub Pages: keep the marketing department's source off the public site.
+exclude:
+  - marketing-department

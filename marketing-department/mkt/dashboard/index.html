@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing Department</title>
+<style>
+:root {
+  --bg: #0a0a0a;
+  --panel: #141414;
+  --panel-2: #1b1b1b;
+  --line: #2a2a2a;
+  --text: #f4f1ea;
+  --muted: #9a958c;
+  --amber: #f5b400;
+  --amber-dim: rgba(245, 180, 0, .14);
+  --green: #2fbf71;
+  --green-dim: rgba(47, 191, 113, .15);
+  --red: #ff6b5e;
+  --blue: #5b8cff;
+  --card: #fbfaf7;
+  --card-text: #141414;
+  --research: #f5b400;
+  --write: #ff8a3d;
+  --create: #ff5c7a;
+  --publish: #9b8cff;
+  --track: #33c8a0;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+}
+button { font: inherit; cursor: pointer; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px 64px; }
+header.top {
+  position: sticky; top: 0; z-index: 5; background: rgba(10,10,10,.92); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.top-inner { max-width: 1240px; margin: 0 auto; padding: 14px 16px 10px; }
+.title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+.kicker { font-weight: 800; letter-spacing: .14em; font-size: 12px; text-transform: uppercase; }
+.biz { color: var(--muted); font-size: 13px; }
+.badge { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .08em; padding: 3px 7px;
+  border-radius: 6px; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); text-transform: uppercase; }
+.badge.sample { background: var(--amber); color: #111; border-color: var(--amber); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 5px 12px; font-size: 12px; }
+.ghost:hover { color: var(--text); border-color: #444; }
+
+/* stepper */
+.stepper { display: grid; grid-template-columns: repeat(5, 1fr); position: relative; margin-top: 12px; }
+.stepper::before { content: ""; position: absolute; left: 10%; right: 10%; top: 9px; height: 2px; background: var(--amber); opacity: .85; }
+.step { display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; text-align: center; }
+.step .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px rgba(245,180,0,.18); }
+.step .name { font-size: 12px; font-weight: 700; }
+.step .stat { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+h2 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin: 0; font-weight: 800; }
+.pill { display: inline-flex; align-items: center; gap: 6px; background: var(--amber); color: #111; font-weight: 800;
+  font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 34px 0 12px; flex-wrap: wrap; }
+.section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g-brief { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.empty { color: var(--muted); font-size: 14px; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
+
+/* morning brief */
+.brief { background: var(--card); color: var(--card-text); border-radius: 18px; padding: 22px 22px 16px; }
+.brief-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.brief h3 { font-size: 24px; margin: 0; letter-spacing: -.01em; }
+.brief .when { font-size: 12px; color: #6d6a64; display: flex; gap: 8px; align-items: center; }
+.brief .when .badge { background: #eee9de; color: #6d6a64; border-color: #e2dccf; }
+.brief-item { display: grid; grid-template-columns: 12px 1fr; gap: 10px; margin-top: 18px; }
+.brief-item .b { width: 10px; height: 10px; border-radius: 50%; margin-top: 6px; }
+.brief-item strong { display: block; font-size: 15px; }
+.brief-item span { font-size: 15px; color: #33312d; }
+.brief-foot { text-align: center; color: #8b877f; font-size: 12px; margin-top: 22px; }
+
+/* approval desk */
+.slack { background: #1a1d21; border: 1px solid #2c2f33; border-radius: var(--radius); overflow: hidden; min-width: 0; }
+.slack-bar { background: #3f0e40; padding: 10px 14px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.slack-bar .hash { opacity: .8; }
+.msg { display: grid; grid-template-columns: 36px 1fr; gap: 10px; padding: 14px; border-top: 1px solid #2c2f33; }
+.msg:first-of-type { border-top: 0; }
+.avatar { width: 36px; height: 36px; border-radius: 8px; background: var(--amber); color: #111; font-weight: 900; display: grid; place-items: center; font-size: 13px; }
+.msg .who { font-weight: 800; }
+.msg .who .app { font-size: 9px; background: #2c2f33; color: #bbb; padding: 1px 4px; border-radius: 3px; margin-left: 4px; vertical-align: 2px; }
+.msg .who time { color: #9a9a9a; font-weight: 400; font-size: 12px; margin-left: 6px; }
+.msg .text { margin-top: 2px; }
+.thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 8px; }
+.thumb { aspect-ratio: 9/14; border-radius: 6px; overflow: hidden; background: #222; position: relative; }
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb.ph { background: linear-gradient(160deg, #3a2a05, #111 55%, #1d2b3f); }
+.thumb.ph:nth-child(2) { background: linear-gradient(200deg, #0f2c4a, #0a0a0a 60%, #3a2a05); }
+.thumb.ph:nth-child(3) { background: linear-gradient(160deg, #1d1d1d, #3a3a3a 50%, #0a0a0a); }
+.thumb.ph:nth-child(4) { background: linear-gradient(200deg, #2a2a1a, #4a3b12 45%, #111); }
+.thumb.ph span { position: absolute; left: 6px; bottom: 6px; right: 6px; font-size: 10px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px #000; }
+.meta-line { color: #a8a8a8; font-size: 12px; }
+.caption-preview { border-left: 3px solid #444; padding-left: 10px; color: #cfcfcf; font-size: 13px; margin: 8px 0; white-space: pre-wrap; max-height: 5.8em; overflow: hidden; }
+.actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.btn { border-radius: 6px; padding: 7px 14px; font-weight: 800; font-size: 13px; border: 1px solid #555; background: transparent; color: #eee; }
+.btn.primary { background: #007a5a; border-color: #007a5a; color: #fff; }
+.btn.primary:hover { background: #148567; }
+.btn:disabled { opacity: .5; cursor: default; }
+.state { font-size: 12px; margin-top: 8px; color: var(--amber); }
+.state.ok { color: var(--green); }
+.human-note { display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: #121416; border-top: 1px solid #2c2f33; font-size: 12px; color: #a8a8a8; }
+.human-note b { color: var(--green); }
+
+/* tracker */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 10px; border-bottom: 1px solid #1f1f1f; vertical-align: middle; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .calls { color: var(--amber); font-weight: 900; font-size: 17px; }
+td .rev { color: var(--green); font-weight: 800; }
+.win { font-size: 10px; font-weight: 900; background: var(--amber); color: #111; border-radius: 4px; padding: 2px 5px; margin-left: 6px; letter-spacing: .05em; }
+.table-wrap { overflow-x: auto; }
+.post-title { font-weight: 700; }
+.post-sub { color: var(--muted); font-size: 12px; }
+
+.attrib { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+.attrib .box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 14px; text-align: center; }
+.attrib .box .lbl { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.attrib .box .val { font-size: 30px; font-weight: 900; letter-spacing: -.02em; }
+.attrib .box.rev { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset, 0 0 40px rgba(245,180,0,.12); }
+.attrib .box.rev .val { color: var(--green); }
+.attrib .arrow { color: var(--amber); text-align: center; font-size: 22px; line-height: 1.2; }
+
+/* loop + queue */
+.loop svg { width: 100%; height: auto; display: block; }
+.queue { list-style: none; margin: 0; padding: 0; }
+.queue li { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 10px 0; border-bottom: 1px solid #1f1f1f; }
+.queue li:last-child { border-bottom: 0; }
+.src { font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); white-space: nowrap; align-self: start; }
+.src.feedback { background: var(--green-dim); color: var(--green); border-color: rgba(47,191,113,.4); }
+.added { background: var(--green); color: #06140c; font-weight: 900; border-radius: 999px; padding: 6px 12px; font-size: 13px; display: inline-block; }
+
+/* channels */
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; align-items: start; }
+.chan-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+.chan-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #1f1f1f; font-weight: 700; font-size: 14px; }
+.chan-row:last-child { border-bottom: 0; }
+.status { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+.status.posted { background: var(--green); color: #06140c; }
+.status.failed { background: var(--red); color: #1a0503; }
+.status.skipped, .status.queued { background: var(--panel-2); color: var(--muted); border: 1px solid var(--line); }
+
+/* research & comments */
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 9px 0; border-bottom: 1px solid #1f1f1f; display: flex; justify-content: space-between; gap: 10px; }
+.list li:last-child { border-bottom: 0; }
+.quote { font-weight: 700; }
+.growth { color: var(--amber); font-weight: 800; white-space: nowrap; font-size: 13px; }
+.comment { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid #1f1f1f; }
+.comment:last-child { border-bottom: 0; }
+.cav { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); display: grid; place-items: center; font-weight: 900; font-size: 12px; }
+.reply { margin-top: 6px; display: grid; grid-template-columns: 24px 1fr; gap: 8px; }
+.reply .cav { width: 24px; height: 24px; background: var(--amber); color: #111; font-size: 10px; }
+.kw { font-size: 10px; background: var(--amber-dim); color: var(--amber); padding: 1px 6px; border-radius: 4px; font-weight: 800; margin-left: 6px; }
+
+/* agent map */
+.map-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+.map svg { width: 100%; height: auto; display: block; }
+.map text { font-family: inherit; }
+.node { cursor: pointer; }
+.node circle { transition: r .15s; }
+.node:hover circle, .node.sel circle { r: 15; }
+.agent-detail h3 { margin: 6px 0 4px; font-size: 20px; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.legend i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.agent-list { columns: 2; column-gap: 18px; margin-top: 14px; font-size: 13px; }
+.agent-list div { break-inside: avoid; padding: 3px 0; color: var(--muted); cursor: pointer; }
+.agent-list div:hover, .agent-list div.sel { color: var(--text); }
+.agent-list b { display: block; margin-top: 8px; color: var(--text); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+.events { font-size: 13px; }
+.events li { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
+.err { background: #2a0f0d; border: 1px solid #5a1c17; color: #ffb4ab; padding: 12px; border-radius: 10px; margin-top: 16px; }
+
+@media (max-width: 900px) {
+  .g2, .g-brief, .map-wrap { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .step .stat { display: none; }
+  .brief h3 { font-size: 21px; }
+  .agent-list { columns: 1; }
+  .events li { grid-template-columns: 1fr; gap: 0; }
+  td, th { padding: 8px 6px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="title-row">
+      <div>
+        <div class="kicker">The one-person marketing department</div>
+        <div class="biz" id="biz"></div>
+      </div>
+      <div class="top-actions">
+        <span class="badge sample" id="sample" hidden>Sample data</span>
+        <span class="small muted" id="updated"></span>
+        <button class="ghost" id="refresh">Refresh</button>
+      </div>
+    </div>
+    <div class="stepper" id="stepper"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="error"></div>
+
+  <div class="section-head"><span class="pill">Morning brief</span><p>One page. Everything else runs itself.</p></div>
+  <div class="grid g-brief">
+    <div class="brief" id="brief"></div>
+    <div class="slack">
+      <div class="slack-bar"><span class="hash">#</span>content-approvals <span class="badge" style="margin-left:auto">Human-in-the-loop</span></div>
+      <div id="approvals"></div>
+      <div class="human-note">Nothing goes live until you tap approve. <b id="approved-pct"></b></div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="pill">Post tracker</span><p>Which exact posts drove booked calls and revenue.</p></div>
+  <div class="grid g-brief">
+    <div class="panel" id="attrib"></div>
+    <div class="panel table-wrap"><table id="tracker"></table></div>
+  </div>
+
+  <div class="section-head"><span class="pill">Closed feedback loop</span><p>Top 10% feed back into next week's content queue.</p></div>
+  <div class="grid g2">
+    <div class="panel loop" id="loop"></div>
+    <div class="panel"><div id="queue-head" style="margin-bottom:6px"></div><ul class="queue" id="queue"></ul></div>
+  </div>
+
+  <div class="section-head"><span class="pill">Posts everywhere</span><p>One approval, every channel.</p></div>
+  <div class="board" id="board"></div>
+
+  <div class="section-head"><span class="pill">Research</span><p>Trends in your niche and what your buyers ask.</p></div>
+  <div class="grid g2">
+    <div class="panel"><h2 style="margin-bottom:8px">Trend spotter</h2><ul class="list" id="trends"></ul></div>
+    <div class="panel"><h2 style="margin-bottom:8px">Buyer question miner</h2><ul class="list" id="questions"></ul></div>
+  </div>
+
+  <div class="section-head"><span class="pill">Brand voice</span><p>Comments in your voice, and the keyword DM.</p></div>
+  <div class="grid g2">
+    <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px"><h2>Comments</h2><button class="btn primary" id="approve-replies" hidden>Approve replies</button></div><div id="comments"></div></div>
+    <div class="panel"><h2 style="margin-bottom:8px">This week's drafts</h2><ul class="list" id="drafts"></ul></div>
+  </div>
+
+  <div class="section-head"><span class="pill">System map</span><p id="map-sub">36 agents, orchestrated by Claude Code.</p></div>
+  <div class="panel map-wrap">
+    <div class="map" id="map"></div>
+    <div>
+      <div class="agent-detail" id="agent-detail"></div>
+      <div class="legend" id="legend"></div>
+      <div class="agent-list" id="agent-list"></div>
+    </div>
+  </div>
+
+  <div class="section-head"><span class="pill">Activity</span><p>What the agents did, newest first.</p></div>
+  <div class="panel"><ul class="list events" id="events"></ul></div>
+</main>
+
+<script>
+const TOKEN = "__MKT_TOKEN__";
+const PHASES = ["Research", "Write", "Create", "Publish", "Track"];
+const PHASE_COLOR = { Research: "var(--research)", Write: "var(--write)", Create: "var(--create)", Publish: "var(--publish)", Track: "var(--track)" };
+const CHANNEL_NAME = { instagram: "Instagram Reels", tiktok: "TikTok", youtube: "YouTube Shorts", linkedin: "LinkedIn", x: "X", email: "Email" };
+let S = null, selectedAgent = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const n = (v) => Number(v || 0).toLocaleString();
+const money = (c, cur = "usd") => { const sym = { usd: "$", aud: "A$", eur: "€", gbp: "£" }[String(cur).toLowerCase()] || "$"; return sym + Math.round((c || 0) / 100).toLocaleString(); };
+const short = (c) => { const v = (c || 0) / 100; if (v < 1000) return "$" + Math.round(v); return "$" + (v / 1000).toFixed(v >= 100000 ? 0 : 1).replace(/\.0$/, "") + "k"; };
+const ago = (iso) => { if (!iso) return ""; const s = (Date.now() - new Date(iso)) / 1000; if (s < 90) return "just now"; if (s < 3600) return Math.round(s / 60) + "m ago"; if (s < 86400) return Math.round(s / 3600) + "h ago"; return Math.round(s / 86400) + "d ago"; };
+
+async function api(path, opts = {}) {
+  const r = await fetch(path, { ...opts, headers: { "X-MKT-Token": TOKEN, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.error || r.statusText);
+  return body;
+}
+
+async function load() {
+  try {
+    S = await api("/api/state");
+    $("error").innerHTML = "";
+    render();
+  } catch (e) {
+    $("error").innerHTML = `<div class="err">Couldn't load the dashboard data: ${esc(e.message)}</div>`;
+  }
+}
+
+function render() {
+  $("biz").textContent = S.business || "Configure config/business.json";
+  $("sample").hidden = !S.demo;
+  $("updated").textContent = "Updated " + new Date(S.generated_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  renderStepper(); renderBrief(); renderApprovals(); renderTracker(); renderLoop(); renderQueue();
+  renderBoard(); renderResearch(); renderComments(); renderDrafts(); renderMap(); renderEvents();
+}
+
+function renderStepper() {
+  const p = S.pipeline;
+  const stats = {
+    Research: `${n(p.research.signals)} signals`,
+    Write: `${n(p.write.ready)} drafts ready`,
+    Create: `${n(p.create.videos)} videos · ${n(p.create.voiceovers)} VO`,
+    Publish: `${n(p.publish.pending)} awaiting you`,
+    Track: `${n(p.track.calls_7d)} calls · ${short(p.track.revenue_7d)}`,
+  };
+  $("stepper").innerHTML = PHASES.map((ph) => `<div class="step"><span class="dot"></span><span class="name">${ph}</span><span class="stat">${esc(stats[ph])}</span></div>`).join("");
+}
+
+function renderBrief() {
+  const b = S.brief;
+  const worked = b.what_worked ? esc(b.what_worked.line) : "No attributed calls or sales in the last 7 days yet";
+  $("brief").innerHTML = `
+    <div class="brief-head"><h3>Morning brief</h3><div class="when">${esc(b.date)} · ${esc(b.time)} ${S.demo ? '<span class="badge">Sample</span>' : ""}</div></div>
+    <div class="brief-item"><i class="b" style="background:#2fbf71"></i><div><strong>What worked</strong><span>${worked}</span></div></div>
+    <div class="brief-item"><i class="b" style="background:#5b8cff"></i><div><strong>What's booked</strong><span>${esc(b.whats_booked.line)}</span></div></div>
+    <div class="brief-item"><i class="b" style="background:#f5b400"></i><div><strong>What's next</strong><span>${esc(b.whats_next.line)}</span></div></div>
+    <div class="brief-foot">1 page · everything else runs itself</div>`;
+}
+
+function thumbsHTML(pkg) {
+  if (pkg.video) return `<div class="thumbs" style="grid-template-columns:1fr 3fr"><div class="thumb"><video src="${esc(pkg.video)}" muted playsinline preload="metadata" controls></video></div><div></div></div>`;
+  if (pkg.thumbs && pkg.thumbs.length) return `<div class="thumbs">${pkg.thumbs.slice(0, 4).map((t) => `<div class="thumb"><img src="${esc(t)}" alt=""></div>`).join("")}</div>`;
+  if (pkg.kind !== "reel") return "";
+  return `<div class="thumbs">${["Hook", "Beat", "Proof", "CTA"].map((l) => `<div class="thumb ph"><span>${l}</span></div>`).join("")}</div>`;
+}
+
+function captionOf(pkg) {
+  const c = pkg.captions || {};
+  const first = c.instagram || c.linkedin || c.tiktok || c.x || (c.youtube && (c.youtube.description || c.youtube.title));
+  if (first) return typeof first === "string" ? first : JSON.stringify(first);
+  if (pkg.email) return "Subject: " + (pkg.email.subject || "");
+  return "";
+}
+
+function renderApprovals() {
+  const list = S.approvals;
+  const total = S.pipeline.publish.posted_7d;
+  $("approved-pct").textContent = total ? `${n(total)} posts this week · 100% human approved` : "100% human approved";
+  if (!list.length) { $("approvals").innerHTML = `<div class="msg"><div class="avatar">AI</div><div><div class="who">Marketing Agent<span class="app">APP</span></div><div class="text muted">Nothing waiting on you right now.</div></div></div>`; return; }
+  $("approvals").innerHTML = list.map((p) => {
+    const waiting = p.status === "pending_approval";
+    const state = waiting ? "" : `<div class="state">✏️ Edit requested${p.edit_notes ? ": " + esc(p.edit_notes.split("\n").pop()) : ""}. The revision agent is on it.</div>`;
+    return `<div class="msg" data-id="${p.id}"><div class="avatar">AI</div><div style="min-width:0">
+      <div class="who">Marketing Agent<span class="app">APP</span><time>${esc(p.label)}</time></div>
+      <div class="text"><b>Draft #${p.id} ready:</b> “${esc(p.title)}”</div>
+      ${thumbsHTML(p)}
+      <div class="meta-line">${esc(p.summary)} · ${p.channels.map((c) => esc(CHANNEL_NAME[c] || c)).join(", ")}</div>
+      ${captionOf(p) ? `<div class="caption-preview">${esc(captionOf(p))}</div>` : ""}
+      ${waiting ? `<div class="actions"><button class="btn primary" data-approve="${p.id}">Approve &amp; publish</button><button class="btn" data-edit="${p.id}">Edit</button></div>` : state}
+    </div></div>`;
+  }).join("");
+}
+
+function renderTracker() {
+  const rows = S.report;
+  const winners = new Set(S.winners);
+  const top = rows.slice().sort((a, b) => b.revenue_cents - a.revenue_cents || b.booked_calls - a.booked_calls)[0];
+  if (top && (top.booked_calls || top.revenue_cents)) {
+    $("attrib").innerHTML = `<h2 style="margin-bottom:12px">Direct revenue attribution</h2>
+      <div class="attrib">
+        <div class="box"><div class="lbl">Post</div><div class="val">${esc(top.label)}</div><div class="small muted">${esc(top.title)}</div></div>
+        <div class="arrow">↓</div>
+        <div class="box"><div class="lbl">Booked calls</div><div class="val">${n(top.booked_calls)}</div></div>
+        <div class="arrow">↓</div>
+        <div class="box rev"><div class="lbl">Revenue</div><div class="val">${money(top.revenue_cents, top.currency)}</div></div>
+      </div>`;
+  } else {
+    $("attrib").innerHTML = `<h2 style="margin-bottom:12px">Direct revenue attribution</h2><div class="empty">Once a tracked link books a call or a payment link sells, the post that caused it shows here.</div>`;
+  }
+  if (!rows.length) { $("tracker").innerHTML = `<tr><td class="empty">No published posts yet. Metrics appear after the first approval goes out.</td></tr>`; return; }
+  $("tracker").innerHTML = `<thead><tr><th>Post</th><th class="num">Views</th><th class="num">Saves</th><th class="num">Booked calls</th><th class="num">Revenue</th></tr></thead><tbody>` +
+    rows.slice(0, 12).map((r) => `<tr><td><div class="post-title">${esc(r.label)}${winners.has(r.package_id) ? '<span class="win">TOP 10%</span>' : ""}</div><div class="post-sub">“${esc(r.title)}” · ${Object.keys(r.channels).length} channel${Object.keys(r.channels).length === 1 ? "" : "s"}</div></td>
+      <td class="num">${n(r.views)}</td><td class="num">${n(r.saves)}</td><td class="num"><span class="calls">${n(r.booked_calls)}</span></td><td class="num"><span class="rev">${r.revenue_cents ? money(r.revenue_cents, r.currency) : "–"}</span></td></tr>`).join("") + "</tbody>";
+}
+
+function renderLoop() {
+  const pts = [["Winners", 0], ["Next week's queue", 72], ["New drafts", 144], ["Posts", 216], ["Calls", 288]];
+  const R = 120, cx = 200, cy = 170;
+  const nodes = pts.map(([label, deg]) => {
+    const a = (deg - 90) * Math.PI / 180, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+    const w = label.length * 7.2 + 22;
+    return `<g><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="15" fill="#1b1b1b" stroke="${label === "Next week's queue" ? "#f5b400" : "#333"}"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#f4f1ea" font-size="12.5" font-weight="700">${label}</text></g>`;
+  }).join("");
+  const added = S.queue.filter((q) => q.source === "feedback").length;
+  $("loop").innerHTML = `<svg viewBox="0 0 400 340" role="img" aria-label="Closed feedback loop">
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#f5b400" stroke-width="3" stroke-dasharray="600 160" opacity=".9"/>
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#f5b400" stroke-width="10" opacity=".07"/>
+    <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="#f4f1ea" font-size="17" font-weight="800">Top 10%</text>
+    <text x="${cx}" y="${cy + 22}" text-anchor="middle" fill="#f5b400" font-size="24" font-weight="900" font-style="italic">feeds back</text>
+    ${nodes}
+    <text x="${cx}" y="328" text-anchor="middle" fill="#9a958c" font-size="12">${added ? `+${added} ideas from winners in next week's queue` : "Winners turn into next week's ideas"}</text>
+  </svg>`;
+}
+
+function renderQueue() {
+  const q = S.queue;
+  const added = q.filter((i) => i.source === "feedback").length;
+  $("queue-head").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h2>Content queue</h2>${added ? `<span class="added">+ ${added} ideas added to next week</span>` : ""}</div>`;
+  if (!q.length) { $("queue").innerHTML = `<li><span class="muted">The queue is empty. Run /research or /track.</span></li>`; return; }
+  $("queue").innerHTML = q.slice(0, 10).map((i) => `<li><div><div class="quote">${esc(i.title)}</div><div class="post-sub">${esc(i.week || "")}${i.parent_package_id ? ` · from #${i.parent_package_id}` : ""} · score ${Math.round(i.score || 0)}</div></div><span class="src ${i.source === "feedback" ? "feedback" : ""}">${esc(i.source === "feedback" ? "Feedback loop" : i.source)}</span></li>`).join("");
+}
+
+function renderBoard() {
+  const list = S.recent;
+  if (!list.length) { $("board").innerHTML = `<div class="empty" style="grid-column:1/-1">Approved posts show here with their status on every channel.</div>`; return; }
+  $("board").innerHTML = list.map((p) => `<div class="chan-card"><div class="post-title">${esc(p.label)}</div><div class="post-sub" style="margin-bottom:8px">“${esc(p.title)}”${p.approved_by ? ` · approved by ${esc(p.approved_by)}` : ""}</div>
+    ${p.board.map((b) => `<div class="chan-row"><span>${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(CHANNEL_NAME[b.channel] || b.channel)}</a>` : esc(CHANNEL_NAME[b.channel] || b.channel)}</span><span class="status ${esc(b.status)}">${b.status === "posted" ? "Posted ✓" : esc(b.status)}</span></div>`).join("")}</div>`).join("");
+}
+
+function renderResearch() {
+  const t = S.research.trend || [], q = S.research.question || [];
+  const growth = (r) => (r.meta && (r.meta.growth || r.meta.traffic)) || "";
+  $("trends").innerHTML = t.length ? t.map((r) => `<li><span>${esc(r.text)}</span><span class="growth">${esc(growth(r))}</span></li>`).join("") : `<li><span class="muted">Run /research to pull this week's rising searches.</span></li>`;
+  $("questions").innerHTML = q.length ? q.map((r) => `<li><span class="quote">“${esc(r.text)}”</span><span class="src">${esc((r.source || "").replace("_", " "))}</span></li>`).join("") : `<li><span class="muted">Questions from comments and DMs appear here.</span></li>`;
+}
+
+function renderComments() {
+  const drafted = S.comments.drafted, pending = S.comments.pending;
+  $("approve-replies").hidden = !drafted.length;
+  const item = (c) => `<div class="comment"><div class="cav">${esc((c.author || "?")[0].toUpperCase())}</div><div style="min-width:0">
+    <div><b>${esc(c.author || "someone")}</b> ${esc(c.text)}${c.keyword ? `<span class="kw">${esc(c.keyword)}</span>` : ""}</div>
+    ${c.reply_text ? `<div class="reply"><div class="cav">Me</div><div><span class="muted small">Draft reply · voice match</span><br>${esc(c.reply_text)}</div></div>` : ""}
+    ${c.dm_sent_at ? `<div class="small" style="color:var(--green);margin-top:4px">✓ Sent the ${esc(S.keyword)} DM ${ago(c.dm_sent_at)}</div>` : ""}
+  </div></div>`;
+  const all = drafted.concat(pending.filter((p) => !drafted.find((d) => d.id === p.id)));
+  $("comments").innerHTML = (all.length ? all.slice(0, 8).map(item).join("") : `<div class="empty">No new comments.</div>`) +
+    `<div class="small muted" style="margin-top:8px">${n(S.comments.dms_7d)} keyword DMs sent in the last 7 days · comment “${esc(S.keyword)}” gets the lead magnet</div>`;
+}
+
+function renderDrafts() {
+  const d = S.drafts;
+  const label = { short_form_script: "Short-form script", linkedin_post: "LinkedIn post", newsletter: "Newsletter", hook_set: "Hooks", caption_set: "Captions", x_post: "X post", shot_list: "Shot list" };
+  const counts = S.pipeline.write.counts;
+  const head = `<li><span><b>${n(S.pipeline.write.ready)} drafts ready</b> <span class="muted small">· ${n(counts.short_form_script)} scripts · ${n(counts.linkedin_post)} LinkedIn · ${n(counts.newsletter)} newsletter</span></span><span class="small muted">${d.some((x) => x.notion_page_id) ? "in Notion" : ""}</span></li>`;
+  $("drafts").innerHTML = head + (d.length ? d.filter((x) => ["short_form_script", "linkedin_post", "newsletter"].includes(x.kind)).slice(0, 10).map((x) => `<li><span>${esc(x.title)}<br><span class="post-sub">${esc(label[x.kind] || x.kind)}</span></span><span class="src">${esc(x.status.replace("_", " "))}</span></li>`).join("") : `<li class="muted">Run /write to draft the week.</li>`);
+}
+
+function renderMap() {
+  const agents = S.agents;
+  $("map-sub").textContent = `${agents.length} agents, orchestrated by Claude Code.`;
+  const R = 255, PR = 120, total = agents.length;
+  const gap = 0.6; // fraction of a slot left empty between phases
+  const byPhase = PHASES.map((p) => agents.filter((a) => a.phase === p));
+  const slots = total + gap * PHASES.length;
+  let cursor = gap / 2, pos = [], phasePos = [];
+  byPhase.forEach((list, pi) => {
+    const start = cursor;
+    list.forEach((a) => { pos.push({ a, t: cursor + 0.5 }); cursor += 1; });
+    phasePos.push({ phase: PHASES[pi], t: (start + cursor) / 2 });
+    cursor += gap;
+  });
+  const ang = (t) => (t / slots) * 2 * Math.PI - Math.PI / 2;
+  let lines = "", nodes = "", labels = "", hubs = "";
+  phasePos.forEach(({ phase, t }) => {
+    const a = ang(t), x = PR * Math.cos(a), y = PR * Math.sin(a);
+    lines += `<line x1="0" y1="0" x2="${x}" y2="${y}" stroke="${PHASE_COLOR[phase]}" stroke-width="2" opacity=".55"/>`;
+    hubs += `<g><circle cx="${x}" cy="${y}" r="34" fill="#141414" stroke="${PHASE_COLOR[phase]}" stroke-width="2.5"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#f4f1ea" font-size="15" font-weight="800">${phase}</text></g>`;
+    pos.filter((p) => p.a.phase === phase).forEach((p) => {
+      const b = ang(p.t);
+      lines += `<line x1="${x}" y1="${y}" x2="${R * Math.cos(b)}" y2="${R * Math.sin(b)}" stroke="${PHASE_COLOR[phase]}" stroke-width="1" opacity=".28"/>`;
+    });
+  });
+  pos.forEach(({ a, t }) => {
+    const b = ang(t), x = R * Math.cos(b), y = R * Math.sin(b);
+    const deg = b * 180 / Math.PI, left = Math.cos(b) < 0;
+    const lx = (R + 22) * Math.cos(b), ly = (R + 22) * Math.sin(b);
+    nodes += `<g class="node ${selectedAgent === a.name ? "sel" : ""}" data-agent="${esc(a.name)}"><circle cx="${x}" cy="${y}" r="11" fill="${PHASE_COLOR[a.phase]}"/><title>${esc(a.name)}</title></g>`;
+    labels += `<text x="${lx}" y="${ly}" fill="${selectedAgent === a.name ? "#fff" : "#b5b0a6"}" font-size="17" dominant-baseline="middle" text-anchor="${left ? "end" : "start"}" transform="rotate(${left ? deg + 180 : deg} ${lx} ${ly})" class="node" data-agent="${esc(a.name)}">${esc(a.name)}</text>`;
+  });
+  $("map").innerHTML = `<svg viewBox="-520 -520 1040 1040" role="img" aria-label="Architecture map of ${total} agents around Claude Code">
+    <circle r="${R}" fill="none" stroke="#2a2a2a" stroke-dasharray="2 6"/>
+    ${lines}${hubs}
+    <circle r="70" fill="#120e02" stroke="#f5b400" stroke-width="3"/>
+    <circle r="86" fill="none" stroke="#f5b400" stroke-width="10" opacity=".08"/>
+    <g fill="#f5b400" transform="translate(0 -16)">${Array.from({ length: 12 }, (_, i) => `<rect x="-2.5" y="-21" width="5" height="16" rx="2.5" transform="rotate(${i * 30})"/>`).join("")}</g>
+    <text y="30" text-anchor="middle" fill="#f4f1ea" font-size="18" font-weight="800">Claude Code</text>
+    ${nodes}${labels}
+  </svg>`;
+  $("legend").innerHTML = PHASES.map((p) => `<span><i style="background:${PHASE_COLOR[p]}"></i>${p} · ${byPhase[PHASES.indexOf(p)].length}</span>`).join("");
+  $("agent-list").innerHTML = byPhase.map((list, i) => `<b>${PHASES[i]}</b>` + list.map((a) => `<div data-agent="${esc(a.name)}" class="${selectedAgent === a.name ? "sel" : ""}">${esc(a.name)}</div>`).join("")).join("");
+  showAgent(selectedAgent || (agents.find((a) => a.name === "approval-desk") || agents[0] || {}).name);
+}
+
+function showAgent(name) {
+  const a = S.agents.find((x) => x.name === name);
+  if (!a) { $("agent-detail").innerHTML = `<div class="empty">No agents found in .claude/agents.</div>`; return; }
+  $("agent-detail").innerHTML = `<span class="pill" style="background:${PHASE_COLOR[a.phase]}">${esc(a.phase)} · step ${a.order}</span><h3>${esc(a.name)}</h3><div class="small muted">model: ${esc(a.model)}</div><p style="margin:10px 0 0">${esc(a.description)}</p>`;
+}
+
+function renderEvents() {
+  const ev = S.events;
+  $("events").innerHTML = ev.length ? ev.map((e) => `<li><span class="muted small">${esc(ago(e.at))}</span><span><b>${esc(e.actor)}</b> ${esc(e.action)} <span class="muted">${esc(e.ref || "")}</span></span></li>`).join("") : `<li class="muted">Nothing yet.</li>`;
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-approve],[data-edit],[data-agent],#refresh,#approve-replies");
+  if (!t) return;
+  if (t.id === "refresh") return load();
+  if (t.dataset.agent) { selectedAgent = t.dataset.agent; renderMap(); return; }
+  try {
+    if (t.id === "approve-replies") {
+      t.disabled = true;
+      await api("/api/replies/approve", { method: "POST", body: JSON.stringify({ ids: S.comments.drafted.map((c) => c.id) }) });
+    } else if (t.dataset.approve) {
+      t.disabled = true;
+      await api(`/api/packages/${t.dataset.approve}/approve`, { method: "POST", body: "{}" });
+    } else if (t.dataset.edit) {
+      const note = prompt("What should change?");
+      if (note === null) return;
+      await api(`/api/packages/${t.dataset.edit}/edit`, { method: "POST", body: JSON.stringify({ note }) });
+    }
+    await load();
+  } catch (err) {
+    alert(err.message);
+    t.disabled = false;
+  }
+});
+
+load();
+setInterval(() => { if (!document.hidden) load(); }, 30000);
+</script>
+</body>
+</html>

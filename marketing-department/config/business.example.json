@@ -1,0 +1,30 @@
+{
+  "business_name": "Your Studio",
+  "niche": "AI automation for solo founders and small agencies",
+  "niche_terms": ["claude code", "ai marketing automation", "ai agents for business"],
+  "geo": "US",
+  "language": "en",
+  "timezone": "UTC",
+  "icp": "Solo founders and 1-5 person agencies doing $10k-$100k/month who post content to win clients but have no time to make it.",
+  "offer": {
+    "name": "Done-with-you AI marketing setup",
+    "booking_url": "https://cal.com/your-handle/discovery-call",
+    "payment_url": "https://buy.stripe.com/your-payment-link"
+  },
+  "lead_magnet": {
+    "keyword": "LOOP",
+    "name": "The 36-agent architecture map",
+    "url": "https://your-site.com/map",
+    "dm_template": "Here you go, {name}! {magnet}: {link}"
+  },
+  "content_mix": {"short_form_script": 3, "linkedin_post": 5, "newsletter": 1},
+  "channels": {"instagram": true, "tiktok": true, "youtube": true, "linkedin": true, "x": true, "email": true},
+  "posting_times": {"instagram": "11:30", "tiktok": "18:00", "youtube": "15:00", "linkedin": "08:30", "x": "12:00", "email": "07:00"},
+  "competitors": {"youtube_channel_ids": []},
+  "news_feeds": [],
+  "score_weights": {"revenue_usd": 1.0, "booked_call": 250, "save": 2, "share": 3, "comment": 1, "like": 0.2, "view": 0.002},
+  "winners": {"top_fraction": 0.1, "lookback_days": 28, "min_age_hours": 48},
+  "booked_call_pattern": "(discovery|intro|strategy|sales|booking|consult)",
+  "engage": {"auto_reply": false, "auto_dm": true},
+  "approval": {"minutes_per_item": 0.7}
+}
