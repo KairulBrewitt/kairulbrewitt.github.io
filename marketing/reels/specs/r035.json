@@ -105,5 +105,15 @@
     "japantravel",
     "travelplanning",
     "itinerary"
-  ]
+  ],
+  "render": {
+    "hash": "703983ab89",
+    "at": "2026-12-02T21:01:21.424Z",
+    "seconds": 13.45,
+    "fps": 30,
+    "bytes": 2505813,
+    "file": "out/reels/r035.mp4",
+    "cover": "out/reels/r035.jpg",
+    "coverAt": 3.06
+  }
 }

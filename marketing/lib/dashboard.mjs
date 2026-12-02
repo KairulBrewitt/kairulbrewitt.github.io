@@ -153,8 +153,9 @@ export async function buildDashboard({ demo = false } = {}) {
 
 /**
  * out/hub/: the same page as a shareable bundle (a claude.ai Artifact or any
- * static host). Data sits beside the page as JSON, videos are re-encoded to
- * 720p so all of them fit, and there is a switch to the simulated preview.
+ * static host). Data sits beside the page as JSON, videos are re-encoded at
+ * 1080x1920 with a lighter setting so all of them fit, and there is a switch
+ * to the simulated preview.
  */
 export async function buildHub() {
   const dir = join(P.out, 'hub')
@@ -166,7 +167,8 @@ export async function buildHub() {
     if (r.thumb && !existsSync(join(dir, r.thumb))) writeFileSync(join(dir, r.thumb), readFileSync(join(P.out, r.thumb)))
     const src = join(P.reelsOut, `${r.id}.mp4`), dst = join(dir, 'reels', `${r.id}.mp4`)
     if (r.video && (!existsSync(dst) || statSync(dst).mtimeMs < statSync(src).mtimeMs)) {
-      spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '27', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst])
+      // full 1080x1920, lighter encode: still post ready (Instagram re-encodes anyway), and all 100 fit
+      spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', src, '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', dst])
     }
   }
   // the viewer wraps the page in its own document: keep only title, styles and body

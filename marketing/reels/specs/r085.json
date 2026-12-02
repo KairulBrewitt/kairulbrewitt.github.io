@@ -118,5 +118,15 @@
     "japanitinerary",
     "japantravel",
     "kyoto"
-  ]
+  ],
+  "render": {
+    "hash": "6d9af36b4d",
+    "at": "2026-12-02T21:30:49.761Z",
+    "seconds": 15.6,
+    "fps": 30,
+    "bytes": 3848058,
+    "file": "out/reels/r085.mp4",
+    "cover": "out/reels/r085.jpg",
+    "coverAt": 2.98
+  }
 }

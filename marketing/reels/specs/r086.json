@@ -107,5 +107,15 @@
     "japantrip",
     "travelplanning",
     "traveltips"
-  ]
+  ],
+  "render": {
+    "hash": "217dd6411b",
+    "at": "2026-12-02T21:31:27.258Z",
+    "seconds": 15.35,
+    "fps": 30,
+    "bytes": 3109297,
+    "file": "out/reels/r086.mp4",
+    "cover": "out/reels/r086.jpg",
+    "coverAt": 2.76
+  }
 }

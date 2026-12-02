@@ -105,5 +105,15 @@
     "budgettravel",
     "yen",
     "travelplanning"
-  ]
+  ],
+  "render": {
+    "hash": "fa65e6374c",
+    "at": "2026-12-02T21:36:15.844Z",
+    "seconds": 16.1,
+    "fps": 30,
+    "bytes": 2899502,
+    "file": "out/reels/r094.mp4",
+    "cover": "out/reels/r094.jpg",
+    "coverAt": 2.76
+  }
 }

@@ -113,5 +113,15 @@
     "travelplanning",
     "itinerary",
     "traveltips"
-  ]
+  ],
+  "render": {
+    "hash": "ef8a11ec5e",
+    "at": "2026-12-02T21:23:23.432Z",
+    "seconds": 14.85,
+    "fps": 30,
+    "bytes": 2698824,
+    "file": "out/reels/r073.mp4",
+    "cover": "out/reels/r073.jpg",
+    "coverAt": 2.13
+  }
 }

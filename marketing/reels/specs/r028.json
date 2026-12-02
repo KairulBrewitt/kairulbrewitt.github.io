@@ -111,5 +111,15 @@
     "itinerary",
     "spreadsheet",
     "japantrip"
-  ]
+  ],
+  "render": {
+    "hash": "ea9e09c586",
+    "at": "2026-12-02T20:57:37.972Z",
+    "seconds": 18.5,
+    "fps": 30,
+    "bytes": 4601920,
+    "file": "out/reels/r028.mp4",
+    "cover": "out/reels/r028.jpg",
+    "coverAt": 1.91
+  }
 }

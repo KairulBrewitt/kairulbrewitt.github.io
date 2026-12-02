@@ -131,5 +131,15 @@
     "itinerary",
     "productivity",
     "traveltips"
-  ]
+  ],
+  "render": {
+    "hash": "398b83a73a",
+    "at": "2026-12-02T21:25:47.016Z",
+    "seconds": 16.1,
+    "fps": 30,
+    "bytes": 2704598,
+    "file": "out/reels/r077.mp4",
+    "cover": "out/reels/r077.jpg",
+    "coverAt": 2.55
+  }
 }

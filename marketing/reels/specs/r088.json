@@ -94,5 +94,15 @@
     "japantravel",
     "itinerary",
     "productivity"
-  ]
+  ],
+  "render": {
+    "hash": "2a5f8936c7",
+    "at": "2026-12-02T21:32:46.423Z",
+    "seconds": 17.85,
+    "fps": 30,
+    "bytes": 6052002,
+    "file": "out/reels/r088.mp4",
+    "cover": "out/reels/r088.jpg",
+    "coverAt": 2.98
+  }
 }

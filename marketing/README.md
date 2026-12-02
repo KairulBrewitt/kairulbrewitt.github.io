@@ -49,12 +49,12 @@ for `node bin/reels.mjs`.
 | `reels insights` / `reels views r001 1234` | views, by API or by hand |
 | `reels learn` | score what worked, re-order the queue |
 | `reels funnel import play.csv` | Play Console export (UTF-16 handled) |
-| `reels dashboard` | `out/dashboard.html`; add `--demo` for simulated numbers |
+| `reels dashboard` | `out/dashboard.html`; `--demo` for simulated numbers, `--hub` for a shareable bundle in `out/hub/` |
 
 ## Posting
 
-**By hand, today:** open `out/reels/rNNN.mp4` on the phone (or the dashboard's
-Download button), new reel in Instagram, paste `reels caption rNNN`, switch on
+**By hand, today:** get `out/reels/rNNN.mp4` onto the phone (or use the hub's
+Save MP4 button), new reel in Instagram, paste `reels caption rNNN`, switch on
 **Trial** in the sharing options, post, then `reels posted rNNN`.
 
 **Automatically:** needs an Instagram professional account and a token (see

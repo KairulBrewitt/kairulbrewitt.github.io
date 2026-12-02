@@ -119,5 +119,15 @@
     "googlemaps",
     "travelplanning",
     "itinerary"
-  ]
+  ],
+  "render": {
+    "hash": "3d625f37b8",
+    "at": "2026-12-02T21:30:13.835Z",
+    "seconds": 18.35,
+    "fps": 30,
+    "bytes": 3865153,
+    "file": "out/reels/r084.mp4",
+    "cover": "out/reels/r084.jpg",
+    "coverAt": 2.34
+  }
 }

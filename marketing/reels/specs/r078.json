@@ -118,5 +118,15 @@
     "japantravel",
     "haneda",
     "shinjuku"
-  ]
+  ],
+  "render": {
+    "hash": "3f104d70e0",
+    "at": "2026-12-02T21:26:23.559Z",
+    "seconds": 16.1,
+    "fps": 30,
+    "bytes": 3114653,
+    "file": "out/reels/r078.mp4",
+    "cover": "out/reels/r078.jpg",
+    "coverAt": 2.98
+  }
 }

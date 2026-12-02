@@ -107,5 +107,15 @@
     "travelplanning",
     "itinerary",
     "japanaesthetic"
-  ]
+  ],
+  "render": {
+    "hash": "b89d9d6873",
+    "at": "2026-12-02T21:27:44.664Z",
+    "seconds": 18.85,
+    "fps": 30,
+    "bytes": 3847090,
+    "file": "out/reels/r080.mp4",
+    "cover": "out/reels/r080.jpg",
+    "coverAt": 3.4
+  }
 }

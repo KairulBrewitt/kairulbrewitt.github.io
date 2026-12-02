@@ -102,5 +102,15 @@
     "itinerary",
     "printable",
     "familytravel"
-  ]
+  ],
+  "render": {
+    "hash": "8da963a078",
+    "at": "2026-12-02T20:58:14.551Z",
+    "seconds": 19.35,
+    "fps": 30,
+    "bytes": 2731122,
+    "file": "out/reels/r029.mp4",
+    "cover": "out/reels/r029.jpg",
+    "coverAt": 2.76
+  }
 }

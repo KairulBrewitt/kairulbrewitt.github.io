@@ -14,6 +14,7 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0B1222; --panel: #121B30; --ink: #F1EBDF; --soft: #A9B0C0; --faint: #7A8296; --line: #24304A;
   --indigo: #8FB0E6; --indigo-2: #5F86C6; --verm: #FF7A5C; --amber: #F2B33D; --grid: #1E2840; --good: #5CC08A; --chip: #1C2741;
+  color-scheme: dark;
 } }
 :root[data-theme="dark"] {
   --bg: #0B1222; --panel: #121B30; --ink: #F1EBDF; --soft: #A9B0C0; --faint: #7A8296; --line: #24304A;
@@ -196,8 +197,24 @@ function openReel(id) {
     <h2 style="margin:10px 0 4px;font-size:20px;letter-spacing:-.01em">${esc(r.hook)}</h2>
     <div class="hint">${esc(r.angleName)} · ${r.seconds}s · ${r.posted ? 'posted ' + when(r.posted.at) + (r.posted.views != null ? ' · ' + fmt(r.posted.views) + ' views' : '') : 'scheduled ' + when(r.at)}</div>
     <pre id="capt">${esc(cap)}</pre>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="copy">Copy caption</button>${r.video && !HUB ? `<a class="btn ghost" href="${r.video}" download>Download MP4</a>` : ''}<button class="btn ghost" onclick="document.getElementById('dlg').close()">Close</button></div></div></div>`
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="copy">Copy caption</button>${r.video ? (HUB ? '<button class="btn ghost" id="save" hidden>Save MP4</button>' : `<a class="btn ghost" href="${r.video}" target="_blank">Open MP4</a>`) : ''}<button class="btn ghost" onclick="document.getElementById('dlg').close()">Close</button></div></div></div>`
   $('#copy', dlg).onclick = async (e) => { try { await navigator.clipboard.writeText(cap); e.target.textContent = 'Copied' } catch { e.target.textContent = 'Select the text to copy' } }
+  // In the claude.ai viewer, files reach the viewer through the downloads capability.
+  const sv = $('#save', dlg)
+  if (sv && window.claude?.use) window.claude.use('downloads').then((dl) => {
+    if (!dl) return
+    sv.hidden = false
+    sv.onclick = async () => {
+      sv.disabled = true; sv.textContent = 'Preparing'
+      try {
+        const blob = await fetch(r.video).then((x) => x.blob())
+        await dl.save({ filename: `tabiplanner-${r.id}.mp4`, data: blob })
+        sv.textContent = 'Saved'
+      } catch (e) {
+        sv.textContent = e?.code === 'declined' ? 'Save MP4' : e?.code === 'host_unavailable' ? 'Open on a computer to save' : 'Could not save'
+      } finally { sv.disabled = false }
+    }
+  }).catch(() => {})
   dlg.showModal()
 }
 document.addEventListener('click', (e) => { const t = e.target.closest('[data-reel]'); if (t) openReel(t.dataset.reel) })
@@ -240,7 +257,7 @@ function render() {
   </header>
   ${DEMO ? `<div style="margin-bottom:14px" class="toggle" role="group" aria-label="Which numbers"><button id="t-real" aria-pressed="${!D.demo}">Your numbers</button><button id="t-demo" aria-pressed="${D.demo}">Simulated preview</button></div>` : ''}
   ${HUB && !D.demo ? `<div class="steps">
-    <div class="panel"><b>1. Post the first reel</b><p>${byId[D.queue[0]] ? `${esc(D.queue[0])} is due ${when(byId[D.queue[0]].at)}. ` : ''}Open it below, copy the caption, post it from the Instagram app with Trial switched on.</p></div>
+    <div class="panel"><b>1. Post the first reel</b><p>${byId[D.queue[0]] ? `${esc(D.queue[0])} is due ${when(byId[D.queue[0]].at)}. ` : ''}Open it below, save the MP4, copy the caption, and post it from the Instagram app with Trial switched on.</p></div>
     <div class="panel"><b>2. Record it and its views</b><p>In marketing/: <code>reels posted ${esc(D.queue[0] || 'r001')}</code>, then a day later <code>reels views ${esc(D.queue[0] || 'r001')} 1234</code>. With an Instagram token, <code>reels post --due</code> and <code>reels insights</code> do both.</p></div>
     <div class="panel"><b>3. Let it learn</b><p><code>reels learn</code> turns views into lessons and re-orders the queue. Switch to the simulated preview above to see how this page reads after twelve days.</p></div>
   </div>` : ''}
@@ -295,7 +312,7 @@ function render() {
     ${ledgerRows.map((r) => `<tr><td><a href="#" data-reel="${r.id}">${r.id}</a></td><td>${esc(r.hook)}</td><td style="white-space:nowrap">${when(r.posted.at, { hour: undefined, minute: undefined })}</td><td class="num">${fmt(r.posted.views)}</td><td class="num">${r.posted.mult ? r.posted.mult + 'x' : '–'}</td><td>${esc(r.posted.learned || '')}</td><td class="num">${r.est ? r.est.installs : '–'}</td></tr>`).join('')}</table></div>` : '<div class="empty">Empty until the first post.</div>'}
   </section>
 
-  <section class="panel"><h2>All reels</h2><div class="hint">Click one to watch it, copy its caption or download the MP4.</div>
+  <section class="panel"><h2>All reels</h2><div class="hint">Click one to watch it, copy its caption or save the MP4.</div>
     <div class="filters"><select id="fa"><option value="">Every angle</option>${[...new Set(D.reels.map((r) => r.angle))].map((a) => `<option value="${a}">${esc(D.reels.find((r) => r.angle === a).angleName)}</option>`).join('')}</select>
     <select id="ff"><option value="">Every hook family</option>${D.families.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>
     <select id="fs"><option value="">Posted and not</option><option value="posted">Posted</option><option value="queued">Not posted</option></select></div>

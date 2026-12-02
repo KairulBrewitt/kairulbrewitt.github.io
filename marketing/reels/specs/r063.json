@@ -117,5 +117,15 @@
     "travelplanning",
     "itinerary",
     "travelcouple"
-  ]
+  ],
+  "render": {
+    "hash": "1553e15116",
+    "at": "2026-12-02T21:17:55.253Z",
+    "seconds": 19.1,
+    "fps": 30,
+    "bytes": 4167208,
+    "file": "out/reels/r063.mp4",
+    "cover": "out/reels/r063.jpg",
+    "coverAt": 2.76
+  }
 }

@@ -107,5 +107,15 @@
     "japantravel",
     "itinerary",
     "noaccount"
-  ]
+  ],
+  "render": {
+    "hash": "fc1749a307",
+    "at": "2026-12-02T21:28:20.278Z",
+    "seconds": 16.6,
+    "fps": 30,
+    "bytes": 3331167,
+    "file": "out/reels/r081.mp4",
+    "cover": "out/reels/r081.jpg",
+    "coverAt": 2.98
+  }
 }

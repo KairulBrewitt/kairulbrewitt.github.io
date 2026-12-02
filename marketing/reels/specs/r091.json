@@ -115,5 +115,15 @@
     "travelhacks",
     "travelplanning",
     "tokyo"
-  ]
+  ],
+  "render": {
+    "hash": "21f1772749",
+    "at": "2026-12-02T21:34:30.917Z",
+    "seconds": 15.6,
+    "fps": 30,
+    "bytes": 2609373,
+    "file": "out/reels/r091.mp4",
+    "cover": "out/reels/r091.jpg",
+    "coverAt": 3.19
+  }
 }

@@ -157,5 +157,15 @@
     "travelplanning",
     "itinerary",
     "tripplanner"
-  ]
+  ],
+  "render": {
+    "hash": "d10ecaccaf",
+    "at": "2026-12-02T21:35:43.216Z",
+    "seconds": 18.45,
+    "fps": 30,
+    "bytes": 3972303,
+    "file": "out/reels/r093.mp4",
+    "cover": "out/reels/r093.jpg",
+    "coverAt": 3.06
+  }
 }

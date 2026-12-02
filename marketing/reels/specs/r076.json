@@ -124,5 +124,15 @@
     "japantravel",
     "souvenirs",
     "kappabashi"
-  ]
+  ],
+  "render": {
+    "hash": "2e1bb419d7",
+    "at": "2026-12-02T21:25:11.183Z",
+    "seconds": 17.6,
+    "fps": 30,
+    "bytes": 3182569,
+    "file": "out/reels/r076.mp4",
+    "cover": "out/reels/r076.jpg",
+    "coverAt": 2.98
+  }
 }

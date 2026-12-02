@@ -115,5 +115,15 @@
     "travelplanning",
     "japanitinerary",
     "tripplanner"
-  ]
+  ],
+  "render": {
+    "hash": "f435861c80",
+    "at": "2026-12-02T21:27:01.915Z",
+    "seconds": 17.1,
+    "fps": 30,
+    "bytes": 5821208,
+    "file": "out/reels/r079.mp4",
+    "cover": "out/reels/r079.jpg",
+    "coverAt": 2.55
+  }
 }
