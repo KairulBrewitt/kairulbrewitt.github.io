@@ -1,0 +1,112 @@
+{
+  "id": "r069",
+  "title": "It asks before it adds: Will your weird trip spreadsheet import?",
+  "angle": "import-preview",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "question",
+    "line": "Will your weird trip spreadsheet import?",
+    "index": 2
+  },
+  "ending": "question",
+  "features": {
+    "angle": "import-preview",
+    "family": "question",
+    "ending": "question",
+    "open": "app",
+    "hookLength": "short",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "import"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Will your weird trip spreadsheet import?",
+      "hl": [
+        "weird"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "import",
+        "zoom": 1.1,
+        "focus": "import.preview",
+        "cy": 1100,
+        "box": "import.preview"
+      }
+    },
+    {
+      "say": "Days across the columns. Labelled rows. Times buried in the text.",
+      "hl": [
+        "Times",
+        "buried"
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "laptop"
+      }
+    },
+    {
+      "say": "It shows the layout it found and what each row will become.",
+      "hl": [
+        "each",
+        "row"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "import",
+        "zoom": 1.25,
+        "focus": [
+          206,
+          300
+        ],
+        "cy": 1050,
+        "box": [
+          14,
+          178,
+          384,
+          290
+        ],
+        "tag": "Correct any of it"
+      }
+    },
+    {
+      "say": "Nothing is added until you say so.",
+      "hl": [
+        "until",
+        "you",
+        "say",
+        "so."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.1,
+        "focus": "import.preview",
+        "cy": 1100,
+        "box": "import.preview",
+        "tag": "Preview first"
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Bring the messy spreadsheet."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "TabiPlanner reads CSV, Excel and JSON and handles the awkward shapes: days running across the columns, labelled rows down the side, times buried in the text. It shows you the layout it detected and what each column will become, and lets you correct any of it before a single row is added.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "spreadsheet",
+    "excel",
+    "travelplanning",
+    "japantravel",
+    "itinerary"
+  ]
+}

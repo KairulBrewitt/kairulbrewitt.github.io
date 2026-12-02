@@ -1,0 +1,130 @@
+{
+  "id": "r005",
+  "title": "Fourteen days, one screen: 14 days of Japan on one phone screen.",
+  "angle": "one-screen",
+  "persona": "first-timer",
+  "hook": {
+    "family": "number",
+    "line": "14 days of Japan on one phone screen.",
+    "index": 0
+  },
+  "ending": "question",
+  "features": {
+    "angle": "one-screen",
+    "family": "number",
+    "ending": "question",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "one-screen",
+    "countdown"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "14 days of Japan on one phone screen.",
+      "hl": [
+        "one",
+        "phone",
+        "screen."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "fit": true
+      }
+    },
+    {
+      "say": "Tokyo, Kyoto, Osaka. Every day at a glance.",
+      "hl": [
+        "Every",
+        "day"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "31 Mar to 13 Apr"
+      }
+    },
+    {
+      "say": "Tap a day for the detail.",
+      "hl": [
+        "the",
+        "detail."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "box": "one.list",
+        "tag": "One day, every stop"
+      }
+    },
+    {
+      "say": "Booked things get a stamp.",
+      "hl": [
+        "stamp."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.4,
+        "focus": [
+          206,
+          360
+        ],
+        "cy": 1100,
+        "box": [
+          14,
+          256,
+          384,
+          222
+        ],
+        "tag": "Booked"
+      }
+    },
+    {
+      "say": "On a laptop it's the full grid, every cell editable.",
+      "hl": [
+        "every",
+        "cell",
+        "editable."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid"
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Your whole trip on one screen."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "On a phone, a month grid with every day of the trip and a summary in each cell. Tap a day for the detail. On a tablet or laptop, the dense grid with every row visible and every cell editable.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "japantravel",
+    "itinerary",
+    "travelplanning",
+    "japanitinerary",
+    "tripplanner"
+  ],
+  "render": {
+    "hash": "1dd2ea4f7e",
+    "at": "2026-12-02T20:43:53.472Z",
+    "seconds": 17.1,
+    "fps": 30,
+    "bytes": 5826458,
+    "file": "out/reels/r005.mp4",
+    "cover": "out/reels/r005.jpg",
+    "coverAt": 2.55
+  }
+}

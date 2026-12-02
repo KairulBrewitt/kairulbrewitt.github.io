@@ -1,0 +1,130 @@
+{
+  "id": "r014",
+  "title": "Every place, one tap: Stop copying addresses into Google Maps one by one.",
+  "angle": "places",
+  "persona": "rural-explorer",
+  "hook": {
+    "family": "pain",
+    "line": "Stop copying addresses into Google Maps one by one.",
+    "index": 0
+  },
+  "ending": "question",
+  "features": {
+    "angle": "places",
+    "family": "pain",
+    "ending": "question",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "maps"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Stop copying addresses into Google Maps one by one.",
+      "hl": [
+        "one",
+        "by",
+        "one."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "places",
+        "zoom": 1.15,
+        "focus": "places.head",
+        "cy": 820,
+        "box": "places.head"
+      }
+    },
+    {
+      "say": "Every place in the trip, grouped by where you're staying.",
+      "hl": [
+        "where",
+        "you're",
+        "staying."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.2,
+        "focus": [
+          206,
+          330
+        ],
+        "cy": 1050,
+        "box": [
+          16,
+          200,
+          380,
+          250
+        ],
+        "tag": "39 places, 3 stays"
+      }
+    },
+    {
+      "say": "Tap one and it opens in Google Maps.",
+      "hl": [
+        "opens"
+      ],
+      "scene": {
+        "continue": true,
+        "tap": [
+          360,
+          268
+        ],
+        "box": [
+          16,
+          255,
+          380,
+          34
+        ],
+        "tag": "Opens in Maps"
+      }
+    },
+    {
+      "say": "No coordinates. No setup. Just tap.",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "No coordinates.",
+          "No setup.",
+          {
+            "text": "Just tap.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Every place, one tap from Maps."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Tap any location to open it in Google Maps, using the offline areas already on your phone. No coordinates to enter and nothing to set up. The Places sheet lists every location in the trip, grouped by leg.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "japantravel",
+    "googlemaps",
+    "travelhacks",
+    "travelplanning",
+    "tokyo"
+  ],
+  "render": {
+    "hash": "3f5cc51304",
+    "at": "2026-12-02T20:49:40.240Z",
+    "seconds": 15.1,
+    "fps": 30,
+    "bytes": 2586066,
+    "file": "out/reels/r014.mp4",
+    "cover": "out/reels/r014.jpg",
+    "coverAt": 2.76
+  }
+}

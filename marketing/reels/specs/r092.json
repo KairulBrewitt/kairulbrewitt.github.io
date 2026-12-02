@@ -1,0 +1,96 @@
+{
+  "id": "r092",
+  "title": "Never a subscription: I refused to make my trip planner a subscription.",
+  "angle": "pricing",
+  "persona": "privacy-minded",
+  "hook": {
+    "family": "founder",
+    "line": "I refused to make my trip planner a subscription.",
+    "index": 3
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "pricing",
+    "family": "founder",
+    "ending": "bio",
+    "open": "big",
+    "hookLength": "medium",
+    "theme": "dark",
+    "pro": "free"
+  },
+  "claims": [
+    "pricing"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "I refused to make my trip planner a subscription.",
+      "hl": [
+        "subscription."
+      ],
+      "scene": {
+        "type": "big",
+        "lines": [
+          "Free.",
+          "One payment.",
+          {
+            "text": "Never a subscription.",
+            "hl": true
+          }
+        ]
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "The free version has a small banner, and everything you need for one trip.",
+      "hl": [
+        "everything"
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "Free",
+            "sub": "One trip, import, every export, restore points"
+          },
+          {
+            "text": "Pro, paid once",
+            "sub": "No banner, every trip, print, calendar, routes"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Your trip lasts two weeks. Your planner shouldn't bill you every month.",
+      "hl": [
+        "every",
+        "month."
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "1",
+        "label": "PAYMENT, EVER",
+        "kicker": "PRO"
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Free. Pay once if you want more."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "TabiPlanner is free with a small banner: one trip with everything in it, import, all three export formats and dated restore points. One payment, once, never a subscription, removes the banner and adds every trip, sending to another phone, printing, calendar export, day routes and all ten themes.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "nosubscription",
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "indiedev"
+  ]
+}

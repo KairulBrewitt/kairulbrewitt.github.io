@@ -1,0 +1,99 @@
+{
+  "id": "r034",
+  "title": "Laptop grid, phone calendar: You plan on the laptop. You travel with the phone.",
+  "angle": "laptop-grid",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "recognition",
+    "line": "You plan on the laptop. You travel with the phone.",
+    "index": 1
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "laptop-grid",
+    "family": "recognition",
+    "ending": "plain",
+    "open": "tablet",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "one-screen"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "You plan on the laptop. You travel with the phone.",
+      "hl": [
+        "travel",
+        "with",
+        "the",
+        "phone."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid"
+      }
+    },
+    {
+      "say": "On a laptop it's the grid you're used to. Every cell editable.",
+      "hl": [
+        "Every",
+        "cell",
+        "editable."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid",
+        "scroll": 0.35
+      }
+    },
+    {
+      "say": "On the phone it turns into a calendar you can actually read.",
+      "hl": [
+        "actually",
+        "read."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "Same trip"
+      }
+    },
+    {
+      "say": "Same trip. One app. Both screens.",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "Same trip.",
+          "One app.",
+          {
+            "text": "Both screens.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "The grid on a laptop, a calendar on a phone."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "On a tablet or a laptop, TabiPlanner is the dense grid a spreadsheet person wants, every row visible and every cell editable in place. On a phone, the same trip becomes a month grid you can actually read.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "spreadsheet",
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "productivity"
+  ]
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reel</title>
+<link rel="stylesheet" href="reel.css">
+</head>
+<body>
+<div id="reel"></div>
+<script>
+  // ?spec=reels/specs/r001.json (relative to marketing/). The renderer waits
+  // for window.READY, then calls renderAt(t) once per frame.
+  (async () => {
+    const q = new URLSearchParams(location.search)
+    const spec = await (await fetch('../' + q.get('spec'))).json()
+    window.REEL = spec
+    // Boxes measured by capture-app.mjs, so a reel can say "import.preview".
+    window.APP_BOXES = await fetch('../assets/app/manifest.json').then((r) => r.json()).catch(() => ({}))
+    await new Promise((res) => { const s = document.createElement('script'); s.src = 'reel.js'; s.onload = res; document.body.append(s) })
+    await document.fonts.ready
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => null)))
+    window.READY = true
+    if (q.has('play')) {
+      const t0 = performance.now()
+      const tick = () => { const t = (performance.now() - t0) / 1000 % window.REEL_TOTAL; window.renderAt(t); requestAnimationFrame(tick) }
+      tick()
+    }
+  })()
+</script>
+</body>
+</html>

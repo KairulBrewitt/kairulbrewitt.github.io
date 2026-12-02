@@ -1,0 +1,122 @@
+{
+  "id": "r012",
+  "title": "Made to be looked at: Your itinerary deserves better than gridlines.",
+  "angle": "themes",
+  "persona": "first-timer",
+  "hook": {
+    "family": "contrarian",
+    "line": "Your itinerary deserves better than gridlines.",
+    "index": 0
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "themes",
+    "family": "contrarian",
+    "ending": "bio",
+    "open": "app",
+    "hookLength": "short",
+    "theme": "light",
+    "pro": "pro"
+  },
+  "claims": [
+    "themes"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Your itinerary deserves better than gridlines.",
+      "hl": [
+        "better",
+        "than",
+        "gridlines."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "themes",
+        "zoom": 1.25,
+        "focus": "themes.grid",
+        "cy": 950,
+        "box": "themes.grid"
+      }
+    },
+    {
+      "say": "Ten themes, each with a dark palette that was measured, not guessed.",
+      "hl": [
+        "measured,"
+      ],
+      "scene": {
+        "continue": true,
+        "tag": "One free, nine with Pro"
+      }
+    },
+    {
+      "say": "Night mode, for checking tomorrow on the last train.",
+      "hl": [
+        "last",
+        "train."
+      ],
+      "theme": "dark",
+      "scene": {
+        "type": "phone",
+        "shot": "night",
+        "box": "night.grid",
+        "tag": "Night mode"
+      }
+    },
+    {
+      "say": "Indigo and vermillion on washi, with hanko stamps for anything booked.",
+      "hl": [
+        "hanko",
+        "stamps"
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "zoom": 1.35,
+        "focus": [
+          206,
+          360
+        ],
+        "cy": 1080,
+        "box": [
+          14,
+          256,
+          384,
+          222
+        ],
+        "tag": "Rail poster, the default"
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "A trip planner worth looking at.",
+        "fine": "Shown: TabiPlanner Pro features. The app itself is free."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Ten themes, each with a dark palette that was measured, not guessed. The default is indigo and vermillion on washi with hanko stamps in the day view. One theme and night mode are free, the other nine come with Pro.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "aesthetic",
+    "travelplanning",
+    "itinerary",
+    "japanaesthetic"
+  ],
+  "render": {
+    "hash": "bcf2dce78e",
+    "at": "2026-12-02T20:48:32.252Z",
+    "seconds": 17.35,
+    "fps": 30,
+    "bytes": 3749679,
+    "file": "out/reels/r012.mp4",
+    "cover": "out/reels/r012.jpg",
+    "coverAt": 2.13
+  }
+}

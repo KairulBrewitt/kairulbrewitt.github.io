@@ -1,0 +1,102 @@
+{
+  "id": "r045",
+  "title": "One developer, one trip: One developer. No funding. One trip to Japan.",
+  "angle": "founder",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "founder",
+    "line": "One developer. No funding. One trip to Japan.",
+    "index": 1
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "founder",
+    "family": "founder",
+    "ending": "bio",
+    "open": "spreadsheet",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "import",
+    "one-screen"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "One developer. No funding. One trip to Japan.",
+      "hl": [
+        "One",
+        "trip",
+        "to",
+        "Japan."
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "laptop"
+      }
+    },
+    {
+      "say": "One developer, no funding. I built it for my own trip to Japan.",
+      "hl": [
+        "my",
+        "own",
+        "trip"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "The real plan"
+      }
+    },
+    {
+      "say": "The only test that mattered: do I stop opening the spreadsheet?",
+      "hl": [
+        "stop",
+        "opening"
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "phone",
+        "min": 3.4
+      }
+    },
+    {
+      "say": "So it reads your spreadsheet too.",
+      "hl": [
+        "your",
+        "spreadsheet"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "import",
+        "zoom": 1.1,
+        "focus": "import.preview",
+        "cy": 1100,
+        "box": "import.preview",
+        "tag": "Preview before anything is added"
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Made by one person, for one trip."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "TabiPlanner is made by one developer with no funding. It started as a planner for my own trip to Japan, with one test of success: I stop opening the spreadsheet. It reads yours too.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "indiedev",
+    "buildinpublic",
+    "japantravel",
+    "travelplanning",
+    "solofounder"
+  ]
+}

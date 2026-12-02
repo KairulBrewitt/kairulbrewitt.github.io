@@ -1,0 +1,101 @@
+{
+  "id": "r082",
+  "title": "The spreadsheet comes with you: POV: your colour coded trip spreadsheet, on a phone.",
+  "angle": "import",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "pov",
+    "line": "POV: your colour coded trip spreadsheet, on a phone.",
+    "index": 3
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "import",
+    "family": "pov",
+    "ending": "plain",
+    "open": "spreadsheet",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "import",
+    "one-screen",
+    "offline"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "POV: your colour coded trip spreadsheet, on a phone.",
+      "hl": [
+        "on",
+        "a",
+        "phone."
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "phone",
+        "min": 3.2
+      }
+    },
+    {
+      "say": "So I built an app that reads the sheet you already have",
+      "hl": [
+        "already",
+        "have"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "import",
+        "zoom": 1.25,
+        "focus": "import.layout",
+        "cy": 980,
+        "box": "import.layout",
+        "tag": "It works out the layout"
+      }
+    },
+    {
+      "say": "and puts the whole trip on one screen.",
+      "hl": [
+        "one",
+        "screen."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "14 days, one screen"
+      }
+    },
+    {
+      "say": "No account. No server. Works with no signal.",
+      "scene": {
+        "type": "stamps",
+        "items": [
+          "No account",
+          "No server",
+          "Works with no signal"
+        ]
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Bring the spreadsheet you already have."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Your trip is already in a spreadsheet. Fine on a laptop, miserable on a phone. TabiPlanner reads the sheet you already have (CSV, Excel or JSON, days across the columns included) and shows the whole trip on one screen. No account, works offline.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "travelplanning",
+    "itinerary",
+    "spreadsheet",
+    "japantrip"
+  ]
+}

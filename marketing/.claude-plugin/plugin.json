@@ -1,0 +1,7 @@
+{
+  "name": "tabi-reels",
+  "version": "1.0.0",
+  "description": "Makes, schedules, posts and learns from Instagram trial reels for TabiPlanner: real app footage, a psychology hook library, 100 scripts, a 3 a day calendar, a learning loop and a funnel to installs.",
+  "author": { "name": "Minato Studio" },
+  "keywords": ["instagram", "reels", "marketing", "tabiplanner"]
+}

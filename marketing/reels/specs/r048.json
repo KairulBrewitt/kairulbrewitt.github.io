@@ -1,0 +1,135 @@
+{
+  "id": "r048",
+  "title": "Into your calendar: Stop typing flight times into your calendar.",
+  "angle": "calendar",
+  "persona": "rural-explorer",
+  "hook": {
+    "family": "pain",
+    "line": "Stop typing flight times into your calendar.",
+    "index": 1
+  },
+  "ending": "question",
+  "features": {
+    "angle": "calendar",
+    "family": "pain",
+    "ending": "question",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "pro"
+  },
+  "claims": [
+    "calendar",
+    "pricing"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Stop typing flight times into your calendar.",
+      "hl": [
+        "flight",
+        "times"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "print",
+        "zoom": 1.25,
+        "focus": "print.buttons",
+        "cy": 900,
+        "box": [
+          27,
+          160,
+          186,
+          42
+        ],
+        "tag": "Add to calendar, Pro"
+      }
+    },
+    {
+      "say": "With Pro, the whole trip goes into your calendar as one file.",
+      "hl": [
+        "your",
+        "calendar"
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "14",
+        "label": "DAYS, ONE FILE",
+        "kicker": "ADD TO CALENDAR"
+      }
+    },
+    {
+      "say": "A 6:30am landing stays 6:30am, whatever time zone your phone is in.",
+      "hl": [
+        "stays",
+        "6:30am,"
+      ],
+      "scene": {
+        "type": "board",
+        "title": "IN YOUR CALENDAR",
+        "rows": [
+          [
+            "06:30",
+            "Haneda",
+            "Booked"
+          ],
+          [
+            "08:00",
+            "Limo bus",
+            "Booked"
+          ],
+          [
+            "12:30",
+            "Ramen",
+            "Planned"
+          ],
+          [
+            "16:00",
+            "Gyoen",
+            "Planned"
+          ]
+        ]
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "One payment, never a subscription.",
+      "hl": [
+        "never",
+        "a",
+        "subscription."
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "One payment.",
+          {
+            "text": "Never a subscription.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "The trip, in your calendar.",
+        "fine": "Shown: TabiPlanner Pro features. The app itself is free."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "TabiPlanner Pro adds the whole trip to your calendar as one .ics file. Times are written as local time, so a 6:30am landing in Tokyo stays 6:30am whatever time zone your phone is set to. One payment, never a subscription.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "japantravel",
+    "travelplanning",
+    "itinerary",
+    "productivity",
+    "traveltips"
+  ]
+}

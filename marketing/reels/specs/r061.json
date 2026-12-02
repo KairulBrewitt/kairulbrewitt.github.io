@@ -1,0 +1,97 @@
+{
+  "id": "r061",
+  "title": "Laptop grid, phone calendar: One trip. Two layouts. Zero copying.",
+  "angle": "laptop-grid",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "number",
+    "line": "One trip. Two layouts. Zero copying.",
+    "index": 2
+  },
+  "ending": "question",
+  "features": {
+    "angle": "laptop-grid",
+    "family": "number",
+    "ending": "question",
+    "open": "tablet",
+    "hookLength": "short",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "one-screen"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "One trip. Two layouts. Zero copying.",
+      "hl": [
+        "Zero",
+        "copying."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid"
+      }
+    },
+    {
+      "say": "On a laptop it's the grid you're used to. Every cell editable.",
+      "hl": [
+        "Every",
+        "cell",
+        "editable."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid",
+        "scroll": 0.35
+      }
+    },
+    {
+      "say": "On the phone it turns into a calendar you can actually read.",
+      "hl": [
+        "actually",
+        "read."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "Same trip"
+      }
+    },
+    {
+      "say": "Same trip. One app. Both screens.",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "Same trip.",
+          "One app.",
+          {
+            "text": "Both screens.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "The grid on a laptop, a calendar on a phone."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "On a tablet or a laptop, TabiPlanner is the dense grid a spreadsheet person wants, every row visible and every cell editable in place. On a phone, the same trip becomes a month grid you can actually read.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "spreadsheet",
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "productivity"
+  ]
+}

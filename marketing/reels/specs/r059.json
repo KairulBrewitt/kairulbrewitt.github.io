@@ -1,0 +1,111 @@
+{
+  "id": "r059",
+  "title": "Zero bars: Does your trip plan work with no signal?",
+  "angle": "offline",
+  "persona": "rural-explorer",
+  "hook": {
+    "family": "question",
+    "line": "Does your trip plan work with no signal?",
+    "index": 2
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "offline",
+    "family": "question",
+    "ending": "bio",
+    "open": "number",
+    "hookLength": "medium",
+    "theme": "dark",
+    "pro": "free"
+  },
+  "claims": [
+    "offline",
+    "maps"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "Does your trip plan work with no signal?",
+      "hl": [
+        "no",
+        "signal?"
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "0",
+        "label": "BARS OF SIGNAL",
+        "kicker": "NIKKO, 08:00"
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "Your whole itinerary still opens.",
+      "hl": [
+        "still",
+        "opens."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "status": "nosignal",
+        "box": "one.list",
+        "tag": "Every screen, no internet"
+      }
+    },
+    {
+      "say": "Every place opens in Google Maps, using the offline areas on your phone.",
+      "hl": [
+        "offline",
+        "areas"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "places",
+        "status": "nosignal",
+        "zoom": 1.2,
+        "focus": [
+          206,
+          330
+        ],
+        "cy": 1050,
+        "box": [
+          16,
+          200,
+          380,
+          250
+        ],
+        "tag": "Tap a place, Maps opens"
+      }
+    },
+    {
+      "say": "No account. No server. No signal needed.",
+      "scene": {
+        "type": "stamps",
+        "items": [
+          "No account",
+          "No server",
+          "No signal needed"
+        ]
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Built for rural Japan, not for wifi."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "Rural Japan does not care about your data plan. TabiPlanner works offline: the whole itinerary, every day, and every place one tap from Google Maps using the offline areas already on your phone. No account.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "nikko",
+    "japantrip",
+    "travelplanning",
+    "traveltips"
+  ]
+}

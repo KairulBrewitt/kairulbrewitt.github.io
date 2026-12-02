@@ -1,0 +1,113 @@
+{
+  "id": "r054",
+  "title": "No sign up: The best login screen is no login screen.",
+  "angle": "no-account",
+  "persona": "privacy-minded",
+  "hook": {
+    "family": "contrarian",
+    "line": "The best login screen is no login screen.",
+    "index": 2
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "no-account",
+    "family": "contrarian",
+    "ending": "bio",
+    "open": "big",
+    "hookLength": "medium",
+    "theme": "dark",
+    "pro": "free"
+  },
+  "claims": [
+    "offline",
+    "export"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "The best login screen is no login screen.",
+      "hl": [
+        "no",
+        "login",
+        "screen."
+      ],
+      "scene": {
+        "type": "big",
+        "lines": [
+          "No sign up.",
+          "No email.",
+          {
+            "text": "No password.",
+            "hl": true
+          }
+        ]
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "Open the app and the trip is right there.",
+      "hl": [
+        "right",
+        "there."
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "fit": true
+      }
+    },
+    {
+      "say": "There's nothing to log in to, because there's no server.",
+      "hl": [
+        "no",
+        "server."
+      ],
+      "theme": "dark",
+      "scene": {
+        "type": "stamps",
+        "items": [
+          "No account",
+          "No server",
+          "Your trip stays on your phone"
+        ]
+      }
+    },
+    {
+      "say": "And you can take every byte back out, any time.",
+      "hl": [
+        "every",
+        "byte"
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.buttons",
+        "cy": 950,
+        "box": "export.buttons",
+        "tag": "Free, always"
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Open it. Your trip is there."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "No account, no sign in, no server. The trip lives on your phone in two copies, and you can export every byte of it as Excel, CSV or a plain JSON backup whenever you like.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "privacy",
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "noaccount"
+  ]
+}

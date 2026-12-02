@@ -1,0 +1,121 @@
+{
+  "id": "r036",
+  "title": "Two phones, no accounts: Whose copy of the itinerary is the right one?",
+  "angle": "merge",
+  "persona": "couple-planner",
+  "hook": {
+    "family": "pain",
+    "line": "Whose copy of the itinerary is the right one?",
+    "index": 1
+  },
+  "ending": "question",
+  "features": {
+    "angle": "merge",
+    "family": "pain",
+    "ending": "question",
+    "open": "big",
+    "hookLength": "medium",
+    "theme": "dark",
+    "pro": "pro"
+  },
+  "claims": [
+    "merge",
+    "pricing"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "Whose copy of the itinerary is the right one?",
+      "hl": [
+        "right",
+        "one?"
+      ],
+      "scene": {
+        "type": "big",
+        "lines": [
+          "Two phones.",
+          "One trip.",
+          {
+            "text": "No accounts.",
+            "hl": true
+          }
+        ]
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "With Pro, send the trip to your partner as a file. Any app you like.",
+      "hl": [
+        "as",
+        "a",
+        "file."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "merge",
+        "zoom": 1.2,
+        "focus": "merge.button",
+        "cy": 950,
+        "box": "merge.button",
+        "tag": "Pro"
+      }
+    },
+    {
+      "say": "Changes merge field by field, so you both keep your edits.",
+      "hl": [
+        "both",
+        "keep"
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.2,
+        "focus": "merge.why",
+        "cy": 1050,
+        "box": "merge.why",
+        "tag": "Conflicts shown, never hidden"
+      }
+    },
+    {
+      "say": "Receiving is free. Sending is part of Pro, one payment.",
+      "hl": [
+        "one",
+        "payment."
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "No accounts"
+          },
+          {
+            "text": "No server"
+          },
+          {
+            "text": "Receiving is free",
+            "sub": "Sending is Pro, paid once"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Plan it together, no accounts.",
+        "fine": "Shown: TabiPlanner Pro features. The app itself is free."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "Planning with someone else? With TabiPlanner Pro, send the trip as a file, however you like. Changes merge field by field, so you both keep your edits, and anything that conflicts is shown rather than resolved behind your back. Receiving a trip is free. No accounts, no server.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "couplestravel",
+    "japantravel",
+    "travelplanning",
+    "itinerary",
+    "travelcouple"
+  ]
+}

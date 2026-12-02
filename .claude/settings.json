@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "minato-studio": {
+      "source": { "source": "github", "repo": "KairulBrewitt/kairulbrewitt.github.io" }
+    }
+  },
+  "enabledPlugins": {
+    "tabi-reels@minato-studio": true
+  }
+}

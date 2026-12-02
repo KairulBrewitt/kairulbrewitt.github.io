@@ -1,0 +1,97 @@
+# To switch this on, copy it to .github/workflows/trial-reels.yml in this repo
+# (GitHub web UI: Add file, Create new file, paste). It was kept here because
+# the session that wrote it could not push workflow files.
+#
+# Posts TabiPlanner trial reels on the calendar in marketing/data/plan.json,
+# pulls their views, runs the learning loop and commits the results.
+#
+# Off until two repository secrets exist (Settings, Secrets and variables, Actions):
+#   IG_USER_ID       the Instagram professional account id
+#   IG_ACCESS_TOKEN  a long lived token (see marketing/.env.example)
+# Scheduled runs only happen on the default branch.
+name: Trial reels
+
+on:
+  schedule:
+    - cron: '35 * * * *'   # hourly; a reel is posted only when its slot has come
+  workflow_dispatch:
+    inputs:
+      insights:
+        description: Also pull views and re-run the learning loop
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: trial-reels
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+    steps:
+      - name: Check Instagram is connected
+        id: gate
+        run: |
+          if [ -z "$IG_USER_ID" ] || [ -z "$IG_ACCESS_TOKEN" ]; then
+            echo "on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Trial reel posting is off. Add the IG_USER_ID and IG_ACCESS_TOKEN secrets to switch it on."
+          else
+            echo "on=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.on == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.on == 'true'
+        with:
+          node-version: 22
+
+      - name: What is due
+        id: due
+        if: steps.gate.outputs.on == 'true'
+        working-directory: marketing
+        run: |
+          echo "ids=$(node bin/reels.mjs due | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+          hour=$(date -u +%H)
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.insights }}" = "true" ]; then echo "insights=true" >> "$GITHUB_OUTPUT";
+          elif [ $((10#$hour % 6)) -eq 0 ]; then echo "insights=true" >> "$GITHUB_OUTPUT";
+          else echo "insights=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Install renderer
+        if: steps.gate.outputs.on == 'true' && steps.due.outputs.ids != ''
+        working-directory: marketing
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Post the due reel
+        if: steps.gate.outputs.on == 'true' && steps.due.outputs.ids != ''
+        working-directory: marketing
+        run: node bin/reels.mjs post --due
+
+      - name: Pull views and learn
+        if: steps.gate.outputs.on == 'true' && steps.due.outputs.insights == 'true'
+        working-directory: marketing
+        run: |
+          node bin/reels.mjs insights
+          node bin/reels.mjs learn
+
+      - name: Commit results
+        if: steps.gate.outputs.on == 'true'
+        run: |
+          git config user.name "trial-reels bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketing/data marketing/reels/specs
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Trial reels: post and insights $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push

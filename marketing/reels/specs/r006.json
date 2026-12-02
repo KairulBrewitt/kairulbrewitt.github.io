@@ -1,0 +1,131 @@
+{
+  "id": "r006",
+  "title": "Easy to leave: My trip app's best feature: how easy it is to leave.",
+  "angle": "export",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "contrarian",
+    "line": "My trip app's best feature: how easy it is to leave.",
+    "index": 0
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "export",
+    "family": "contrarian",
+    "ending": "bio",
+    "open": "app",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "export"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "My trip app's best feature: how easy it is to leave.",
+      "hl": [
+        "easy",
+        "it",
+        "is",
+        "to",
+        "leave."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.buttons",
+        "cy": 900,
+        "box": "export.buttons"
+      }
+    },
+    {
+      "say": "Every trip goes back out as a spreadsheet. Free, forever.",
+      "hl": [
+        "Free,",
+        "forever."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.free",
+        "cy": 1000,
+        "box": "export.free",
+        "tag": "Never trapped in here"
+      }
+    },
+    {
+      "say": "Frozen header. Filters. Currency formats. Subtotals per day.",
+      "theme": "dark",
+      "scene": {
+        "type": "big",
+        "size": 104,
+        "lines": [
+          "Frozen header.",
+          "Filters.",
+          "Currency formats.",
+          {
+            "text": "Day subtotals.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "And it imports straight back in. A round trip, not a dead end.",
+      "hl": [
+        "round",
+        "trip,"
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "Excel",
+            "sub": "Formatted, four sheets"
+          },
+          {
+            "text": "CSV",
+            "sub": "The plain table"
+          },
+          {
+            "text": "Backup",
+            "sub": "Plain JSON, opens in a text editor"
+          }
+        ]
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Leave with a better spreadsheet than you brought."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Export to CSV, JSON or a formatted Excel workbook whenever you like, free forever. The Excel file has a frozen header, filters, currency formats, status colours and per day subtotals, and it imports straight back in.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "excel",
+    "spreadsheet",
+    "travelplanning",
+    "japantravel",
+    "itinerary"
+  ],
+  "render": {
+    "hash": "c964287a8a",
+    "at": "2026-12-02T20:44:33.335Z",
+    "seconds": 18.35,
+    "fps": 30,
+    "bytes": 2945593,
+    "file": "out/reels/r006.mp4",
+    "cover": "out/reels/r006.jpg",
+    "coverAt": 3.19
+  }
+}

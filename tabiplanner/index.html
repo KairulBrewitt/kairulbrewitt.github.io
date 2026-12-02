@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabiPlanner: your whole trip itinerary on one screen</title>
+<meta name="description" content="A trip itinerary app for Android. Bring the spreadsheet you already have, paste booking emails, and see the whole trip on one screen. No account, works offline.">
+<link rel="canonical" href="https://kairulbrewitt.github.io/tabiplanner/">
+<link rel="icon" href="img/icon-192.png">
+<meta property="og:title" content="TabiPlanner: your whole trip on one screen">
+<meta property="og:description" content="Bring the spreadsheet you already have. No account, works offline. Free on Google Play.">
+<meta property="og:image" content="https://kairulbrewitt.github.io/tabiplanner/img/og.jpg">
+<meta property="og:url" content="https://kairulbrewitt.github.io/tabiplanner/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F1E7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1222" media="(prefers-color-scheme: dark)">
+<style>
+:root {
+  --washi: #F6F1E7; --raised: #FFFCF6; --ink: #141F35; --soft: #556078; --line: #E4DCCE;
+  --indigo: #1B3A6B; --verm: #E24A2B; --on-indigo: #FFFCF6;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --washi: #0B1222; --raised: #131C31; --ink: #F1EBDF; --soft: #A9B0C0; --line: #24304A; --indigo: #8FB0E6; --verm: #FF7A5C; --on-indigo: #0B1222; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--washi); color: var(--ink); line-height: 1.5; font-size: 17px; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--indigo); }
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding: 48px 0 32px; }
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 28px; } }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 19px; }
+.brand img { width: 52px; height: 52px; border-radius: 13px; box-shadow: 0 6px 18px rgba(20,31,53,.18); }
+h1 { font-size: clamp(36px, 6.4vw, 60px); line-height: 1.04; letter-spacing: -0.035em; margin: 22px 0 14px; }
+h1 em { font-style: normal; color: var(--verm); }
+.lede { font-size: 19px; color: var(--soft); max-width: 34em; margin: 0 0 24px; }
+.cta { display: inline-flex; align-items: center; gap: 12px; background: var(--ink); color: var(--washi); text-decoration: none; padding: 15px 22px; border-radius: 14px; font-weight: 700; font-size: 18px; }
+.cta svg { width: 22px; height: 22px; }
+.fine { color: var(--soft); font-size: 14px; margin-top: 12px; }
+.phones { display: flex; gap: 14px; justify-content: center; }
+.phone { width: 48%; max-width: 230px; border-radius: 28px; padding: 7px; background: #0E1626; box-shadow: 0 30px 70px rgba(20,31,53,.25); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 22px; }
+.phone.b { margin-top: 48px; }
+.points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 24px 0; }
+@media (max-width: 720px) { .points { grid-template-columns: 1fr; } }
+.point { background: var(--raised); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; }
+.point h2 { font-size: 19px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.point p { margin: 0; color: var(--soft); font-size: 16px; }
+.point code { background: var(--washi); border-radius: 6px; padding: 1px 6px; font-size: 14px; color: var(--ink); }
+.seal { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--verm); color: var(--verm); align-items: center; justify-content: center; font-size: 14px; margin-bottom: 10px; transform: rotate(-8deg); }
+.price { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 12px 0 28px; }
+@media (max-width: 720px) { .price { grid-template-columns: 1fr; } }
+.price > div { border-radius: 18px; padding: 20px 22px; border: 1px solid var(--line); }
+.price .pro { background: var(--indigo); color: var(--on-indigo); border-color: transparent; }
+.price .pro p, .price .pro li { color: inherit; opacity: .9; }
+.price h3 { margin: 0 0 4px; font-size: 20px; }
+.price p { margin: 0 0 8px; color: var(--soft); }
+.price ul { margin: 0; padding-left: 18px; font-size: 15.5px; }
+.strip { text-align: center; padding: 40px 0 56px; }
+.strip h2 { font-size: clamp(26px, 4.4vw, 38px); letter-spacing: -0.02em; margin: 0 0 18px; }
+footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--soft); font-size: 14px; display: flex; gap: 16px; flex-wrap: wrap; justify-content: space-between; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="brand"><img src="img/icon-192.png" alt="" width="52" height="52">TabiPlanner</div>
+      <h1>Your whole trip itinerary on <em>one screen.</em></h1>
+      <p class="lede">Bring the spreadsheet you already have. Paste a booking email and it becomes rows. Open it on a mountain with no signal. No account, no server.</p>
+      <a class="cta play" href="https://play.google.com/store/apps/details?id=com.tabiplanner.app"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 5.5v37c0 1.2 1.3 2 2.4 1.3L42 26.2c1.1-.6 1.1-2.1 0-2.7L10.4 4.2C9.3 3.5 8 4.3 8 5.5z"/></svg>Free on Google Play</a>
+      <div class="fine">Android. Free with a small banner; one payment, never a subscription, removes it.</div>
+    </div>
+    <div class="phones">
+      <div class="phone"><img src="img/month.jpg" alt="A fourteen day Japan trip as a month grid on a phone" width="540" height="1200"></div>
+      <div class="phone b"><img src="img/one.jpg" alt="One day of the trip with times, places and costs" width="540" height="1200"></div>
+    </div>
+  </section>
+
+  <section class="points">
+    <div class="point"><div class="seal">済</div><h2>Bring the spreadsheet</h2><p>Reads CSV, Excel and JSON, including days running across the columns and labelled rows. It shows the layout it found before adding anything.</p></div>
+    <div class="point"><div class="seal">済</div><h2>Paste a booking</h2><p>Hotel, flight, train, hire car or restaurant confirmation in, dated rows out, with times, costs and the reference number. Where it is not sure, it asks.</p></div>
+    <div class="point"><div class="seal">済</div><h2>Type one line</h2><p><code>16:45 Kanda Shrine @Chiyoda ¥1200</code> becomes a row with the time, the place and the cost.</p></div>
+    <div class="point"><div class="seal">済</div><h2>No signal needed</h2><p>The whole itinerary works offline, and every place opens in Google Maps using the offline areas already on your phone.</p></div>
+    <div class="point"><div class="seal">済</div><h2>Costs as you paid them</h2><p>Yen stays yen and dollars stay dollars, with a subtotal for each currency. No exchange rates, nothing guessed.</p></div>
+    <div class="point"><div class="seal">済</div><h2>Easy to leave</h2><p>Export to CSV, JSON or a formatted Excel workbook whenever you like, free forever. It imports straight back in.</p></div>
+  </section>
+
+  <section class="price">
+    <div><h3>Free</h3><p>With a small banner.</p><ul><li>One trip with everything in it</li><li>Spreadsheet import and booking paste</li><li>Every export format and restore points</li><li>Works offline, no account</li></ul></div>
+    <div class="pro"><h3>Pro, paid once</h3><p>Never a subscription.</p><ul><li>No banner, and every trip</li><li>Send a trip to another phone, edits merge</li><li>Print the whole trip on one page, or a PDF</li><li>Calendar export, a whole day as one Maps route, all ten themes</li></ul></div>
+  </section>
+
+  <section class="strip">
+    <h2>Keep the spreadsheet. Travel with the app.</h2>
+    <a class="cta play" href="https://play.google.com/store/apps/details?id=com.tabiplanner.app"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M8 5.5v37c0 1.2 1.3 2 2.4 1.3L42 26.2c1.1-.6 1.1-2.1 0-2.7L10.4 4.2C9.3 3.5 8 4.3 8 5.5z"/></svg>Free on Google Play</a>
+  </section>
+
+  <footer>
+    <span>TabiPlanner by Minato Studio, one developer.</span>
+    <span><a href="https://kairulbrewitt.github.io/tabiplanner-legal/">Privacy</a> · <a href="/minato-studio/">Minato Studio</a></span>
+  </footer>
+</main>
+<script>
+// Play links carry where the visit came from, so Play Console can count it:
+// ?r=014 (the reel), utm_* from the link in bio. Defaults to instagram / bio.
+(() => {
+  const q = new URLSearchParams(location.search)
+  const ref = new URLSearchParams({
+    utm_source: q.get('utm_source') || 'instagram',
+    utm_medium: q.get('utm_medium') || (q.get('r') ? 'reel' : 'bio'),
+    utm_campaign: q.get('utm_campaign') || 'trial_reels',
+  })
+  const r = (q.get('r') || q.get('utm_content') || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20)
+  if (r) ref.set('utm_content', /^\d+$/.test(r) ? 'r' + r.padStart(3, '0') : r)
+  const url = 'https://play.google.com/store/apps/details?id=com.tabiplanner.app&referrer=' + encodeURIComponent(ref.toString())
+  for (const a of document.querySelectorAll('a.play')) a.href = url
+})()
+</script>
+</body>
+</html>

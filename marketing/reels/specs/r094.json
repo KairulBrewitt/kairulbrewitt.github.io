@@ -1,0 +1,109 @@
+{
+  "id": "r094",
+  "title": "Yen stays yen: 283,850 yen and 68 dollars. Kept apart on purpose.",
+  "angle": "costs",
+  "persona": "first-timer",
+  "hook": {
+    "family": "number",
+    "line": "283,850 yen and 68 dollars. Kept apart on purpose.",
+    "index": 3
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "costs",
+    "family": "number",
+    "ending": "plain",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "costs"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "283,850 yen and 68 dollars. Kept apart on purpose.",
+      "hl": [
+        "on",
+        "purpose."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "costs",
+        "zoom": 1.2,
+        "focus": "costs.totals",
+        "cy": 900,
+        "box": "costs.totals"
+      }
+    },
+    {
+      "say": "Yen stays yen. Dollars stay dollars.",
+      "hl": [
+        "Yen",
+        "stays",
+        "yen."
+      ],
+      "scene": {
+        "continue": true,
+        "tag": "A subtotal per currency"
+      }
+    },
+    {
+      "say": "No conversion, no guessing. Just what you actually paid.",
+      "hl": [
+        "actually",
+        "paid."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.1,
+        "focus": [
+          206,
+          470
+        ],
+        "cy": 1100,
+        "box": [
+          14,
+          340,
+          384,
+          260
+        ],
+        "tag": "Every cost, as paid"
+      }
+    },
+    {
+      "say": "It works with no network, so the totals never wait for a rate.",
+      "hl": [
+        "no",
+        "network,"
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "283850",
+        "label": "YEN, WHOLE TRIP",
+        "kicker": "PLUS A$68"
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Every cost in the currency you paid."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Track what things cost in the currency you paid in, with subtotals per currency. No exchange rates, no network call, no invented numbers.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "travelbudget",
+    "budgettravel",
+    "yen",
+    "travelplanning"
+  ]
+}

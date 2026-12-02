@@ -1,0 +1,14 @@
+{
+  "name": "minato-studio",
+  "description": "Minato Studio tools, including the TabiPlanner trial reels plugin.",
+  "owner": {
+    "name": "Minato Studio"
+  },
+  "plugins": [
+    {
+      "name": "tabi-reels",
+      "source": "./marketing",
+      "description": "Instagram trial reels for TabiPlanner: script engine, renderer, calendar, auto posting, learning loop and dashboard."
+    }
+  ]
+}

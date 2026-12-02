@@ -1,0 +1,109 @@
+{
+  "id": "r018",
+  "title": "Laptop grid, phone calendar: Keep the grid for the laptop. Use a calendar on the phone.",
+  "angle": "laptop-grid",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "contrarian",
+    "line": "Keep the grid for the laptop. Use a calendar on the phone.",
+    "index": 0
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "laptop-grid",
+    "family": "contrarian",
+    "ending": "bio",
+    "open": "tablet",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "one-screen"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Keep the grid for the laptop. Use a calendar on the phone.",
+      "hl": [
+        "calendar",
+        "on",
+        "the",
+        "phone."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid"
+      }
+    },
+    {
+      "say": "On a laptop it's the grid you're used to. Every cell editable.",
+      "hl": [
+        "Every",
+        "cell",
+        "editable."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid",
+        "scroll": 0.35
+      }
+    },
+    {
+      "say": "On the phone it turns into a calendar you can actually read.",
+      "hl": [
+        "actually",
+        "read."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "Same trip"
+      }
+    },
+    {
+      "say": "Same trip. One app. Both screens.",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "Same trip.",
+          "One app.",
+          {
+            "text": "Both screens.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "The grid on a laptop, a calendar on a phone."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "On a tablet or a laptop, TabiPlanner is the dense grid a spreadsheet person wants, every row visible and every cell editable in place. On a phone, the same trip becomes a month grid you can actually read.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "spreadsheet",
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "productivity"
+  ],
+  "render": {
+    "hash": "3b7f3f0ea5",
+    "at": "2026-12-02T20:40:32.873Z",
+    "seconds": 18.35,
+    "fps": 30,
+    "bytes": 6448393,
+    "file": "out/reels/r018.mp4",
+    "cover": "out/reels/r018.jpg",
+    "coverAt": 3.4
+  }
+}

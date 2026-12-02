@@ -1,0 +1,118 @@
+{
+  "id": "r043",
+  "title": "Easy to leave: Scared to move your trip out of Excel? Don't be.",
+  "angle": "export",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "pain",
+    "line": "Scared to move your trip out of Excel? Don't be.",
+    "index": 1
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "export",
+    "family": "pain",
+    "ending": "plain",
+    "open": "app",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "export"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Scared to move your trip out of Excel? Don't be.",
+      "hl": [
+        "Don't",
+        "be."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.buttons",
+        "cy": 900,
+        "box": "export.buttons"
+      }
+    },
+    {
+      "say": "Every trip goes back out as a spreadsheet. Free, forever.",
+      "hl": [
+        "Free,",
+        "forever."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.free",
+        "cy": 1000,
+        "box": "export.free",
+        "tag": "Never trapped in here"
+      }
+    },
+    {
+      "say": "Frozen header. Filters. Currency formats. Subtotals per day.",
+      "theme": "dark",
+      "scene": {
+        "type": "big",
+        "size": 104,
+        "lines": [
+          "Frozen header.",
+          "Filters.",
+          "Currency formats.",
+          {
+            "text": "Day subtotals.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "And it imports straight back in. A round trip, not a dead end.",
+      "hl": [
+        "round",
+        "trip,"
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "Excel",
+            "sub": "Formatted, four sheets"
+          },
+          {
+            "text": "CSV",
+            "sub": "The plain table"
+          },
+          {
+            "text": "Backup",
+            "sub": "Plain JSON, opens in a text editor"
+          }
+        ]
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Leave with a better spreadsheet than you brought."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Export to CSV, JSON or a formatted Excel workbook whenever you like, free forever. The Excel file has a frozen header, filters, currency formats, status colours and per day subtotals, and it imports straight back in.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "excel",
+    "spreadsheet",
+    "travelplanning",
+    "japantravel",
+    "itinerary"
+  ]
+}

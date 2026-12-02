@@ -1,0 +1,120 @@
+{
+  "id": "r049",
+  "title": "Day one in Tokyo: Day one in Tokyo, planned around jet lag.",
+  "angle": "day-one",
+  "persona": "first-timer",
+  "hook": {
+    "family": "list",
+    "line": "Day one in Tokyo, planned around jet lag.",
+    "index": 1
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "day-one",
+    "family": "list",
+    "ending": "bio",
+    "open": "number",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "one-screen",
+    "offline"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Day one in Tokyo, planned around jet lag.",
+      "hl": [
+        "jet",
+        "lag."
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "06:30",
+        "label": "HANEDA, DAY ONE",
+        "kicker": "WED 31 MAR"
+      },
+      "theme": "light"
+    },
+    {
+      "say": "Limousine bus to Shinjuku. Drop the bags. First ramen.",
+      "hl": [
+        "First",
+        "ramen."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "zoom": 1.15,
+        "focus": [
+          206,
+          420
+        ],
+        "cy": 1080,
+        "box": "one.list",
+        "tag": "Day one, planned"
+      }
+    },
+    {
+      "say": "Shinjuku Gyoen before it closes at six. Stay awake until nine.",
+      "hl": [
+        "Stay",
+        "awake"
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.5,
+        "focus": [
+          206,
+          560
+        ],
+        "cy": 1080,
+        "box": [
+          14,
+          530,
+          384,
+          74
+        ],
+        "tag": "Notes on every stop"
+      }
+    },
+    {
+      "say": "The whole day, readable with no signal.",
+      "hl": [
+        "no",
+        "signal."
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          "Times",
+          "Costs in yen",
+          "Notes",
+          "No signal needed"
+        ],
+        "every": 0.45
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Every day of the trip, planned like this."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "An example first day in Tokyo after an overnight flight: Haneda at 6:30, the limousine bus to Shinjuku, bags at the hotel, first ramen, Shinjuku Gyoen before it closes, then stay awake until nine. Planned in TabiPlanner, readable with no signal.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "tokyo",
+    "tokyotravel",
+    "japantravel",
+    "haneda",
+    "shinjuku"
+  ]
+}

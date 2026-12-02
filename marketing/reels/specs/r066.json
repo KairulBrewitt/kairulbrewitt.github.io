@@ -1,0 +1,163 @@
+{
+  "id": "r066",
+  "title": "Paste the confirmation: Check in is at three. The address is somewhere in your email.",
+  "angle": "booking-paste",
+  "persona": "first-timer",
+  "hook": {
+    "family": "scenario",
+    "line": "Check in is at three. The address is somewhere in your email.",
+    "index": 2
+  },
+  "ending": "question",
+  "features": {
+    "angle": "booking-paste",
+    "family": "scenario",
+    "ending": "question",
+    "open": "mail",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "booking-paste"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Check in is at three. The address is somewhere in your email.",
+      "hl": [
+        "somewhere",
+        "in",
+        "your",
+        "email."
+      ],
+      "scene": {
+        "type": "mail",
+        "title": "Booking confirmed",
+        "from": "Hotel Gracery Shinjuku",
+        "app": "Mail",
+        "lines": [
+          "1-19-1 Kabukicho, Shinjuku, Tokyo",
+          "Check-in: Wed, 31 Mar 2027, 15:00",
+          "Check-out: Sat, 3 Apr 2027, 11:00",
+          "Confirmation number: 4471-882301",
+          "Superior Twin Room, 3 nights",
+          "Total: 78,600 JPY"
+        ],
+        "marks": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "paste": true,
+        "min": 3.6
+      }
+    },
+    {
+      "say": "Paste the whole thing into TabiPlanner.",
+      "hl": [
+        "Paste"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "booking",
+        "zoom": 0.92,
+        "top": 590
+      }
+    },
+    {
+      "say": "It picks out the dates, the times and the cost",
+      "hl": [
+        "dates,",
+        "times",
+        "cost"
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.3,
+        "focus": [
+          206,
+          395
+        ],
+        "cy": 1120,
+        "box": [
+          16,
+          300,
+          380,
+          190
+        ],
+        "tag": "Check in, check out, times"
+      }
+    },
+    {
+      "say": "and asks you, instead of guessing.",
+      "hl": [
+        "asks",
+        "you,"
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.3,
+        "focus": "booking.summary",
+        "cy": 1100,
+        "box": "booking.summary",
+        "tag": "You check it, then add both"
+      }
+    },
+    {
+      "say": "Hotels, flights, trains, hire cars, restaurants.",
+      "theme": "dark",
+      "scene": {
+        "type": "board",
+        "title": "PASTE ANY OF THESE",
+        "rows": [
+          [
+            "15:00",
+            "Hotel",
+            "Ready"
+          ],
+          [
+            "06:30",
+            "Flight",
+            "Ready"
+          ],
+          [
+            "09:20",
+            "Shinkansen",
+            "Ready"
+          ],
+          [
+            "10:00",
+            "Hire car",
+            "Ready"
+          ],
+          [
+            "19:30",
+            "Restaurant",
+            "Ready"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Paste a booking, get the rows."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Copy the confirmation email, paste it into TabiPlanner, and the dates, times, costs and reference numbers come out as itinerary rows. Hotels, flights, trains, hire cars and restaurants. Where it cannot be sure, it asks instead of guessing.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "japantravel",
+    "travelhacks",
+    "travelplanning",
+    "itinerary",
+    "tripplanner"
+  ]
+}

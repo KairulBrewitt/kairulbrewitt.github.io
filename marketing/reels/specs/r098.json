@@ -1,0 +1,138 @@
+{
+  "id": "r098",
+  "title": "Thirteen days to go: The little red stamp that means it's booked.",
+  "angle": "countdown",
+  "persona": "first-timer",
+  "hook": {
+    "family": "list",
+    "line": "The little red stamp that means it's booked.",
+    "index": 3
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "countdown",
+    "family": "list",
+    "ending": "plain",
+    "open": "number",
+    "hookLength": "medium",
+    "theme": "dark",
+    "pro": "free"
+  },
+  "claims": [
+    "countdown"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "The little red stamp that means it's booked.",
+      "hl": [
+        "red",
+        "stamp"
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "13",
+        "label": "DAYS TO GO",
+        "kicker": "HANEDA, 31 MARCH"
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "A countdown to departure, right at the top.",
+      "hl": [
+        "countdown"
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "zoom": 1.3,
+        "focus": [
+          206,
+          100
+        ],
+        "cy": 900,
+        "box": "month.countdown",
+        "tag": "9 of 46 booked"
+      }
+    },
+    {
+      "say": "Everything booked gets a little red stamp.",
+      "hl": [
+        "red",
+        "stamp."
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "zoom": 1.4,
+        "focus": [
+          206,
+          360
+        ],
+        "cy": 1100,
+        "box": [
+          14,
+          256,
+          384,
+          222
+        ],
+        "tag": "Booked"
+      }
+    },
+    {
+      "say": "So you always know what's still left to book.",
+      "hl": [
+        "still",
+        "left"
+      ],
+      "theme": "dark",
+      "scene": {
+        "type": "board",
+        "title": "STILL TO BOOK",
+        "rows": [
+          [
+            "11:00",
+            "teamLab",
+            "Booked"
+          ],
+          [
+            "09:20",
+            "Shinkansen",
+            "Booked"
+          ],
+          [
+            "19:00",
+            "Kobe beef",
+            "To do"
+          ],
+          [
+            "08:00",
+            "Nikko train",
+            "To do"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Count down to the trip."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "A countdown to departure and a stamp on everything booked, so the main screen always says how many days are left and how much is still to book.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "countdown",
+    "japantrip",
+    "travelplanning",
+    "itinerary"
+  ]
+}

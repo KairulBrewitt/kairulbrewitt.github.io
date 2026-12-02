@@ -1,0 +1,45 @@
+{
+  "note": "Who the reels talk to. Each persona's pains and wants feed the script engine; set usedInScripts to false to rest one. Trial reels are shown to non-followers first, so every reel is written for a stranger who has never heard of the app.",
+  "personas": [
+    {
+      "id": "sheet-planner",
+      "name": "The spreadsheet planner",
+      "who": "Planning a Japan trip (or any multi-city trip) in Google Sheets or Excel, colour coded, proud of it.",
+      "pains": ["The sheet is miserable on a phone", "Pinch, zoom, scroll sideways to find today", "Copying booking emails into cells", "FINAL v3 (2).xlsx"],
+      "wants": ["See the whole trip at once", "Keep the spreadsheet as a way back", "Add things fast while on the move"],
+      "usedInScripts": true
+    },
+    {
+      "id": "first-timer",
+      "name": "First trip to Japan",
+      "who": "Two weeks, Tokyo then Kyoto then Osaka, booked flights, half the hotels, a long list of maybes.",
+      "pains": ["Too many tabs: emails, screenshots, notes, maps", "Worried about no signal and no data", "Losing the plan halfway through"],
+      "wants": ["One place for the whole plan", "Works with no signal", "Costs in yen without maths"],
+      "usedInScripts": true
+    },
+    {
+      "id": "couple-planner",
+      "name": "Planning with a partner",
+      "who": "Two people, two phones, one itinerary, and one of them always has the latest version.",
+      "pains": ["Whose copy is right", "Sharing means accounts and logins", "Edits overwritten"],
+      "wants": ["Both phones in step without accounts", "See what changed before accepting"],
+      "usedInScripts": true
+    },
+    {
+      "id": "privacy-minded",
+      "name": "No more accounts",
+      "who": "Tired of apps that want a login, an email and a signal before they show anything.",
+      "pains": ["Sign up walls", "Apps that hold your data hostage", "Subscriptions for a trip that lasts two weeks"],
+      "wants": ["Open it and use it", "Export everything any time", "Pay once or not at all"],
+      "usedInScripts": true
+    },
+    {
+      "id": "rural-explorer",
+      "name": "Off the rail line",
+      "who": "Day trips to Nikko, Hakone, Kumano Kodo, the Japan Alps. Signal is a rumour.",
+      "pains": ["Zero bars on a mountain", "Maps that need data", "Booking details buried in email"],
+      "wants": ["The whole day readable offline", "Every place one tap from offline maps"],
+      "usedInScripts": true
+    }
+  ]
+}

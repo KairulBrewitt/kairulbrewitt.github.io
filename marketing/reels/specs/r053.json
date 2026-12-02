@@ -1,0 +1,110 @@
+{
+  "id": "r053",
+  "title": "Made to be looked at: Your trip is beautiful. Your spreadsheet isn't.",
+  "angle": "themes",
+  "persona": "first-timer",
+  "hook": {
+    "family": "recognition",
+    "line": "Your trip is beautiful. Your spreadsheet isn't.",
+    "index": 2
+  },
+  "ending": "question",
+  "features": {
+    "angle": "themes",
+    "family": "recognition",
+    "ending": "question",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "pro"
+  },
+  "claims": [
+    "themes"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Your trip is beautiful. Your spreadsheet isn't.",
+      "hl": [
+        "isn't."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "themes",
+        "zoom": 1.25,
+        "focus": "themes.grid",
+        "cy": 950,
+        "box": "themes.grid"
+      }
+    },
+    {
+      "say": "Ten themes, each with a dark palette that was measured, not guessed.",
+      "hl": [
+        "measured,"
+      ],
+      "scene": {
+        "continue": true,
+        "tag": "One free, nine with Pro"
+      }
+    },
+    {
+      "say": "Night mode, for checking tomorrow on the last train.",
+      "hl": [
+        "last",
+        "train."
+      ],
+      "theme": "dark",
+      "scene": {
+        "type": "phone",
+        "shot": "night",
+        "box": "night.grid",
+        "tag": "Night mode"
+      }
+    },
+    {
+      "say": "Indigo and vermillion on washi, with hanko stamps for anything booked.",
+      "hl": [
+        "hanko",
+        "stamps"
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "zoom": 1.35,
+        "focus": [
+          206,
+          360
+        ],
+        "cy": 1080,
+        "box": [
+          14,
+          256,
+          384,
+          222
+        ],
+        "tag": "Rail poster, the default"
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "A trip planner worth looking at.",
+        "fine": "Shown: TabiPlanner Pro features. The app itself is free."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Ten themes, each with a dark palette that was measured, not guessed. The default is indigo and vermillion on washi with hanko stamps in the day view. One theme and night mode are free, the other nine come with Pro.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "japantravel",
+    "aesthetic",
+    "travelplanning",
+    "itinerary",
+    "japanaesthetic"
+  ]
+}

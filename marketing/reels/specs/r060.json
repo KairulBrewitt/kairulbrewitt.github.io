@@ -1,0 +1,130 @@
+{
+  "id": "r060",
+  "title": "Built not to lose your trip: Losing the trip was the one thing I would not allow.",
+  "angle": "safety",
+  "persona": "first-timer",
+  "hook": {
+    "family": "founder",
+    "line": "Losing the trip was the one thing I would not allow.",
+    "index": 2
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "safety",
+    "family": "founder",
+    "ending": "plain",
+    "open": "number",
+    "hookLength": "long",
+    "theme": "dark",
+    "pro": "free"
+  },
+  "claims": [
+    "safety",
+    "export"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "Losing the trip was the one thing I would not allow.",
+      "hl": [
+        "Losing",
+        "the",
+        "trip"
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "2",
+        "label": "COPIES OF YOUR TRIP",
+        "kicker": "EVERY CHANGE"
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "Every change is written twice, to two copies on your phone.",
+      "hl": [
+        "written",
+        "twice,"
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "Copy one",
+            "sub": "Written on every change"
+          },
+          {
+            "text": "Copy two",
+            "sub": "Written on every change"
+          },
+          {
+            "text": "Dated snapshots",
+            "sub": "Go back after a bad edit"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Dated snapshots take you back after a bad import.",
+      "hl": [
+        "back"
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "settings",
+        "zoom": 1.2,
+        "focus": [
+          206,
+          600
+        ],
+        "cy": 1050,
+        "box": [
+          16,
+          652,
+          380,
+          60
+        ],
+        "tag": "Restore points"
+      }
+    },
+    {
+      "say": "And all of it is free. You never pay to keep your trip safe.",
+      "hl": [
+        "never",
+        "pay"
+      ],
+      "theme": "dark",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "Two copies.",
+          "Snapshots.",
+          "Undo.",
+          {
+            "text": "All free.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Built not to lose your trip."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "Every change is written twice, to two independent copies on the phone. Dated snapshots let you go back after a bad edit or a wrong import, and undo covers the rest. All of it is free: you never have to pay to keep your trip safe.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "tripplanner",
+    "traveltips"
+  ]
+}

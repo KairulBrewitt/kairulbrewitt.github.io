@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial Reels Dashboard</title>
+<style>
+:root {
+  --bg: #F6F1E7; --panel: #FFFCF6; --ink: #141F35; --soft: #5B6478; --faint: #8C93A3; --line: #E4DccE;
+  --indigo: #1B3A6B; --indigo-2: #3F6AA8; --verm: #E24A2B; --amber: #B7791F; --grid: #ECE5D8;
+  --good: #2F7D4F; --chip: #EFE8DA;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0B1222; --panel: #121B30; --ink: #F1EBDF; --soft: #A9B0C0; --faint: #7A8296; --line: #24304A;
+  --indigo: #8FB0E6; --indigo-2: #5F86C6; --verm: #FF7A5C; --amber: #F2B33D; --grid: #1E2840; --good: #5CC08A; --chip: #1C2741;
+} }
+:root[data-theme="dark"] {
+  --bg: #0B1222; --panel: #121B30; --ink: #F1EBDF; --soft: #A9B0C0; --faint: #7A8296; --line: #24304A;
+  --indigo: #8FB0E6; --indigo-2: #5F86C6; --verm: #FF7A5C; --amber: #F2B33D; --grid: #1E2840; --good: #5CC08A; --chip: #1C2741;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 80px; }
+header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font-size: 28px; margin: 0; letter-spacing: -0.02em; }
+h1 small { display: block; font-size: 13px; font-weight: 600; color: var(--verm); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
+.sub { color: var(--soft); font-size: 14px; }
+.banner { background: var(--verm); color: #fff; border-radius: 12px; padding: 10px 14px; font-weight: 600; margin-bottom: 16px; }
+.empty { color: var(--faint); font-size: 14px; padding: 18px 0; }
+.grid { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(6, 1fr); margin-bottom: 14px; }
+.two { grid-template-columns: 1.4fr 1fr; }
+.half { grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) { .kpis { grid-template-columns: repeat(3, 1fr); } .two, .half { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; min-width: 0; }
+.panel h2 { font-size: 15px; margin: 0 0 2px; letter-spacing: -0.01em; }
+.panel .hint { color: var(--faint); font-size: 12.5px; margin-bottom: 12px; }
+.kpi .v { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--soft); font-size: 13px; }
+.kpi .s { color: var(--faint); font-size: 12px; }
+section { margin-top: 14px; }
+svg { display: block; width: 100%; overflow: visible; }
+svg text { fill: var(--faint); font-size: 11px; font-family: inherit; }
+.learned { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.learned li { font-size: 13.5px; }
+.learned li b { color: var(--verm); font-weight: 700; margin-right: 6px; }
+.funnel .row { display: grid; grid-template-columns: 92px 1fr 70px; gap: 10px; align-items: center; margin: 8px 0; font-size: 13.5px; }
+.funnel .bar { height: 22px; border-radius: 0 4px 4px 0; background: var(--indigo); min-width: 2px; }
+.funnel .n { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.funnel .step { color: var(--faint); font-size: 12px; margin: -4px 0 0 102px; }
+.gauge { display: flex; align-items: center; gap: 14px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.gauge svg { width: 120px; flex: none; }
+.gauge .big { font-size: 26px; font-weight: 700; }
+.list { display: grid; gap: 8px; }
+.item { display: flex; gap: 12px; align-items: center; font-size: 13.5px; }
+.item img, .item .ph { width: 40px; height: 71px; border-radius: 6px; object-fit: cover; background: var(--chip); flex: none; }
+.item .t { color: var(--faint); font-size: 12px; }
+.chip { display: inline-block; font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--chip); color: var(--soft); margin-right: 4px; white-space: nowrap; }
+.chip.pro { background: var(--verm); color: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--faint); font-weight: 600; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.mbar { display: inline-block; height: 8px; border-radius: 0 4px 4px 0; background: var(--indigo); vertical-align: middle; margin-right: 6px; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal .dow { color: var(--faint); font-size: 11.5px; text-align: center; }
+.cal .d { border: 1px solid var(--line); border-radius: 10px; padding: 6px; min-height: 74px; font-size: 11.5px; }
+.cal .d .dn { color: var(--faint); font-weight: 600; margin-bottom: 4px; }
+.cal .d.today { border-color: var(--verm); }
+.slot { display: block; border-radius: 5px; padding: 1px 5px; margin-top: 2px; background: var(--chip); color: var(--soft); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slot.done { background: var(--indigo); color: var(--panel); }
+.personas { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.persona h3 { margin: 0; font-size: 14.5px; }
+.persona p { color: var(--soft); font-size: 13px; margin: 4px 0 8px; }
+.persona ul { margin: 4px 0 8px; padding-left: 18px; font-size: 12.5px; }
+.persona .k { font-size: 11.5px; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters select, .filters input { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 13px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+.card { cursor: pointer; border-radius: 10px; overflow: hidden; background: var(--chip); position: relative; border: 0; padding: 0; text-align: left; color: inherit; font: inherit; }
+.card img { display: block; width: 100%; aspect-ratio: 9/16; object-fit: cover; }
+.card .ph { aspect-ratio: 9/16; display: flex; align-items: center; justify-content: center; color: var(--faint); font-size: 12px; padding: 8px; text-align: center; }
+.card .cap { padding: 6px 7px 8px; font-size: 11.5px; line-height: 1.3; }
+.card .cap b { display: block; font-size: 11px; color: var(--faint); }
+.card .done { position: absolute; top: 6px; right: 6px; background: var(--indigo); color: #fff; font-size: 10.5px; border-radius: 999px; padding: 1px 7px; }
+.check { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 13.5px; }
+.check li::before { content: "済"; display: inline-flex; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid var(--verm); color: var(--verm); font-size: 11px; align-items: center; justify-content: center; margin-right: 8px; }
+.check li.todo::before { content: ""; border-color: var(--faint); }
+a { color: var(--indigo); }
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); padding: 7px 10px; border-radius: 8px; font-size: 12.5px; max-width: 280px; z-index: 50; display: none; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+dialog { border: 0; border-radius: 18px; padding: 0; max-width: 760px; width: calc(100% - 32px); background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgba(11,18,34,.6); }
+.dlg { display: grid; grid-template-columns: 280px 1fr; gap: 18px; padding: 18px; }
+@media (max-width: 640px) { .dlg { grid-template-columns: 1fr; } }
+.dlg video, .dlg img { width: 100%; border-radius: 12px; background: #000; }
+.dlg pre { white-space: pre-wrap; font: inherit; font-size: 13px; background: var(--chip); padding: 10px; border-radius: 10px; max-height: 260px; overflow: auto; }
+.btn { background: var(--indigo); color: var(--panel); border: 0; border-radius: 9px; padding: 8px 12px; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="tip"></div>
+<dialog id="dlg"></dialog>
+<script>
+const D = /*__DATA__*/null
+const $ = (s, r = document) => r.querySelector(s)
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const fmt = (n) => (n == null ? '–' : n >= 10000 ? (n / 1000).toFixed(n >= 1e5 ? 0 : 1) + 'k' : Math.round(n).toLocaleString('en-GB'))
+const pct = (x, d = 1) => (x == null ? '–' : (x * 100).toFixed(d) + '%')
+const tz = D.timezone
+const when = (iso, o = {}) => iso ? new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...o }).format(new Date(iso)) : 'not scheduled'
+const byId = Object.fromEntries(D.reels.map((r) => [r.id, r]))
+const posted = D.reels.filter((r) => r.posted).sort((a, b) => a.posted.at.localeCompare(b.posted.at))
+
+/* tooltip: any element with data-tip */
+const tip = $('#tip')
+document.addEventListener('pointermove', (e) => {
+  const t = e.target.closest('[data-tip]')
+  if (!t) { tip.style.display = 'none'; return }
+  tip.innerHTML = t.dataset.tip
+  tip.style.display = 'block'
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8)
+  tip.style.left = x + 'px'; tip.style.top = e.clientY + 16 + 'px'
+})
+
+/** Single series vertical bars, baseline anchored, rounded data end. */
+function bars(items, { h = 170, label = (d) => d.label, hl = () => false } = {}) {
+  if (!items.length) return ''
+  const W = Math.max(320, items.length * 18), max = Math.max(...items.map((d) => d.value), 1)
+  const bw = Math.min(26, (W - 30) / items.length - 2)
+  const step = (W - 30) / items.length
+  const ticks = [0, 0.5, 1].map((f) => max * f)
+  let s = `<svg viewBox="0 0 ${W} ${h + 22}" preserveAspectRatio="none" style="height:${h + 22}px" role="img">`
+  for (const t of ticks) { const y = h - (t / max) * (h - 10); s += `<line x1="30" x2="${W}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="0" y="${y + 4}">${fmt(t)}</text>` }
+  items.forEach((d, i) => {
+    const x = 30 + i * step + (step - bw) / 2, bh = Math.max(2, (d.value / max) * (h - 10)), y = h - bh
+    const r = Math.min(4, bw / 2, bh)
+    s += `<path d="M${x},${h} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${h} Z" fill="${hl(d) ? 'var(--verm)' : 'var(--indigo)'}"/>`
+    s += `<rect x="${30 + i * step}" y="0" width="${step}" height="${h}" fill="transparent" data-tip="${esc(d.tip)}"/>`
+    if (items.length <= 40 || i % 3 === 0) s += `<text x="${x + bw / 2}" y="${h + 15}" text-anchor="middle">${esc(label(d))}</text>`
+  })
+  return s + '</svg>'
+}
+
+/** Single series line with a hover crosshair. */
+function line(points, { h = 150, color = 'var(--indigo)', name = '' } = {}) {
+  const pts = points.filter((p) => p.value != null)
+  if (pts.length < 2) return `<div class="empty">Not enough days yet.</div>`
+  const W = 520, min = Math.min(...pts.map((p) => p.value)), max = Math.max(...pts.map((p) => p.value))
+  const lo = name === 'followers' ? min * 0.98 : 0, span = Math.max(1, max - lo)
+  const X = (i) => 34 + (i / (pts.length - 1)) * (W - 40), Y = (v) => h - ((v - lo) / span) * (h - 14)
+  let s = `<svg viewBox="0 0 ${W} ${h + 22}" style="height:${h + 22}px">`
+  for (const f of [0, 0.5, 1]) { const v = lo + span * f; s += `<line x1="34" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/><text x="0" y="${Y(v) + 4}">${fmt(v)}</text>` }
+  s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(i) + ',' + Y(p.value)).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+  const last = pts[pts.length - 1]
+  s += `<circle cx="${X(pts.length - 1)}" cy="${Y(last.value)}" r="4" fill="${color}" stroke="var(--panel)" stroke-width="2"/>`
+  pts.forEach((p, i) => {
+    const w = (W - 40) / (pts.length - 1)
+    s += `<rect x="${X(i) - w / 2}" y="0" width="${w}" height="${h}" fill="transparent" data-tip="<b>${esc(fmt(p.value))}</b> ${name}<br>${esc(new Date(p.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }))}"/>`
+    if (i === 0 || i === pts.length - 1 || i % Math.ceil(pts.length / 6) === 0) s += `<text x="${X(i)}" y="${h + 16}" text-anchor="middle">${new Date(p.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</text>`
+  })
+  return s + '</svg>'
+}
+
+function gauge(x) {
+  const v = Math.max(0, Math.min(1, (x || 0) / 0.02)) // full scale at 2% of views installing
+  const a = Math.PI * (1 - v), r = 50, cx = 60, cy = 58
+  const ex = cx + r * Math.cos(a), ey = cy - r * Math.sin(a)
+  return `<svg viewBox="0 0 120 66"><path d="M10,58 A50,50 0 0 1 110,58" fill="none" stroke="var(--grid)" stroke-width="10" stroke-linecap="round"/>` +
+    (x ? `<path d="M10,58 A50,50 0 0 1 ${ex.toFixed(1)},${ey.toFixed(1)}" fill="none" stroke="var(--verm)" stroke-width="10" stroke-linecap="round"/>` : '') + '</svg>'
+}
+
+function openReel(id) {
+  const r = byId[id]
+  const dlg = $('#dlg')
+  const cap = [r.caption, r.hashtags.map((h) => '#' + h).join(' ')].join('\n\n')
+  dlg.innerHTML = `<div class="dlg"><div>${r.video ? `<video src="${r.video}" controls autoplay playsinline poster="${r.thumb || ''}"></video>` : r.thumb ? `<img src="${r.thumb}" alt="">` : '<div class="empty">Not rendered yet: reels render ' + r.id + '</div>'}</div>
+    <div><div class="chip">${esc(r.id)}</div><div class="chip">${esc(r.familyName)}</div><div class="chip">ends: ${esc(r.ending)}</div>${r.pro ? '<div class="chip pro">Pro shown</div>' : ''}
+    <h2 style="margin:10px 0 4px;font-size:20px;letter-spacing:-.01em">${esc(r.hook)}</h2>
+    <div class="hint">${esc(r.angleName)} · ${r.seconds}s · ${r.posted ? 'posted ' + when(r.posted.at) + (r.posted.views != null ? ' · ' + fmt(r.posted.views) + ' views' : '') : 'scheduled ' + when(r.at)}</div>
+    <pre id="capt">${esc(cap)}</pre>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="copy">Copy caption</button>${r.video ? `<a class="btn ghost" href="${r.video}" download>Download MP4</a>` : ''}<button class="btn ghost" onclick="document.getElementById('dlg').close()">Close</button></div></div></div>`
+  $('#copy', dlg).onclick = async (e) => { try { await navigator.clipboard.writeText(cap); e.target.textContent = 'Copied' } catch { e.target.textContent = 'Select the text to copy' } }
+  dlg.showModal()
+}
+document.addEventListener('click', (e) => { const t = e.target.closest('[data-reel]'); if (t) openReel(t.dataset.reel) })
+$('#dlg').addEventListener('click', (e) => { if (e.target.id === 'dlg') e.target.close() })
+
+function render() {
+  const T = D.totals
+  const ups = D.queue.map((id) => byId[id])
+  const viewsItems = posted.map((r) => ({ label: r.n, value: r.posted.views || 0, r, tip: `<b>${esc(r.id)}</b> ${esc(r.hook)}<br>${fmt(r.posted.views)} views${r.posted.mult ? ' · ' + r.posted.mult + 'x median' : ''}${r.posted.learned ? '<br>learned: ' + esc(r.posted.learned) : ''}` }))
+  const today = new Date().toISOString().slice(0, 10)
+
+  // calendar: this week and the next four
+  const start = new Date(); start.setHours(0, 0, 0, 0); start.setDate(start.getDate() - ((start.getDay() + 6) % 7) - (posted.length ? 7 : 0))
+  const slotsByDay = {}
+  for (const r of D.reels) {
+    const at = r.posted?.at || r.at
+    if (!at) continue
+    const d = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(new Date(at))
+    ;(slotsByDay[d] ||= []).push(r)
+  }
+  let cal = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<div class="dow">${d}</div>`).join('')
+  for (let i = 0; i < 35; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i)
+    const key = new Intl.DateTimeFormat('en-CA', { timeZone: tz }).format(d)
+    const list = (slotsByDay[key] || []).sort((a, b) => (a.posted?.at || a.at).localeCompare(b.posted?.at || b.at))
+    cal += `<div class="d ${key === today ? 'today' : ''}"><div class="dn">${d.getDate()} ${d.getDate() === 1 || i === 0 ? d.toLocaleDateString('en-GB', { month: 'short' }) : ''}</div>${list.map((r) => `<span class="slot ${r.posted ? 'done' : ''}" data-reel="${r.id}" data-tip="${esc(r.id + ' · ' + when(r.posted?.at || r.at, { weekday: undefined }))}<br>${esc(r.hook)}">${new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(r.posted?.at || r.at))} ${r.id}</span>`).join('')}</div>`
+  }
+
+  const maxFam = Math.max(...D.families.map((f) => f.mult || 0), 1)
+  const ledgerRows = [...posted].sort((a, b) => (b.posted.views || 0) - (a.posted.views || 0))
+  const fsteps = [['Views', T.views], ['Store visits', T.visits], ['Installs', T.installs], ['Pro', T.pro]]
+  const fmax = Math.max(T.views, 1)
+
+  $('#app').innerHTML = `
+  ${D.demo ? '<div class="banner">Simulated data. These numbers are made up to show how the dashboard reads once reels are posted. Run <code>reels dashboard</code> for your real numbers.</div>' : ''}
+  <header>
+    <div><h1><small>${esc(D.app.name)} · Instagram trial reels</small>Reels that find your next users</h1>
+    <div class="sub">${D.counts.scripts} scripts · ${D.counts.rendered} rendered · ${D.counts.posted} posted · ${D.counts.perDay} a day at ${D.counts.slots.join(', ')} (${esc(tz)}) · updated ${when(D.generatedAt)}</div></div>
+    <div class="sub"><a href="${esc(D.app.landingUrl)}">Landing page</a> · <a href="${esc(D.app.playUrl)}">Google Play</a></div>
+  </header>
+
+  <div class="grid kpis">
+    <div class="panel kpi"><div class="l">Trial reels</div><div class="v">${D.counts.scripts}</div><div class="s">${D.counts.rendered} ready to post</div></div>
+    <div class="panel kpi"><div class="l">Posted</div><div class="v">${D.counts.posted}</div><div class="s">${D.counts.perDay} a day</div></div>
+    <div class="panel kpi"><div class="l">Views</div><div class="v">${fmt(T.views)}</div><div class="s">${D.scored ? 'median ' + fmt(D.medianViews) + ' a reel' : 'from Instagram'}</div></div>
+    <div class="panel kpi"><div class="l">Followers</div><div class="v">${fmt(D.followers)}</div><div class="s">trial reels reach non-followers</div></div>
+    <div class="panel kpi"><div class="l">Installs</div><div class="v">${fmt(T.installs)}</div><div class="s">from Play Console</div></div>
+    <div class="panel kpi"><div class="l">Pro</div><div class="v">${fmt(T.pro)}</div><div class="s">one-time purchases</div></div>
+  </div>
+
+  <div class="grid two">
+    <div class="panel"><h2>Views per post</h2><div class="hint">In posting order. Red: 1.5x the median or better. Hover a bar for the hook.</div>
+      ${posted.length ? `<div class="scroll">${bars(viewsItems, { hl: (d) => (d.r.posted.mult || 0) >= 1.5 })}</div>` : '<div class="empty">Nothing posted yet. Post the first reel, then <code>reels insights</code> or <code>reels views r001 1234</code>.</div>'}
+      <ul class="learned">${D.learned.length ? D.learned.slice(0, 6).map((l) => `<li><b>learned:</b>${esc(l)}</li>`).join('') : '<li class="hint">Lessons appear after a few reels have had a day of views. Each one re-orders the queue.</li>'}</ul>
+    </div>
+    <div class="panel funnel"><h2>Funnel</h2><div class="hint">Views from Instagram; visits, installs and Pro from Play Console.</div>
+      ${fsteps.map(([k, v], i) => `<div class="row"><div>${k}</div><div><div class="bar" style="width:${v ? Math.max(1, Math.sqrt(v / fmax) * 100) : 0}%" data-tip="${esc(k)}: ${fmt(v)}"></div></div><div class="n">${fmt(v)}</div></div>${i ? `<div class="step">${pct(fsteps[i - 1][1] ? v / fsteps[i - 1][1] : null)} of ${fsteps[i - 1][0].toLowerCase()}</div>` : ''}`).join('')}
+      <div class="hint" style="margin-top:6px">Bar length is on a square root scale so the small steps stay visible.</div>
+      <div class="gauge">${gauge(T.viewToInstall)}<div><div class="big">${pct(T.viewToInstall, 2)}</div><div class="sub">of views became installs</div></div></div>
+    </div>
+  </div>
+
+  <div class="grid half" style="margin-top:14px">
+    <div class="panel"><h2>Daily views</h2><div class="hint">Across all reels.</div>${line(D.series.map((p) => ({ day: p.day, value: p.views })), { name: 'views' })}</div>
+    <div class="panel"><h2>Followers</h2><div class="hint">Snapshot each time insights are pulled.</div>${line(D.series.map((p) => ({ day: p.day, value: p.followers })), { name: 'followers', color: 'var(--verm)' })}</div>
+  </div>
+
+  <div class="grid half" style="margin-top:14px">
+    <div class="panel"><h2>Latest installs</h2><div class="hint">Which reel each day most likely came from is an estimate, weighted by views and recency.</div>
+      <div class="list">${D.feed.length ? D.feed.map((f) => `<div class="item">${f.from && byId[f.from].thumb ? `<img src="${byId[f.from].thumb}" alt="">` : '<div class="ph"></div>'}<div><b>${f.installs} install${f.installs === 1 ? '' : 's'}${f.pro ? `, ${f.pro} Pro` : ''}</b><div class="t">${new Date(f.day).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}${f.from ? ` · probably from <a href="#" data-reel="${f.from}">reel ${f.from.slice(1)}</a>` : ''}</div></div></div>`).join('') : '<div class="empty">No installs recorded yet. <code>reels funnel import play.csv</code> or <code>reels funnel add 2027-01-04 --installs 3</code>.</div>'}</div>
+    </div>
+    <div class="panel"><h2>Up next</h2><div class="hint">The queue, re-ordered by what has worked so far.</div>
+      <div class="list">${ups.slice(0, 6).map((r) => `<div class="item" data-reel="${r.id}" style="cursor:pointer">${r.thumb ? `<img src="${r.thumb}" alt="">` : '<div class="ph"></div>'}<div><b>${esc(r.hook)}</b><div class="t">${r.id} · ${when(r.at)} · ${esc(r.familyName)}${r.pro ? ' · <span class="chip pro">Pro</span>' : ''}</div></div></div>`).join('')}</div>
+    </div>
+  </div>
+
+  <section class="panel"><h2>Posting calendar</h2><div class="hint">Filled: posted. Outline: scheduled. Click any slot to see the reel.</div><div class="scroll"><div class="cal" style="min-width:640px">${cal}</div></div></section>
+
+  <section class="panel"><h2>Hook library</h2><div class="hint">Ten psychological levers. Scores come from your own views and get sharper with every post.</div>
+    <div class="scroll"><table><tr><th>Hook family</th><th>Why it works</th><th>Example</th><th class="num">Reels</th><th class="num">Posted</th><th>Views vs median</th></tr>
+    ${D.families.map((f) => `<tr><td><b>${esc(f.name)}</b></td><td style="color:var(--soft)">${esc(f.lever)}</td><td>${esc(f.example)}</td><td class="num">${f.reels}</td><td class="num">${f.n}</td><td style="white-space:nowrap">${f.mult ? `<span class="mbar" style="width:${(f.mult / maxFam) * 70}px;background:${f.mult >= 1 ? 'var(--indigo)' : 'var(--faint)'}"></span>${f.mult}x` : '<span style="color:var(--faint)">untested</span>'}</td></tr>`).join('')}</table></div>
+  </section>
+
+  <section><div class="panel"><h2>Audience</h2><div class="hint">Who the scripts talk to. Trial reels go to strangers first, so every script is written for someone who has never heard of the app.</div>
+    <div class="grid personas">${D.personas.map((p) => `<div class="persona panel" style="padding:12px 14px"><h3>${esc(p.name)}</h3><p>${esc(p.who)}</p><div class="k">Pains</div><ul>${p.pains.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><div class="k">Wants</div><ul>${p.wants.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><span class="chip">used in ${p.used} scripts</span></div>`).join('')}</div></div></section>
+
+  <section class="panel"><h2>Views ledger</h2><div class="hint">Every posted reel, best first. Installs per reel are estimates.</div>
+    ${ledgerRows.length ? `<div class="scroll"><table><tr><th>Reel</th><th>Hook</th><th>Posted</th><th class="num">Views</th><th class="num">vs median</th><th>Learned</th><th class="num">Installs (est.)</th></tr>
+    ${ledgerRows.map((r) => `<tr><td><a href="#" data-reel="${r.id}">${r.id}</a></td><td>${esc(r.hook)}</td><td style="white-space:nowrap">${when(r.posted.at, { hour: undefined, minute: undefined })}</td><td class="num">${fmt(r.posted.views)}</td><td class="num">${r.posted.mult ? r.posted.mult + 'x' : '–'}</td><td>${esc(r.posted.learned || '')}</td><td class="num">${r.est ? r.est.installs : '–'}</td></tr>`).join('')}</table></div>` : '<div class="empty">Empty until the first post.</div>'}
+  </section>
+
+  <section class="panel"><h2>All reels</h2><div class="hint">Click one to watch it, copy its caption or download the MP4.</div>
+    <div class="filters"><select id="fa"><option value="">Every angle</option>${[...new Set(D.reels.map((r) => r.angle))].map((a) => `<option value="${a}">${esc(D.reels.find((r) => r.angle === a).angleName)}</option>`).join('')}</select>
+    <select id="ff"><option value="">Every hook family</option>${D.families.map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select>
+    <select id="fs"><option value="">Posted and not</option><option value="posted">Posted</option><option value="queued">Not posted</option></select></div>
+    <div class="gallery" id="gal"></div>
+  </section>
+
+  <section class="panel"><h2>Work on your landing page</h2><div class="hint">Trial reels send people to your profile, then the bio link. Every step after the view is yours to tighten.</div>
+    <ul class="check">
+      <li>Bio link goes to <a href="${esc(D.app.landingUrl)}">the landing page</a>, which forwards straight to Google Play with an instagram UTM tag, so Play Console counts the visits.</li>
+      <li>The landing page repeats the line the reels use: your whole trip itinerary on one screen.</li>
+      <li class="todo">When a reel does 2x the median, pin it to the profile and repost it to your story with a link sticker to the landing page with ?r= and its number.</li>
+      <li class="todo">Export Play Console acquisition by UTM source each week and run <code>reels funnel import</code>.</li>
+      <li class="todo">Reply to every comment on a question ending reel within the first hour.</li>
+    </ul>
+  </section>`
+
+  const gal = $('#gal')
+  const draw = () => {
+    const a = $('#fa').value, f = $('#ff').value, s = $('#fs').value
+    gal.innerHTML = D.reels.filter((r) => (!a || r.angle === a) && (!f || r.family === f) && (!s || (s === 'posted') === Boolean(r.posted))).map((r) => `<button class="card" data-reel="${r.id}">${r.thumb ? `<img loading="lazy" src="${r.thumb}" alt="">` : `<div class="ph">${esc(r.hook)}</div>`}${r.posted ? `<span class="done">${fmt(r.posted.views)}</span>` : ''}<div class="cap"><b>${r.id} · ${esc(r.familyName)}</b>${esc(r.hook)}</div></button>`).join('')
+  }
+  for (const id of ['fa', 'ff', 'fs']) $('#' + id).onchange = draw
+  draw()
+}
+render()
+</script>
+</body>
+</html>

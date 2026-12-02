@@ -1,0 +1,109 @@
+{
+  "id": "r062",
+  "title": "Sheet versus app: Your spreadsheet did nothing wrong. Your phone did.",
+  "angle": "versus",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "recognition",
+    "line": "Your spreadsheet did nothing wrong. Your phone did.",
+    "index": 2
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "versus",
+    "family": "recognition",
+    "ending": "bio",
+    "open": "compare",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "import",
+    "export",
+    "one-screen",
+    "booking-paste",
+    "buy-list"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Your spreadsheet did nothing wrong. Your phone did.",
+      "hl": [
+        "Your",
+        "phone",
+        "did."
+      ],
+      "scene": {
+        "type": "compare",
+        "a": {
+          "title": "Sheet on a phone",
+          "items": [
+            "Pinch, zoom, scroll",
+            "Bookings copied cell by cell",
+            "One long shopping column"
+          ]
+        },
+        "b": {
+          "title": "TabiPlanner",
+          "items": [
+            "Whole trip on one screen",
+            "Paste a booking, get rows",
+            "Buy list by shop"
+          ]
+        },
+        "min": 3.6
+      }
+    },
+    {
+      "say": "Same trip. Same data. Built for the phone.",
+      "hl": [
+        "Built",
+        "for",
+        "the",
+        "phone."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "One screen"
+      }
+    },
+    {
+      "say": "Bring your sheet in, and you can always take it back out.",
+      "hl": [
+        "back",
+        "out."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.free",
+        "cy": 1000,
+        "box": "export.free",
+        "tag": "Free forever"
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Keep the sheet. Travel with the app."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "The spreadsheet is fine on a laptop. On a phone, TabiPlanner shows the same trip on one screen, turns pasted bookings into rows and groups the buy list by shop. Bring your sheet in and take it back out any time, free.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "spreadsheet",
+    "googlesheets",
+    "japantravel",
+    "travelplanning",
+    "itinerary"
+  ]
+}

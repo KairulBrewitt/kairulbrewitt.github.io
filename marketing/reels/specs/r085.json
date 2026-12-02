@@ -1,0 +1,122 @@
+{
+  "id": "r085",
+  "title": "Cherry blossom fortnight: 31 March. Haneda, 6:30am. Two weeks of Japan starts now.",
+  "angle": "sakura",
+  "persona": "first-timer",
+  "hook": {
+    "family": "scenario",
+    "line": "31 March. Haneda, 6:30am. Two weeks of Japan starts now.",
+    "index": 3
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "sakura",
+    "family": "scenario",
+    "ending": "plain",
+    "open": "app",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "one-screen",
+    "offline"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "31 March. Haneda, 6:30am. Two weeks of Japan starts now.",
+      "hl": [
+        "starts",
+        "now."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "31 Mar to 13 Apr"
+      }
+    },
+    {
+      "say": "Tokyo, then Kyoto, then Osaka.",
+      "hl": [
+        "Kyoto,",
+        "Osaka."
+      ],
+      "theme": "dark",
+      "scene": {
+        "type": "board",
+        "title": "EXAMPLE ITINERARY",
+        "rows": [
+          [
+            "31/3",
+            "Tokyo",
+            "5 nts"
+          ],
+          [
+            "5/4",
+            "Kyoto",
+            "4 nts"
+          ],
+          [
+            "9/4",
+            "Osaka",
+            "4 nts"
+          ],
+          [
+            "13/4",
+            "KIX",
+            "Home"
+          ]
+        ]
+      }
+    },
+    {
+      "say": "Day trips to Nikko, Nara, Himeji and Hiroshima.",
+      "hl": [
+        "Nikko,",
+        "Nara,",
+        "Himeji",
+        "Hiroshima."
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "daybyday",
+        "fit": true
+      }
+    },
+    {
+      "say": "Every day on one screen, and it all works with no signal.",
+      "hl": [
+        "no",
+        "signal."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "Works offline"
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Plan the fortnight on one screen."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "An example fourteen day Japan itinerary for cherry blossom season: Tokyo, Kyoto, Osaka, with day trips to Nikko, Nara, Himeji and Hiroshima. Planned in TabiPlanner, the whole trip on one screen, works offline. Bring your own plan from a spreadsheet.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "sakura",
+    "cherryblossom",
+    "japanitinerary",
+    "japantravel",
+    "kyoto"
+  ]
+}

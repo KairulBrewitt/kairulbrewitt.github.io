@@ -1,0 +1,126 @@
+{
+  "id": "r002",
+  "title": "One line becomes a row: This is the fastest way to add a stop to your itinerary.",
+  "angle": "quick-add",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "demo",
+    "line": "This is the fastest way to add a stop to your itinerary.",
+    "index": 0
+  },
+  "ending": "question",
+  "features": {
+    "angle": "quick-add",
+    "family": "demo",
+    "ending": "question",
+    "open": "app",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "quick-add"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "This is the fastest way to add a stop to your itinerary.",
+      "hl": [
+        "fastest"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "quick-00",
+        "zoom": 1.15,
+        "focus": "month.add",
+        "cy": 1050
+      }
+    },
+    {
+      "say": "Type one line.",
+      "hl": [
+        "one",
+        "line."
+      ],
+      "scene": {
+        "continue": true,
+        "frames": [
+          "quick-00",
+          "quick-01",
+          "quick-02",
+          "quick-03",
+          "quick-04",
+          "quick-05",
+          "quick-06",
+          "quick-07",
+          "quick-08",
+          "quick-09"
+        ],
+        "zoom": 1.55,
+        "focus": "quick-09.field",
+        "cy": 1080,
+        "min": 3,
+        "flipDur": 2.2
+      }
+    },
+    {
+      "say": "The time, the place and the cost get picked out for you.",
+      "hl": [
+        "picked",
+        "out"
+      ],
+      "scene": {
+        "continue": true,
+        "shot": "quick-done",
+        "zoom": 1.3,
+        "focus": "quick-done.row",
+        "cy": 1050,
+        "box": "quick-done.row",
+        "tag": "4:45 pm, ¥1,200, Chiyoda"
+      }
+    },
+    {
+      "say": "No form. No cells. One line.",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "No form.",
+          "No cells.",
+          {
+            "text": "One line.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Type it the way you would say it."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Type \"16:45 Kanda Shrine @Chiyoda ¥1200\" and TabiPlanner fills in the time, the place and the cost. A plain sentence stays a plain activity, always. Your whole Japan itinerary on one screen, works offline.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "japantravel",
+    "tokyotravel",
+    "travelplanning",
+    "itinerary",
+    "traveltips"
+  ],
+  "render": {
+    "hash": "ca3906e651",
+    "at": "2026-12-02T20:42:00.839Z",
+    "seconds": 16.35,
+    "fps": 30,
+    "bytes": 2928671,
+    "file": "out/reels/r002.mp4",
+    "cover": "out/reels/r002.jpg",
+    "coverAt": 3.4
+  }
+}

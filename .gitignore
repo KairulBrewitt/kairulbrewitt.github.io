@@ -1,0 +1,5 @@
+# reels toolkit: videos are rebuilt from the scripts, secrets never leave the machine
+marketing/out/
+marketing/node_modules/
+marketing/.env
+.DS_Store

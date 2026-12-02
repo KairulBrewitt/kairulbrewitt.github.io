@@ -1,0 +1,126 @@
+{
+  "id": "r074",
+  "title": "Grouped by shop: What to buy in Japan, sorted by shop.",
+  "angle": "buy-list",
+  "persona": "first-timer",
+  "hook": {
+    "family": "list",
+    "line": "What to buy in Japan, sorted by shop.",
+    "index": 2
+  },
+  "ending": "question",
+  "features": {
+    "angle": "buy-list",
+    "family": "list",
+    "ending": "question",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "buy-list",
+    "maps"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "What to buy in Japan, sorted by shop.",
+      "hl": [
+        "by",
+        "shop."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "buylist",
+        "fit": true
+      }
+    },
+    {
+      "say": "Everything to buy, grouped by the shop you'll be standing in.",
+      "hl": [
+        "the",
+        "shop"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "buylist",
+        "zoom": 1.3,
+        "focus": [
+          206,
+          205
+        ],
+        "cy": 1000,
+        "box": [
+          14,
+          128,
+          384,
+          150
+        ],
+        "tag": "Don Quijote"
+      }
+    },
+    {
+      "say": "Tap the shop name and it opens in Maps.",
+      "hl": [
+        "opens",
+        "in",
+        "Maps."
+      ],
+      "scene": {
+        "continue": true,
+        "box": [
+          14,
+          128,
+          200,
+          32
+        ],
+        "tap": [
+          80,
+          144
+        ],
+        "tag": "Opens in Maps"
+      }
+    },
+    {
+      "say": "Kit Kats, whisky, and a kitchen knife from Kappabashi.",
+      "hl": [
+        "Kappabashi."
+      ],
+      "scene": {
+        "continue": true,
+        "focus": [
+          206,
+          385
+        ],
+        "cy": 1050,
+        "box": [
+          14,
+          305,
+          384,
+          160
+        ],
+        "tag": "Kappabashi"
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "A shopping list you read in the shop."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Souvenirs and things to bring home, grouped by shop rather than kept in one long list, because you read it standing in the shop. Each shop name opens in Maps.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "japanshopping",
+    "donquijote",
+    "japantravel",
+    "souvenirs",
+    "kappabashi"
+  ]
+}

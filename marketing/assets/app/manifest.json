@@ -1,0 +1,555 @@
+{
+  "month": {
+    "note": "Whole trip month grid, 13 days to go",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "grid": [
+        14,
+        199,
+        384,
+        329
+      ],
+      "countdown": [
+        0,
+        86,
+        412,
+        38
+      ],
+      "header": [
+        14,
+        10,
+        169,
+        31
+      ],
+      "day": [
+        14,
+        612,
+        70,
+        22
+      ],
+      "views": [
+        15,
+        137,
+        382,
+        31
+      ],
+      "add": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "daybyday": {
+    "note": "Day by day view",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "list": [
+        14,
+        187,
+        384,
+        728
+      ]
+    }
+  },
+  "one": {
+    "note": "One day with hanko stamps and status stripes",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "strip": [
+        14,
+        184,
+        398,
+        96
+      ],
+      "list": [
+        14,
+        256,
+        384,
+        372
+      ],
+      "first": [
+        132,
+        326,
+        220,
+        25
+      ]
+    }
+  },
+  "buylist": {
+    "note": "Buy list grouped by shop",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "shop1": [
+        14,
+        260,
+        308,
+        393
+      ],
+      "shop2": [
+        14,
+        308,
+        287,
+        136
+      ],
+      "summary": [
+        14,
+        96,
+        384,
+        22
+      ]
+    }
+  },
+  "shortlist": {
+    "note": "Shortlist of maybes",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "list": [
+        14,
+        133,
+        384,
+        186
+      ]
+    }
+  },
+  "costs": {
+    "note": "Costs per currency, no conversion",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "totals": [
+        27,
+        116,
+        358,
+        111
+      ],
+      "first": [
+        14,
+        377,
+        279,
+        25
+      ]
+    }
+  },
+  "places": {
+    "note": "Places sheet grouped by leg",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "head": [
+        16,
+        44,
+        380,
+        124
+      ],
+      "list": [
+        16,
+        210,
+        380,
+        705
+      ]
+    }
+  },
+  "import": {
+    "note": "Importer reading a day-per-column sheet",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "layout": [
+        14,
+        182,
+        357,
+        45
+      ],
+      "roles": [
+        87,
+        268,
+        311,
+        593
+      ],
+      "preview": [
+        15,
+        627,
+        397,
+        288
+      ],
+      "read": [
+        14,
+        124,
+        384,
+        22
+      ]
+    }
+  },
+  "export": {
+    "note": "Export: backup, Excel, CSV, free forever",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "buttons": [
+        27,
+        107,
+        148,
+        95
+      ],
+      "free": [
+        27,
+        386,
+        358,
+        43
+      ]
+    }
+  },
+  "themes": {
+    "note": "Ten themes",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "grid": [
+        27,
+        74,
+        358,
+        283
+      ],
+      "night": [
+        27,
+        429,
+        100,
+        22
+      ]
+    }
+  },
+  "settings": {
+    "note": "Settings menu",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "getin": [
+        16,
+        357,
+        363,
+        25
+      ],
+      "getout": [
+        16,
+        449,
+        258,
+        25
+      ]
+    }
+  },
+  "night": {
+    "note": "Night mode month grid",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "grid": [
+        14,
+        199,
+        384,
+        329
+      ]
+    }
+  },
+  "merge": {
+    "note": "Merge with another phone (Pro)",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "button": [
+        27,
+        212,
+        229,
+        69
+      ],
+      "why": [
+        27,
+        394,
+        358,
+        86
+      ]
+    }
+  },
+  "print": {
+    "note": "Print or PDF or calendar (Pro)",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "buttons": [
+        27,
+        107,
+        186,
+        95
+      ],
+      "why": [
+        27,
+        212,
+        358,
+        162
+      ]
+    }
+  },
+  "booking": {
+    "note": "A pasted hotel confirmation becoming a row",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "head": [
+        16,
+        164,
+        380,
+        29
+      ],
+      "form": [
+        16,
+        321,
+        380,
+        540
+      ],
+      "cost": [
+        27,
+        746,
+        358,
+        22
+      ],
+      "summary": [
+        16,
+        746,
+        369,
+        149
+      ],
+      "add": [
+        16,
+        852,
+        105,
+        43
+      ]
+    }
+  },
+  "quick-00": {
+    "note": "Quick add, empty",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-01": {
+    "note": "Quick add typed 4 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-02": {
+    "note": "Quick add typed 8 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-03": {
+    "note": "Quick add typed 12 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-04": {
+    "note": "Quick add typed 16 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-05": {
+    "note": "Quick add typed 20 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-06": {
+    "note": "Quick add typed 24 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-07": {
+    "note": "Quick add typed 28 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        787,
+        308,
+        45
+      ]
+    }
+  },
+  "quick-08": {
+    "note": "Quick add typed 32 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        768,
+        308,
+        66
+      ]
+    }
+  },
+  "quick-09": {
+    "note": "Quick add typed 33 chars",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "field": [
+        14,
+        768,
+        308,
+        66
+      ]
+    }
+  },
+  "quick-added": {
+    "note": "Added, with the hint under the field",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "hint": [
+        175,
+        817,
+        223,
+        22
+      ]
+    }
+  },
+  "quick-done": {
+    "note": "The quick add row in the day, filled in",
+    "size": [
+      412,
+      915
+    ],
+    "boxes": {
+      "row": [
+        51,
+        649,
+        301,
+        34
+      ]
+    }
+  },
+  "grid": {
+    "note": "Tablet or laptop: the dense grid, every cell editable",
+    "size": [
+      960,
+      1400
+    ],
+    "boxes": {
+      "table": null
+    }
+  }
+}

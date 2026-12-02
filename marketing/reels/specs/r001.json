@@ -1,0 +1,125 @@
+{
+  "id": "r001",
+  "title": "The spreadsheet comes with you: Your Japan trip is already in a spreadsheet.",
+  "angle": "import",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "recognition",
+    "line": "Your Japan trip is already in a spreadsheet.",
+    "index": 0
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "import",
+    "family": "recognition",
+    "ending": "plain",
+    "open": "spreadsheet",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "import",
+    "one-screen",
+    "offline"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Your Japan trip is already in a spreadsheet.",
+      "hl": [
+        "spreadsheet."
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "laptop"
+      }
+    },
+    {
+      "say": "Fine on a laptop. Miserable on a phone.",
+      "hl": [
+        "Miserable"
+      ],
+      "soft": [
+        "Fine",
+        "on",
+        "a",
+        "laptop."
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "phone",
+        "min": 3.4
+      }
+    },
+    {
+      "say": "So I built an app that reads the sheet you already have",
+      "hl": [
+        "already",
+        "have"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "import",
+        "zoom": 1.25,
+        "focus": "import.layout",
+        "cy": 980,
+        "box": "import.layout",
+        "tag": "It works out the layout"
+      }
+    },
+    {
+      "say": "and puts the whole trip on one screen.",
+      "hl": [
+        "one",
+        "screen."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "14 days, one screen"
+      }
+    },
+    {
+      "say": "No account. No server. Works with no signal.",
+      "scene": {
+        "type": "stamps",
+        "items": [
+          "No account",
+          "No server",
+          "Works with no signal"
+        ]
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Bring the spreadsheet you already have."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Your trip is already in a spreadsheet. Fine on a laptop, miserable on a phone. TabiPlanner reads the sheet you already have (CSV, Excel or JSON, days across the columns included) and shows the whole trip on one screen. No account, works offline.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "travelplanning",
+    "itinerary",
+    "spreadsheet",
+    "japantrip"
+  ],
+  "render": {
+    "hash": "83cef90563",
+    "at": "2026-12-02T20:41:25.642Z",
+    "seconds": 19.25,
+    "fps": 30,
+    "bytes": 4779917,
+    "file": "out/reels/r001.mp4",
+    "cover": "out/reels/r001.jpg",
+    "coverAt": 2.55
+  }
+}

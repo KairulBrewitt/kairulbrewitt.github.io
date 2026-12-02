@@ -1,0 +1,135 @@
+{
+  "id": "r015",
+  "title": "The day as one route: Your whole day in Japan, as one Google Maps route.",
+  "angle": "route",
+  "persona": "rural-explorer",
+  "hook": {
+    "family": "demo",
+    "line": "Your whole day in Japan, as one Google Maps route.",
+    "index": 0
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "route",
+    "family": "demo",
+    "ending": "bio",
+    "open": "app",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "pro"
+  },
+  "claims": [
+    "route",
+    "pricing"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Your whole day in Japan, as one Google Maps route.",
+      "hl": [
+        "one",
+        "Google",
+        "Maps",
+        "route."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "box": "one.list"
+      }
+    },
+    {
+      "say": "With Pro, the whole day opens in Google Maps as one route.",
+      "hl": [
+        "one",
+        "route."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.6,
+        "focus": [
+          330,
+          266
+        ],
+        "cy": 950,
+        "box": [
+          338,
+          252,
+          52,
+          30
+        ],
+        "tag": "The route chip, on every day"
+      }
+    },
+    {
+      "say": "Stop by stop, in the order you planned them.",
+      "hl": [
+        "in",
+        "the",
+        "order"
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.2,
+        "focus": [
+          206,
+          440
+        ],
+        "cy": 1100,
+        "box": "one.list",
+        "tag": "5 stops"
+      }
+    },
+    {
+      "say": "Free users still open every place on its own. Pro just saves the taps.",
+      "hl": [
+        "saves",
+        "the",
+        "taps."
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "Every place opens in Maps",
+            "sub": "Free"
+          },
+          {
+            "text": "The whole day as one route",
+            "sub": "Pro, one payment"
+          }
+        ]
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "The whole day, one route.",
+        "fine": "Shown: TabiPlanner Pro features. The app itself is free."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Every place in TabiPlanner opens in Google Maps, free. With Pro, the route chip on each day opens the whole day as one route, stop by stop, in the order you planned. One payment, never a subscription.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "kyoto",
+    "japantravel",
+    "googlemaps",
+    "travelplanning",
+    "itinerary"
+  ],
+  "render": {
+    "hash": "5934b6e7fa",
+    "at": "2026-12-02T20:50:20.484Z",
+    "seconds": 19.1,
+    "fps": 30,
+    "bytes": 3843138,
+    "file": "out/reels/r015.mp4",
+    "cover": "out/reels/r015.jpg",
+    "coverAt": 2.98
+  }
+}

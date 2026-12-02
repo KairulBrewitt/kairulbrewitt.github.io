@@ -1,0 +1,119 @@
+{
+  "id": "r052",
+  "title": "Fourteen days, one screen: You open your itinerary and scroll. And scroll.",
+  "angle": "one-screen",
+  "persona": "first-timer",
+  "hook": {
+    "family": "recognition",
+    "line": "You open your itinerary and scroll. And scroll.",
+    "index": 2
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "one-screen",
+    "family": "recognition",
+    "ending": "plain",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "one-screen",
+    "countdown"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "You open your itinerary and scroll. And scroll.",
+      "hl": [
+        "And",
+        "scroll."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "fit": true
+      }
+    },
+    {
+      "say": "Tokyo, Kyoto, Osaka. Every day at a glance.",
+      "hl": [
+        "Every",
+        "day"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "31 Mar to 13 Apr"
+      }
+    },
+    {
+      "say": "Tap a day for the detail.",
+      "hl": [
+        "the",
+        "detail."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "box": "one.list",
+        "tag": "One day, every stop"
+      }
+    },
+    {
+      "say": "Booked things get a stamp.",
+      "hl": [
+        "stamp."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.4,
+        "focus": [
+          206,
+          360
+        ],
+        "cy": 1100,
+        "box": [
+          14,
+          256,
+          384,
+          222
+        ],
+        "tag": "Booked"
+      }
+    },
+    {
+      "say": "On a laptop it's the full grid, every cell editable.",
+      "hl": [
+        "every",
+        "cell",
+        "editable."
+      ],
+      "scene": {
+        "type": "tablet",
+        "shot": "grid"
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Your whole trip on one screen."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "On a phone, a month grid with every day of the trip and a summary in each cell. Tap a day for the detail. On a tablet or laptop, the dense grid with every row visible and every cell editable.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "itinerary",
+    "travelplanning",
+    "japanitinerary",
+    "tripplanner"
+  ]
+}

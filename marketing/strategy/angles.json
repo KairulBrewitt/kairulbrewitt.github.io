@@ -1,0 +1,2971 @@
+{
+  "note": "Twenty five angles, each a reel body with four hooks from different families. 25 x 4 = the first 100 trial reels. compose.mjs turns each (angle, hook) into reels/specs/rNNN.json: hook beat, body beats, ending. Claims reference product.json; every Pro claim says Pro on screen. Box names like \"import.preview\" come from assets/app/manifest.json, measured by capture-app.mjs.",
+  "angles": [
+    {
+      "id": "import",
+      "name": "The spreadsheet comes with you",
+      "theme": "light",
+      "claims": [
+        "import",
+        "one-screen",
+        "offline"
+      ],
+      "open": {
+        "type": "sheet",
+        "mode": "laptop"
+      },
+      "body": [
+        {
+          "say": "Fine on a laptop. Miserable on a phone.",
+          "hl": [
+            "Miserable"
+          ],
+          "soft": [
+            "Fine",
+            "on",
+            "a",
+            "laptop."
+          ],
+          "scene": {
+            "type": "sheet",
+            "mode": "phone",
+            "min": 3.4
+          }
+        },
+        {
+          "say": "So I built an app that reads the sheet you already have",
+          "hl": [
+            "already",
+            "have"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "import",
+            "zoom": 1.25,
+            "focus": "import.layout",
+            "cy": 980,
+            "box": "import.layout",
+            "tag": "It works out the layout"
+          }
+        },
+        {
+          "say": "and puts the whole trip on one screen.",
+          "hl": [
+            "one",
+            "screen."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "box": "month.grid",
+            "tag": "14 days, one screen"
+          }
+        },
+        {
+          "say": "No account. No server. Works with no signal.",
+          "scene": {
+            "type": "stamps",
+            "items": [
+              "No account",
+              "No server",
+              "Works with no signal"
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Bring the spreadsheet you already have.",
+      "caption": "Your trip is already in a spreadsheet. Fine on a laptop, miserable on a phone. TabiPlanner reads the sheet you already have (CSV, Excel or JSON, days across the columns included) and shows the whole trip on one screen. No account, works offline.",
+      "hashtags": [
+        "japantravel",
+        "travelplanning",
+        "itinerary",
+        "spreadsheet",
+        "japantrip"
+      ],
+      "hooks": [
+        {
+          "family": "recognition",
+          "say": "Your Japan trip is already in a spreadsheet.",
+          "hl": [
+            "spreadsheet."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Planning Japan in a spreadsheet?",
+          "hl": [
+            "spreadsheet?"
+          ]
+        },
+        {
+          "family": "contrarian",
+          "say": "Don't move your trip out of the spreadsheet. Bring it with you.",
+          "hl": [
+            "Bring",
+            "it",
+            "with",
+            "you."
+          ]
+        },
+        {
+          "family": "pov",
+          "say": "POV: your colour coded trip spreadsheet, on a phone.",
+          "hl": [
+            "on",
+            "a",
+            "phone."
+          ],
+          "scene": {
+            "type": "sheet",
+            "mode": "phone",
+            "min": 3.2
+          },
+          "drop": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quick-add",
+      "name": "One line becomes a row",
+      "theme": "light",
+      "claims": [
+        "quick-add"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "quick-00",
+        "zoom": 1.15,
+        "focus": "month.add",
+        "cy": 1050
+      },
+      "body": [
+        {
+          "say": "Type one line.",
+          "hl": [
+            "one",
+            "line."
+          ],
+          "scene": {
+            "continue": true,
+            "frames": [
+              "quick-00",
+              "quick-01",
+              "quick-02",
+              "quick-03",
+              "quick-04",
+              "quick-05",
+              "quick-06",
+              "quick-07",
+              "quick-08",
+              "quick-09"
+            ],
+            "zoom": 1.55,
+            "focus": "quick-09.field",
+            "cy": 1080,
+            "min": 3.0,
+            "flipDur": 2.2
+          }
+        },
+        {
+          "say": "The time, the place and the cost get picked out for you.",
+          "hl": [
+            "picked",
+            "out"
+          ],
+          "scene": {
+            "continue": true,
+            "shot": "quick-done",
+            "zoom": 1.3,
+            "focus": "quick-done.row",
+            "cy": 1050,
+            "box": "quick-done.row",
+            "tag": "4:45 pm, ¥1,200, Chiyoda"
+          }
+        },
+        {
+          "say": "No form. No cells. One line.",
+          "scene": {
+            "type": "big",
+            "lines": [
+              "No form.",
+              "No cells.",
+              {
+                "text": "One line.",
+                "hl": true
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Type it the way you would say it.",
+      "caption": "Type \"16:45 Kanda Shrine @Chiyoda ¥1200\" and TabiPlanner fills in the time, the place and the cost. A plain sentence stays a plain activity, always. Your whole Japan itinerary on one screen, works offline.",
+      "hashtags": [
+        "japantravel",
+        "tokyotravel",
+        "travelplanning",
+        "itinerary",
+        "traveltips"
+      ],
+      "hooks": [
+        {
+          "family": "demo",
+          "say": "This is the fastest way to add a stop to your itinerary.",
+          "hl": [
+            "fastest"
+          ]
+        },
+        {
+          "family": "demo",
+          "say": "Watch one line turn into an itinerary row.",
+          "hl": [
+            "one",
+            "line"
+          ]
+        },
+        {
+          "family": "number",
+          "say": "One line. Four fields filled in.",
+          "hl": [
+            "Four",
+            "fields"
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "Still typing your trip into six spreadsheet cells?",
+          "hl": [
+            "six",
+            "spreadsheet",
+            "cells?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "booking-paste",
+      "name": "Paste the confirmation",
+      "theme": "light",
+      "claims": [
+        "booking-paste"
+      ],
+      "open": {
+        "type": "mail",
+        "title": "Booking confirmed",
+        "from": "Hotel Gracery Shinjuku",
+        "app": "Mail",
+        "lines": [
+          "1-19-1 Kabukicho, Shinjuku, Tokyo",
+          "Check-in: Wed, 31 Mar 2027, 15:00",
+          "Check-out: Sat, 3 Apr 2027, 11:00",
+          "Confirmation number: 4471-882301",
+          "Superior Twin Room, 3 nights",
+          "Total: 78,600 JPY"
+        ],
+        "marks": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "paste": true,
+        "min": 3.6
+      },
+      "body": [
+        {
+          "say": "Paste the whole thing into TabiPlanner.",
+          "hl": [
+            "Paste"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "booking",
+            "zoom": 0.92,
+            "top": 590
+          }
+        },
+        {
+          "say": "It picks out the dates, the times and the cost",
+          "hl": [
+            "dates,",
+            "times",
+            "cost"
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.3,
+            "focus": [
+              206,
+              395
+            ],
+            "cy": 1120,
+            "box": [
+              16,
+              300,
+              380,
+              190
+            ],
+            "tag": "Check in, check out, times"
+          }
+        },
+        {
+          "say": "and asks you, instead of guessing.",
+          "hl": [
+            "asks",
+            "you,"
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.3,
+            "focus": "booking.summary",
+            "cy": 1100,
+            "box": "booking.summary",
+            "tag": "You check it, then add both"
+          }
+        },
+        {
+          "say": "Hotels, flights, trains, hire cars, restaurants.",
+          "theme": "dark",
+          "scene": {
+            "type": "board",
+            "title": "PASTE ANY OF THESE",
+            "rows": [
+              [
+                "15:00",
+                "Hotel",
+                "Ready"
+              ],
+              [
+                "06:30",
+                "Flight",
+                "Ready"
+              ],
+              [
+                "09:20",
+                "Shinkansen",
+                "Ready"
+              ],
+              [
+                "10:00",
+                "Hire car",
+                "Ready"
+              ],
+              [
+                "19:30",
+                "Restaurant",
+                "Ready"
+              ]
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Paste a booking, get the rows.",
+      "caption": "Copy the confirmation email, paste it into TabiPlanner, and the dates, times, costs and reference numbers come out as itinerary rows. Hotels, flights, trains, hire cars and restaurants. Where it cannot be sure, it asks instead of guessing.",
+      "hashtags": [
+        "japantravel",
+        "travelhacks",
+        "travelplanning",
+        "itinerary",
+        "tripplanner"
+      ],
+      "hooks": [
+        {
+          "family": "pain",
+          "say": "Stop copying booking emails into your itinerary by hand.",
+          "hl": [
+            "by",
+            "hand."
+          ]
+        },
+        {
+          "family": "demo",
+          "say": "Watch a hotel email turn into two itinerary rows.",
+          "hl": [
+            "two",
+            "itinerary",
+            "rows."
+          ]
+        },
+        {
+          "family": "scenario",
+          "say": "Check in is at three. The address is somewhere in your email.",
+          "hl": [
+            "somewhere",
+            "in",
+            "your",
+            "email."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "How many booking emails is your trip spread across?",
+          "hl": [
+            "booking",
+            "emails"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offline",
+      "name": "Zero bars",
+      "theme": "dark",
+      "claims": [
+        "offline",
+        "maps"
+      ],
+      "open": {
+        "type": "flap",
+        "text": "0",
+        "label": "BARS OF SIGNAL",
+        "kicker": "NIKKO, 08:00"
+      },
+      "body": [
+        {
+          "say": "Your whole itinerary still opens.",
+          "hl": [
+            "still",
+            "opens."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "one",
+            "status": "nosignal",
+            "box": "one.list",
+            "tag": "Every screen, no internet"
+          }
+        },
+        {
+          "say": "Every place opens in Google Maps, using the offline areas on your phone.",
+          "hl": [
+            "offline",
+            "areas"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "places",
+            "status": "nosignal",
+            "zoom": 1.2,
+            "focus": [
+              206,
+              330
+            ],
+            "cy": 1050,
+            "box": [
+              16,
+              200,
+              380,
+              250
+            ],
+            "tag": "Tap a place, Maps opens"
+          }
+        },
+        {
+          "say": "No account. No server. No signal needed.",
+          "scene": {
+            "type": "stamps",
+            "items": [
+              "No account",
+              "No server",
+              "No signal needed"
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Built for rural Japan, not for wifi.",
+      "caption": "Rural Japan does not care about your data plan. TabiPlanner works offline: the whole itinerary, every day, and every place one tap from Google Maps using the offline areas already on your phone. No account.",
+      "hashtags": [
+        "japantravel",
+        "nikko",
+        "japantrip",
+        "travelplanning",
+        "traveltips"
+      ],
+      "hooks": [
+        {
+          "family": "scenario",
+          "say": "Day trip to Nikko. Zero bars of signal.",
+          "hl": [
+            "Zero",
+            "bars"
+          ]
+        },
+        {
+          "family": "pov",
+          "say": "POV: you're in the Japan Alps and your trip plan needs wifi.",
+          "hl": [
+            "needs",
+            "wifi."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Does your trip plan work with no signal?",
+          "hl": [
+            "no",
+            "signal?"
+          ]
+        },
+        {
+          "family": "list",
+          "say": "What your Japan plan needs when there's no signal.",
+          "hl": [
+            "no",
+            "signal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-screen",
+      "name": "Fourteen days, one screen",
+      "theme": "light",
+      "claims": [
+        "one-screen",
+        "countdown"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "month",
+        "fit": true
+      },
+      "body": [
+        {
+          "say": "Tokyo, Kyoto, Osaka. Every day at a glance.",
+          "hl": [
+            "Every",
+            "day"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "box": "month.grid",
+            "tag": "31 Mar to 13 Apr"
+          }
+        },
+        {
+          "say": "Tap a day for the detail.",
+          "hl": [
+            "the",
+            "detail."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "one",
+            "box": "one.list",
+            "tag": "One day, every stop"
+          }
+        },
+        {
+          "say": "Booked things get a stamp.",
+          "hl": [
+            "stamp."
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.4,
+            "focus": [
+              206,
+              360
+            ],
+            "cy": 1100,
+            "box": [
+              14,
+              256,
+              384,
+              222
+            ],
+            "tag": "Booked"
+          }
+        },
+        {
+          "say": "On a laptop it's the full grid, every cell editable.",
+          "hl": [
+            "every",
+            "cell",
+            "editable."
+          ],
+          "scene": {
+            "type": "tablet",
+            "shot": "grid"
+          }
+        }
+      ],
+      "ctaLine": "Your whole trip on one screen.",
+      "caption": "On a phone, a month grid with every day of the trip and a summary in each cell. Tap a day for the detail. On a tablet or laptop, the dense grid with every row visible and every cell editable.",
+      "hashtags": [
+        "japantravel",
+        "itinerary",
+        "travelplanning",
+        "japanitinerary",
+        "tripplanner"
+      ],
+      "hooks": [
+        {
+          "family": "number",
+          "say": "14 days of Japan on one phone screen.",
+          "hl": [
+            "one",
+            "phone",
+            "screen."
+          ]
+        },
+        {
+          "family": "contrarian",
+          "say": "You don't need a travel app. You need one screen.",
+          "hl": [
+            "one",
+            "screen."
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "You open your itinerary and scroll. And scroll.",
+          "hl": [
+            "And",
+            "scroll."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Can you see your whole trip at once?",
+          "hl": [
+            "whole",
+            "trip"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "export",
+      "name": "Easy to leave",
+      "theme": "light",
+      "claims": [
+        "export"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.buttons",
+        "cy": 900,
+        "box": "export.buttons"
+      },
+      "body": [
+        {
+          "say": "Every trip goes back out as a spreadsheet. Free, forever.",
+          "hl": [
+            "Free,",
+            "forever."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "export",
+            "zoom": 1.25,
+            "focus": "export.free",
+            "cy": 1000,
+            "box": "export.free",
+            "tag": "Never trapped in here"
+          }
+        },
+        {
+          "say": "Frozen header. Filters. Currency formats. Subtotals per day.",
+          "theme": "dark",
+          "scene": {
+            "type": "big",
+            "size": 104,
+            "lines": [
+              "Frozen header.",
+              "Filters.",
+              "Currency formats.",
+              {
+                "text": "Day subtotals.",
+                "hl": true
+              }
+            ]
+          }
+        },
+        {
+          "say": "And it imports straight back in. A round trip, not a dead end.",
+          "hl": [
+            "round",
+            "trip,"
+          ],
+          "scene": {
+            "type": "stamps",
+            "items": [
+              {
+                "text": "Excel",
+                "sub": "Formatted, four sheets"
+              },
+              {
+                "text": "CSV",
+                "sub": "The plain table"
+              },
+              {
+                "text": "Backup",
+                "sub": "Plain JSON, opens in a text editor"
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Leave with a better spreadsheet than you brought.",
+      "caption": "Export to CSV, JSON or a formatted Excel workbook whenever you like, free forever. The Excel file has a frozen header, filters, currency formats, status colours and per day subtotals, and it imports straight back in.",
+      "hashtags": [
+        "excel",
+        "spreadsheet",
+        "travelplanning",
+        "japantravel",
+        "itinerary"
+      ],
+      "hooks": [
+        {
+          "family": "contrarian",
+          "say": "My trip app's best feature: how easy it is to leave.",
+          "hl": [
+            "easy",
+            "it",
+            "is",
+            "to",
+            "leave."
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "Scared to move your trip out of Excel? Don't be.",
+          "hl": [
+            "Don't",
+            "be."
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "You'll want your spreadsheet back one day. Here it is.",
+          "hl": [
+            "Here",
+            "it",
+            "is."
+          ]
+        },
+        {
+          "family": "founder",
+          "say": "I made sure you can leave my app with a better spreadsheet.",
+          "hl": [
+            "better",
+            "spreadsheet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "merge",
+      "name": "Two phones, no accounts",
+      "theme": "dark",
+      "claims": [
+        "merge",
+        "pricing"
+      ],
+      "open": {
+        "type": "big",
+        "lines": [
+          "Two phones.",
+          "One trip.",
+          {
+            "text": "No accounts.",
+            "hl": true
+          }
+        ]
+      },
+      "body": [
+        {
+          "say": "With Pro, send the trip to your partner as a file. Any app you like.",
+          "hl": [
+            "as",
+            "a",
+            "file."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "merge",
+            "zoom": 1.2,
+            "focus": "merge.button",
+            "cy": 950,
+            "box": "merge.button",
+            "tag": "Pro"
+          }
+        },
+        {
+          "say": "Changes merge field by field, so you both keep your edits.",
+          "hl": [
+            "both",
+            "keep"
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.2,
+            "focus": "merge.why",
+            "cy": 1050,
+            "box": "merge.why",
+            "tag": "Conflicts shown, never hidden"
+          }
+        },
+        {
+          "say": "Receiving is free. Sending is part of Pro, one payment.",
+          "hl": [
+            "one",
+            "payment."
+          ],
+          "scene": {
+            "type": "stamps",
+            "items": [
+              {
+                "text": "No accounts"
+              },
+              {
+                "text": "No server"
+              },
+              {
+                "text": "Receiving is free",
+                "sub": "Sending is Pro, paid once"
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Plan it together, no accounts.",
+      "caption": "Planning with someone else? With TabiPlanner Pro, send the trip as a file, however you like. Changes merge field by field, so you both keep your edits, and anything that conflicts is shown rather than resolved behind your back. Receiving a trip is free. No accounts, no server.",
+      "hashtags": [
+        "couplestravel",
+        "japantravel",
+        "travelplanning",
+        "itinerary",
+        "travelcouple"
+      ],
+      "hooks": [
+        {
+          "family": "number",
+          "say": "Two phones. One trip. No accounts.",
+          "hl": [
+            "No",
+            "accounts."
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "Whose copy of the itinerary is the right one?",
+          "hl": [
+            "right",
+            "one?"
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Planning with someone who never has the latest version?",
+          "hl": [
+            "latest",
+            "version?"
+          ]
+        },
+        {
+          "family": "pov",
+          "say": "POV: you both edited the itinerary and nobody lost anything.",
+          "hl": [
+            "nobody",
+            "lost",
+            "anything."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "name": "On paper",
+      "theme": "light",
+      "claims": [
+        "print"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "print",
+        "zoom": 1.25,
+        "focus": "print.buttons",
+        "cy": 900,
+        "box": "print.buttons",
+        "tag": "Pro"
+      },
+      "body": [
+        {
+          "say": "With Pro, the whole trip prints on one A4 page. Or a PDF.",
+          "hl": [
+            "one",
+            "A4",
+            "page."
+          ],
+          "scene": {
+            "continue": true,
+            "focus": "print.why",
+            "cy": 1000,
+            "box": "print.why",
+            "tag": "Days never split across a page"
+          }
+        },
+        {
+          "say": "It's one file with nothing to fetch, so it prints with no signal.",
+          "hl": [
+            "no",
+            "signal."
+          ],
+          "scene": {
+            "type": "flap",
+            "text": "1",
+            "label": "PAGE, WHOLE TRIP",
+            "kicker": "A4 OR PDF"
+          }
+        },
+        {
+          "say": "For the hotel desk, the hire car counter, or your mum.",
+          "hl": [
+            "your",
+            "mum."
+          ],
+          "scene": {
+            "type": "stamps",
+            "items": [
+              "The hotel desk",
+              "The hire car counter",
+              "Your mum"
+            ]
+          }
+        }
+      ],
+      "ctaLine": "The whole trip, on one page.",
+      "caption": "TabiPlanner Pro prints the whole trip on one A4 page, black on white, with days that never break across a page. Save it as a PDF, send it to a printer on the wifi, or keep the file to hand to whoever is meeting you.",
+      "hashtags": [
+        "japantravel",
+        "travelplanning",
+        "itinerary",
+        "printable",
+        "familytravel"
+      ],
+      "hooks": [
+        {
+          "family": "scenario",
+          "say": "The hotel desk wants your itinerary on paper.",
+          "hl": [
+            "on",
+            "paper."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Does your mum want a copy of the trip?",
+          "hl": [
+            "your",
+            "mum"
+          ]
+        },
+        {
+          "family": "number",
+          "say": "Fourteen days on one sheet of A4.",
+          "hl": [
+            "one",
+            "sheet",
+            "of",
+            "A4."
+          ]
+        },
+        {
+          "family": "demo",
+          "say": "Your phone itinerary, as a printed page.",
+          "hl": [
+            "printed",
+            "page."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "buy-list",
+      "name": "Grouped by shop",
+      "theme": "light",
+      "claims": [
+        "buy-list",
+        "maps"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "buylist",
+        "fit": true
+      },
+      "body": [
+        {
+          "say": "Everything to buy, grouped by the shop you'll be standing in.",
+          "hl": [
+            "the",
+            "shop"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "buylist",
+            "zoom": 1.3,
+            "focus": [
+              206,
+              205
+            ],
+            "cy": 1000,
+            "box": [
+              14,
+              128,
+              384,
+              150
+            ],
+            "tag": "Don Quijote"
+          }
+        },
+        {
+          "say": "Tap the shop name and it opens in Maps.",
+          "hl": [
+            "opens",
+            "in",
+            "Maps."
+          ],
+          "scene": {
+            "continue": true,
+            "box": [
+              14,
+              128,
+              200,
+              32
+            ],
+            "tap": [
+              80,
+              144
+            ],
+            "tag": "Opens in Maps"
+          }
+        },
+        {
+          "say": "Kit Kats, whisky, and a kitchen knife from Kappabashi.",
+          "hl": [
+            "Kappabashi."
+          ],
+          "scene": {
+            "continue": true,
+            "focus": [
+              206,
+              385
+            ],
+            "cy": 1050,
+            "box": [
+              14,
+              305,
+              384,
+              160
+            ],
+            "tag": "Kappabashi"
+          }
+        }
+      ],
+      "ctaLine": "A shopping list you read in the shop.",
+      "caption": "Souvenirs and things to bring home, grouped by shop rather than kept in one long list, because you read it standing in the shop. Each shop name opens in Maps.",
+      "hashtags": [
+        "japanshopping",
+        "donquijote",
+        "japantravel",
+        "souvenirs",
+        "kappabashi"
+      ],
+      "hooks": [
+        {
+          "family": "recognition",
+          "say": "Your Japan shopping list is one long note. In no order.",
+          "hl": [
+            "In",
+            "no",
+            "order."
+          ]
+        },
+        {
+          "family": "scenario",
+          "say": "Don Quijote, 11pm, and you can't remember what you came for.",
+          "hl": [
+            "what",
+            "you",
+            "came",
+            "for."
+          ]
+        },
+        {
+          "family": "list",
+          "say": "What to buy in Japan, sorted by shop.",
+          "hl": [
+            "by",
+            "shop."
+          ]
+        },
+        {
+          "family": "pov",
+          "say": "POV: you finally reach Kappabashi and forget why you came.",
+          "hl": [
+            "forget",
+            "why",
+            "you",
+            "came."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "costs",
+      "name": "Yen stays yen",
+      "theme": "light",
+      "claims": [
+        "costs"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "costs",
+        "zoom": 1.2,
+        "focus": "costs.totals",
+        "cy": 900,
+        "box": "costs.totals"
+      },
+      "body": [
+        {
+          "say": "Yen stays yen. Dollars stay dollars.",
+          "hl": [
+            "Yen",
+            "stays",
+            "yen."
+          ],
+          "scene": {
+            "continue": true,
+            "tag": "A subtotal per currency"
+          }
+        },
+        {
+          "say": "No conversion, no guessing. Just what you actually paid.",
+          "hl": [
+            "actually",
+            "paid."
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.1,
+            "focus": [
+              206,
+              470
+            ],
+            "cy": 1100,
+            "box": [
+              14,
+              340,
+              384,
+              260
+            ],
+            "tag": "Every cost, as paid"
+          }
+        },
+        {
+          "say": "It works with no network, so the totals never wait for a rate.",
+          "hl": [
+            "no",
+            "network,"
+          ],
+          "scene": {
+            "type": "flap",
+            "text": "283850",
+            "label": "YEN, WHOLE TRIP",
+            "kicker": "PLUS A$68"
+          }
+        }
+      ],
+      "ctaLine": "Every cost in the currency you paid.",
+      "caption": "Track what things cost in the currency you paid in, with subtotals per currency. No exchange rates, no network call, no invented numbers.",
+      "hashtags": [
+        "japantravel",
+        "travelbudget",
+        "budgettravel",
+        "yen",
+        "travelplanning"
+      ],
+      "hooks": [
+        {
+          "family": "pain",
+          "say": "Stop converting yen in your head.",
+          "hl": [
+            "in",
+            "your",
+            "head."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "How much is the trip actually costing, in yen?",
+          "hl": [
+            "in",
+            "yen?"
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "Your budget column has yen and dollars in the same cell.",
+          "hl": [
+            "same",
+            "cell."
+          ]
+        },
+        {
+          "family": "number",
+          "say": "283,850 yen and 68 dollars. Kept apart on purpose.",
+          "hl": [
+            "on",
+            "purpose."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "name": "Built not to lose your trip",
+      "theme": "dark",
+      "claims": [
+        "safety",
+        "export"
+      ],
+      "open": {
+        "type": "flap",
+        "text": "2",
+        "label": "COPIES OF YOUR TRIP",
+        "kicker": "EVERY CHANGE"
+      },
+      "body": [
+        {
+          "say": "Every change is written twice, to two copies on your phone.",
+          "hl": [
+            "written",
+            "twice,"
+          ],
+          "scene": {
+            "type": "stamps",
+            "items": [
+              {
+                "text": "Copy one",
+                "sub": "Written on every change"
+              },
+              {
+                "text": "Copy two",
+                "sub": "Written on every change"
+              },
+              {
+                "text": "Dated snapshots",
+                "sub": "Go back after a bad edit"
+              }
+            ]
+          }
+        },
+        {
+          "say": "Dated snapshots take you back after a bad import.",
+          "hl": [
+            "back"
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "phone",
+            "shot": "settings",
+            "zoom": 1.2,
+            "focus": [
+              206,
+              600
+            ],
+            "cy": 1050,
+            "box": [
+              16,
+              652,
+              380,
+              60
+            ],
+            "tag": "Restore points"
+          }
+        },
+        {
+          "say": "And all of it is free. You never pay to keep your trip safe.",
+          "hl": [
+            "never",
+            "pay"
+          ],
+          "theme": "dark",
+          "scene": {
+            "type": "big",
+            "lines": [
+              "Two copies.",
+              "Snapshots.",
+              "Undo.",
+              {
+                "text": "All free.",
+                "hl": true
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Built not to lose your trip.",
+      "caption": "Every change is written twice, to two independent copies on the phone. Dated snapshots let you go back after a bad edit or a wrong import, and undo covers the rest. All of it is free: you never have to pay to keep your trip safe.",
+      "hashtags": [
+        "travelplanning",
+        "japantravel",
+        "itinerary",
+        "tripplanner",
+        "traveltips"
+      ],
+      "hooks": [
+        {
+          "family": "number",
+          "say": "Two copies of your trip, every time you change anything.",
+          "hl": [
+            "Two",
+            "copies"
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "One bad paste and the itinerary is gone.",
+          "hl": [
+            "is",
+            "gone."
+          ]
+        },
+        {
+          "family": "founder",
+          "say": "Losing the trip was the one thing I would not allow.",
+          "hl": [
+            "Losing",
+            "the",
+            "trip"
+          ]
+        },
+        {
+          "family": "question",
+          "say": "What happens to your plan if you delete the wrong thing?",
+          "hl": [
+            "wrong",
+            "thing?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "themes",
+      "name": "Made to be looked at",
+      "theme": "light",
+      "claims": [
+        "themes"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "themes",
+        "zoom": 1.25,
+        "focus": "themes.grid",
+        "cy": 950,
+        "box": "themes.grid"
+      },
+      "body": [
+        {
+          "say": "Ten themes, each with a dark palette that was measured, not guessed.",
+          "hl": [
+            "measured,"
+          ],
+          "scene": {
+            "continue": true,
+            "tag": "One free, nine with Pro"
+          }
+        },
+        {
+          "say": "Night mode, for checking tomorrow on the last train.",
+          "hl": [
+            "last",
+            "train."
+          ],
+          "theme": "dark",
+          "scene": {
+            "type": "phone",
+            "shot": "night",
+            "box": "night.grid",
+            "tag": "Night mode"
+          }
+        },
+        {
+          "say": "Indigo and vermillion on washi, with hanko stamps for anything booked.",
+          "hl": [
+            "hanko",
+            "stamps"
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "phone",
+            "shot": "one",
+            "zoom": 1.35,
+            "focus": [
+              206,
+              360
+            ],
+            "cy": 1080,
+            "box": [
+              14,
+              256,
+              384,
+              222
+            ],
+            "tag": "Rail poster, the default"
+          }
+        }
+      ],
+      "ctaLine": "A trip planner worth looking at.",
+      "caption": "Ten themes, each with a dark palette that was measured, not guessed. The default is indigo and vermillion on washi with hanko stamps in the day view. One theme and night mode are free, the other nine come with Pro.",
+      "hashtags": [
+        "japantravel",
+        "aesthetic",
+        "travelplanning",
+        "itinerary",
+        "japanaesthetic"
+      ],
+      "hooks": [
+        {
+          "family": "contrarian",
+          "say": "Your itinerary deserves better than gridlines.",
+          "hl": [
+            "better",
+            "than",
+            "gridlines."
+          ]
+        },
+        {
+          "family": "pov",
+          "say": "POV: checking tomorrow's plan on the last train back.",
+          "hl": [
+            "last",
+            "train",
+            "back."
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "Your trip is beautiful. Your spreadsheet isn't.",
+          "hl": [
+            "isn't."
+          ]
+        },
+        {
+          "family": "founder",
+          "say": "I spent far too long on the colours of my trip planner.",
+          "hl": [
+            "the",
+            "colours"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "countdown",
+      "name": "Thirteen days to go",
+      "theme": "dark",
+      "claims": [
+        "countdown"
+      ],
+      "open": {
+        "type": "flap",
+        "text": "13",
+        "label": "DAYS TO GO",
+        "kicker": "HANEDA, 31 MARCH"
+      },
+      "body": [
+        {
+          "say": "A countdown to departure, right at the top.",
+          "hl": [
+            "countdown"
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "zoom": 1.3,
+            "focus": [
+              206,
+              100
+            ],
+            "cy": 900,
+            "box": "month.countdown",
+            "tag": "9 of 46 booked"
+          }
+        },
+        {
+          "say": "Everything booked gets a little red stamp.",
+          "hl": [
+            "red",
+            "stamp."
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "phone",
+            "shot": "one",
+            "zoom": 1.4,
+            "focus": [
+              206,
+              360
+            ],
+            "cy": 1100,
+            "box": [
+              14,
+              256,
+              384,
+              222
+            ],
+            "tag": "Booked"
+          }
+        },
+        {
+          "say": "So you always know what's still left to book.",
+          "hl": [
+            "still",
+            "left"
+          ],
+          "theme": "dark",
+          "scene": {
+            "type": "board",
+            "title": "STILL TO BOOK",
+            "rows": [
+              [
+                "11:00",
+                "teamLab",
+                "Booked"
+              ],
+              [
+                "09:20",
+                "Shinkansen",
+                "Booked"
+              ],
+              [
+                "19:00",
+                "Kobe beef",
+                "To do"
+              ],
+              [
+                "08:00",
+                "Nikko train",
+                "To do"
+              ]
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Count down to the trip.",
+      "caption": "A countdown to departure and a stamp on everything booked, so the main screen always says how many days are left and how much is still to book.",
+      "hashtags": [
+        "japantravel",
+        "countdown",
+        "japantrip",
+        "travelplanning",
+        "itinerary"
+      ],
+      "hooks": [
+        {
+          "family": "number",
+          "say": "13 days to go. 9 of 46 things booked.",
+          "hl": [
+            "9",
+            "of",
+            "46"
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Do you know what you still haven't booked?",
+          "hl": [
+            "still",
+            "haven't",
+            "booked?"
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "The best part of a trip is the countdown.",
+          "hl": [
+            "countdown."
+          ]
+        },
+        {
+          "family": "list",
+          "say": "The little red stamp that means it's booked.",
+          "hl": [
+            "red",
+            "stamp"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "places",
+      "name": "Every place, one tap",
+      "theme": "light",
+      "claims": [
+        "maps"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "places",
+        "zoom": 1.15,
+        "focus": "places.head",
+        "cy": 820,
+        "box": "places.head"
+      },
+      "body": [
+        {
+          "say": "Every place in the trip, grouped by where you're staying.",
+          "hl": [
+            "where",
+            "you're",
+            "staying."
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.2,
+            "focus": [
+              206,
+              330
+            ],
+            "cy": 1050,
+            "box": [
+              16,
+              200,
+              380,
+              250
+            ],
+            "tag": "39 places, 3 stays"
+          }
+        },
+        {
+          "say": "Tap one and it opens in Google Maps.",
+          "hl": [
+            "opens"
+          ],
+          "scene": {
+            "continue": true,
+            "tap": [
+              360,
+              268
+            ],
+            "box": [
+              16,
+              255,
+              380,
+              34
+            ],
+            "tag": "Opens in Maps"
+          }
+        },
+        {
+          "say": "No coordinates. No setup. Just tap.",
+          "scene": {
+            "type": "big",
+            "lines": [
+              "No coordinates.",
+              "No setup.",
+              {
+                "text": "Just tap.",
+                "hl": true
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "Every place, one tap from Maps.",
+      "caption": "Tap any location to open it in Google Maps, using the offline areas already on your phone. No coordinates to enter and nothing to set up. The Places sheet lists every location in the trip, grouped by leg.",
+      "hashtags": [
+        "japantravel",
+        "googlemaps",
+        "travelhacks",
+        "travelplanning",
+        "tokyo"
+      ],
+      "hooks": [
+        {
+          "family": "pain",
+          "say": "Stop copying addresses into Google Maps one by one.",
+          "hl": [
+            "one",
+            "by",
+            "one."
+          ]
+        },
+        {
+          "family": "number",
+          "say": "39 places. One tap each.",
+          "hl": [
+            "One",
+            "tap",
+            "each."
+          ]
+        },
+        {
+          "family": "scenario",
+          "say": "Shinjuku, 6pm. Where was that ramen place?",
+          "hl": [
+            "ramen",
+            "place?"
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Is every place in your itinerary one tap from a map?",
+          "hl": [
+            "one",
+            "tap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "route",
+      "name": "The day as one route",
+      "theme": "light",
+      "claims": [
+        "route",
+        "pricing"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "one",
+        "box": "one.list"
+      },
+      "body": [
+        {
+          "say": "With Pro, the whole day opens in Google Maps as one route.",
+          "hl": [
+            "one",
+            "route."
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.6,
+            "focus": [
+              330,
+              266
+            ],
+            "cy": 950,
+            "box": [
+              338,
+              252,
+              52,
+              30
+            ],
+            "tag": "The route chip, on every day"
+          }
+        },
+        {
+          "say": "Stop by stop, in the order you planned them.",
+          "hl": [
+            "in",
+            "the",
+            "order"
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.2,
+            "focus": [
+              206,
+              440
+            ],
+            "cy": 1100,
+            "box": "one.list",
+            "tag": "5 stops"
+          }
+        },
+        {
+          "say": "Free users still open every place on its own. Pro just saves the taps.",
+          "hl": [
+            "saves",
+            "the",
+            "taps."
+          ],
+          "scene": {
+            "type": "stamps",
+            "items": [
+              {
+                "text": "Every place opens in Maps",
+                "sub": "Free"
+              },
+              {
+                "text": "The whole day as one route",
+                "sub": "Pro, one payment"
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "The whole day, one route.",
+      "caption": "Every place in TabiPlanner opens in Google Maps, free. With Pro, the route chip on each day opens the whole day as one route, stop by stop, in the order you planned. One payment, never a subscription.",
+      "hashtags": [
+        "kyoto",
+        "japantravel",
+        "googlemaps",
+        "travelplanning",
+        "itinerary"
+      ],
+      "hooks": [
+        {
+          "family": "demo",
+          "say": "Your whole day in Japan, as one Google Maps route.",
+          "hl": [
+            "one",
+            "Google",
+            "Maps",
+            "route."
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "Stop adding stops to Google Maps one at a time.",
+          "hl": [
+            "one",
+            "at",
+            "a",
+            "time."
+          ]
+        },
+        {
+          "family": "scenario",
+          "say": "Kyoto, day two. Five stops, one route.",
+          "hl": [
+            "one",
+            "route."
+          ]
+        },
+        {
+          "family": "number",
+          "say": "Five stops. One tap to route them.",
+          "hl": [
+            "One",
+            "tap"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "name": "Into your calendar",
+      "theme": "light",
+      "claims": [
+        "calendar",
+        "pricing"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "print",
+        "zoom": 1.25,
+        "focus": "print.buttons",
+        "cy": 900,
+        "box": [
+          27,
+          160,
+          186,
+          42
+        ],
+        "tag": "Add to calendar, Pro"
+      },
+      "body": [
+        {
+          "say": "With Pro, the whole trip goes into your calendar as one file.",
+          "hl": [
+            "your",
+            "calendar"
+          ],
+          "scene": {
+            "type": "flap",
+            "text": "14",
+            "label": "DAYS, ONE FILE",
+            "kicker": "ADD TO CALENDAR"
+          }
+        },
+        {
+          "say": "A 6:30am landing stays 6:30am, whatever time zone your phone is in.",
+          "hl": [
+            "stays",
+            "6:30am,"
+          ],
+          "scene": {
+            "type": "board",
+            "title": "IN YOUR CALENDAR",
+            "rows": [
+              [
+                "06:30",
+                "Haneda",
+                "Booked"
+              ],
+              [
+                "08:00",
+                "Limo bus",
+                "Booked"
+              ],
+              [
+                "12:30",
+                "Ramen",
+                "Planned"
+              ],
+              [
+                "16:00",
+                "Gyoen",
+                "Planned"
+              ]
+            ]
+          },
+          "theme": "dark"
+        },
+        {
+          "say": "One payment, never a subscription.",
+          "hl": [
+            "never",
+            "a",
+            "subscription."
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "big",
+            "lines": [
+              "One payment.",
+              {
+                "text": "Never a subscription.",
+                "hl": true
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "The trip, in your calendar.",
+      "caption": "TabiPlanner Pro adds the whole trip to your calendar as one .ics file. Times are written as local time, so a 6:30am landing in Tokyo stays 6:30am whatever time zone your phone is set to. One payment, never a subscription.",
+      "hashtags": [
+        "japantravel",
+        "travelplanning",
+        "itinerary",
+        "productivity",
+        "traveltips"
+      ],
+      "hooks": [
+        {
+          "family": "recognition",
+          "say": "Your calendar has no idea you're going to Japan.",
+          "hl": [
+            "no",
+            "idea"
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "Stop typing flight times into your calendar.",
+          "hl": [
+            "flight",
+            "times"
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Is your trip in your calendar yet?",
+          "hl": [
+            "calendar",
+            "yet?"
+          ]
+        },
+        {
+          "family": "number",
+          "say": "Fourteen days into your calendar in one go.",
+          "hl": [
+            "one",
+            "go."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shortlist",
+      "name": "The maybes",
+      "theme": "light",
+      "claims": [
+        "shortlist"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "shortlist",
+        "zoom": 1.2,
+        "focus": "shortlist.list",
+        "cy": 880,
+        "box": "shortlist.list"
+      },
+      "body": [
+        {
+          "say": "Not every idea has a day yet. That's what the shortlist is for.",
+          "hl": [
+            "shortlist"
+          ],
+          "scene": {
+            "continue": true,
+            "tag": "Three maybes"
+          }
+        },
+        {
+          "say": "Onsen night. Golden Gai. A baseball game.",
+          "scene": {
+            "type": "big",
+            "size": 110,
+            "lines": [
+              "Onsen night.",
+              "Golden Gai.",
+              {
+                "text": "Baseball game.",
+                "hl": true
+              }
+            ]
+          }
+        },
+        {
+          "say": "When you pick a day, move it into the plan.",
+          "hl": [
+            "into",
+            "the",
+            "plan."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "box": "month.grid",
+            "tag": "Assign it to a day"
+          }
+        }
+      ],
+      "ctaLine": "Somewhere for the maybes.",
+      "caption": "Every trip has a list of maybes. TabiPlanner keeps them on a shortlist with no date, and when you decide which day, you assign it and it joins the plan.",
+      "hashtags": [
+        "japantravel",
+        "tokyo",
+        "travelplanning",
+        "itinerary",
+        "japantrip"
+      ],
+      "hooks": [
+        {
+          "family": "recognition",
+          "say": "Your trip's list of maybes lives in your notes app.",
+          "hl": [
+            "notes",
+            "app."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Where do the maybe ideas go in your itinerary?",
+          "hl": [
+            "maybe",
+            "ideas"
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "Stop squeezing maybes into days you haven't planned.",
+          "hl": [
+            "maybes"
+          ]
+        },
+        {
+          "family": "pov",
+          "say": "POV: you finally decide which night is onsen night.",
+          "hl": [
+            "onsen",
+            "night."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laptop-grid",
+      "name": "Laptop grid, phone calendar",
+      "theme": "light",
+      "claims": [
+        "one-screen"
+      ],
+      "open": {
+        "type": "tablet",
+        "shot": "grid"
+      },
+      "body": [
+        {
+          "say": "On a laptop it's the grid you're used to. Every cell editable.",
+          "hl": [
+            "Every",
+            "cell",
+            "editable."
+          ],
+          "scene": {
+            "type": "tablet",
+            "shot": "grid",
+            "scroll": 0.35
+          }
+        },
+        {
+          "say": "On the phone it turns into a calendar you can actually read.",
+          "hl": [
+            "actually",
+            "read."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "box": "month.grid",
+            "tag": "Same trip"
+          }
+        },
+        {
+          "say": "Same trip. One app. Both screens.",
+          "scene": {
+            "type": "big",
+            "lines": [
+              "Same trip.",
+              "One app.",
+              {
+                "text": "Both screens.",
+                "hl": true
+              }
+            ]
+          }
+        }
+      ],
+      "ctaLine": "The grid on a laptop, a calendar on a phone.",
+      "caption": "On a tablet or a laptop, TabiPlanner is the dense grid a spreadsheet person wants, every row visible and every cell editable in place. On a phone, the same trip becomes a month grid you can actually read.",
+      "hashtags": [
+        "spreadsheet",
+        "travelplanning",
+        "japantravel",
+        "itinerary",
+        "productivity"
+      ],
+      "hooks": [
+        {
+          "family": "contrarian",
+          "say": "Keep the grid for the laptop. Use a calendar on the phone.",
+          "hl": [
+            "calendar",
+            "on",
+            "the",
+            "phone."
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "You plan on the laptop. You travel with the phone.",
+          "hl": [
+            "travel",
+            "with",
+            "the",
+            "phone."
+          ]
+        },
+        {
+          "family": "number",
+          "say": "One trip. Two layouts. Zero copying.",
+          "hl": [
+            "Zero",
+            "copying."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Why does your itinerary look the same on a phone?",
+          "hl": [
+            "on",
+            "a",
+            "phone?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-account",
+      "name": "No sign up",
+      "theme": "dark",
+      "claims": [
+        "offline",
+        "export"
+      ],
+      "open": {
+        "type": "big",
+        "lines": [
+          "No sign up.",
+          "No email.",
+          {
+            "text": "No password.",
+            "hl": true
+          }
+        ]
+      },
+      "body": [
+        {
+          "say": "Open the app and the trip is right there.",
+          "hl": [
+            "right",
+            "there."
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "fit": true
+          }
+        },
+        {
+          "say": "There's nothing to log in to, because there's no server.",
+          "hl": [
+            "no",
+            "server."
+          ],
+          "theme": "dark",
+          "scene": {
+            "type": "stamps",
+            "items": [
+              "No account",
+              "No server",
+              "Your trip stays on your phone"
+            ]
+          }
+        },
+        {
+          "say": "And you can take every byte back out, any time.",
+          "hl": [
+            "every",
+            "byte"
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "phone",
+            "shot": "export",
+            "zoom": 1.25,
+            "focus": "export.buttons",
+            "cy": 950,
+            "box": "export.buttons",
+            "tag": "Free, always"
+          }
+        }
+      ],
+      "ctaLine": "Open it. Your trip is there.",
+      "caption": "No account, no sign in, no server. The trip lives on your phone in two copies, and you can export every byte of it as Excel, CSV or a plain JSON backup whenever you like.",
+      "hashtags": [
+        "privacy",
+        "travelplanning",
+        "japantravel",
+        "itinerary",
+        "noaccount"
+      ],
+      "hooks": [
+        {
+          "family": "pain",
+          "say": "Tired of travel apps that want your email first?",
+          "hl": [
+            "your",
+            "email",
+            "first?"
+          ]
+        },
+        {
+          "family": "number",
+          "say": "Zero accounts. Zero passwords. One trip.",
+          "hl": [
+            "Zero",
+            "passwords."
+          ]
+        },
+        {
+          "family": "contrarian",
+          "say": "The best login screen is no login screen.",
+          "hl": [
+            "no",
+            "login",
+            "screen."
+          ]
+        },
+        {
+          "family": "founder",
+          "say": "I refused to put a login screen in my app.",
+          "hl": [
+            "refused"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "founder",
+      "name": "One developer, one trip",
+      "theme": "light",
+      "claims": [
+        "import",
+        "one-screen"
+      ],
+      "open": {
+        "type": "sheet",
+        "mode": "laptop"
+      },
+      "body": [
+        {
+          "say": "One developer, no funding. I built it for my own trip to Japan.",
+          "hl": [
+            "my",
+            "own",
+            "trip"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "box": "month.grid",
+            "tag": "The real plan"
+          }
+        },
+        {
+          "say": "The only test that mattered: do I stop opening the spreadsheet?",
+          "hl": [
+            "stop",
+            "opening"
+          ],
+          "scene": {
+            "type": "sheet",
+            "mode": "phone",
+            "min": 3.4
+          }
+        },
+        {
+          "say": "So it reads your spreadsheet too.",
+          "hl": [
+            "your",
+            "spreadsheet"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "import",
+            "zoom": 1.1,
+            "focus": "import.preview",
+            "cy": 1100,
+            "box": "import.preview",
+            "tag": "Preview before anything is added"
+          }
+        }
+      ],
+      "ctaLine": "Made by one person, for one trip.",
+      "caption": "TabiPlanner is made by one developer with no funding. It started as a planner for my own trip to Japan, with one test of success: I stop opening the spreadsheet. It reads yours too.",
+      "hashtags": [
+        "indiedev",
+        "buildinpublic",
+        "japantravel",
+        "travelplanning",
+        "solofounder"
+      ],
+      "hooks": [
+        {
+          "family": "founder",
+          "say": "I built a trip planner with one goal: stop opening my spreadsheet.",
+          "hl": [
+            "stop",
+            "opening",
+            "my",
+            "spreadsheet."
+          ]
+        },
+        {
+          "family": "founder",
+          "say": "One developer. No funding. One trip to Japan.",
+          "hl": [
+            "One",
+            "trip",
+            "to",
+            "Japan."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "What happens when a spreadsheet person builds a trip app?",
+          "hl": [
+            "spreadsheet",
+            "person"
+          ]
+        },
+        {
+          "family": "contrarian",
+          "say": "I didn't want an app. I wanted my spreadsheet on a phone.",
+          "hl": [
+            "on",
+            "a",
+            "phone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "name": "Never a subscription",
+      "theme": "dark",
+      "claims": [
+        "pricing"
+      ],
+      "open": {
+        "type": "big",
+        "lines": [
+          "Free.",
+          "One payment.",
+          {
+            "text": "Never a subscription.",
+            "hl": true
+          }
+        ]
+      },
+      "body": [
+        {
+          "say": "The free version has a small banner, and everything you need for one trip.",
+          "hl": [
+            "everything"
+          ],
+          "scene": {
+            "type": "stamps",
+            "items": [
+              {
+                "text": "Free",
+                "sub": "One trip, import, every export, restore points"
+              },
+              {
+                "text": "Pro, paid once",
+                "sub": "No banner, every trip, print, calendar, routes"
+              }
+            ]
+          }
+        },
+        {
+          "say": "Your trip lasts two weeks. Your planner shouldn't bill you every month.",
+          "hl": [
+            "every",
+            "month."
+          ],
+          "scene": {
+            "type": "flap",
+            "text": "1",
+            "label": "PAYMENT, EVER",
+            "kicker": "PRO"
+          }
+        }
+      ],
+      "ctaLine": "Free. Pay once if you want more.",
+      "caption": "TabiPlanner is free with a small banner: one trip with everything in it, import, all three export formats and dated restore points. One payment, once, never a subscription, removes the banner and adds every trip, sending to another phone, printing, calendar export, day routes and all ten themes.",
+      "hashtags": [
+        "nosubscription",
+        "travelplanning",
+        "japantravel",
+        "itinerary",
+        "indiedev"
+      ],
+      "hooks": [
+        {
+          "family": "contrarian",
+          "say": "A trip lasts two weeks. Why is your planner a subscription?",
+          "hl": [
+            "a",
+            "subscription?"
+          ]
+        },
+        {
+          "family": "number",
+          "say": "One payment. Every trip, forever.",
+          "hl": [
+            "forever."
+          ]
+        },
+        {
+          "family": "pain",
+          "say": "Just cancelled another travel app subscription?",
+          "hl": [
+            "subscription?"
+          ]
+        },
+        {
+          "family": "founder",
+          "say": "I refused to make my trip planner a subscription.",
+          "hl": [
+            "subscription."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sakura",
+      "name": "Cherry blossom fortnight",
+      "theme": "light",
+      "claims": [
+        "one-screen",
+        "offline"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "31 Mar to 13 Apr"
+      },
+      "body": [
+        {
+          "say": "Tokyo, then Kyoto, then Osaka.",
+          "hl": [
+            "Kyoto,",
+            "Osaka."
+          ],
+          "theme": "dark",
+          "scene": {
+            "type": "board",
+            "title": "EXAMPLE ITINERARY",
+            "rows": [
+              [
+                "31/3",
+                "Tokyo",
+                "5 nts"
+              ],
+              [
+                "5/4",
+                "Kyoto",
+                "4 nts"
+              ],
+              [
+                "9/4",
+                "Osaka",
+                "4 nts"
+              ],
+              [
+                "13/4",
+                "KIX",
+                "Home"
+              ]
+            ]
+          }
+        },
+        {
+          "say": "Day trips to Nikko, Nara, Himeji and Hiroshima.",
+          "hl": [
+            "Nikko,",
+            "Nara,",
+            "Himeji",
+            "Hiroshima."
+          ],
+          "theme": "light",
+          "scene": {
+            "type": "phone",
+            "shot": "daybyday",
+            "fit": true
+          }
+        },
+        {
+          "say": "Every day on one screen, and it all works with no signal.",
+          "hl": [
+            "no",
+            "signal."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "box": "month.grid",
+            "tag": "Works offline"
+          }
+        }
+      ],
+      "ctaLine": "Plan the fortnight on one screen.",
+      "caption": "An example fourteen day Japan itinerary for cherry blossom season: Tokyo, Kyoto, Osaka, with day trips to Nikko, Nara, Himeji and Hiroshima. Planned in TabiPlanner, the whole trip on one screen, works offline. Bring your own plan from a spreadsheet.",
+      "hashtags": [
+        "sakura",
+        "cherryblossom",
+        "japanitinerary",
+        "japantravel",
+        "kyoto"
+      ],
+      "hooks": [
+        {
+          "family": "number",
+          "say": "14 days in Japan for cherry blossom season, on one screen.",
+          "hl": [
+            "on",
+            "one",
+            "screen."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Going to Japan for the cherry blossoms?",
+          "hl": [
+            "cherry",
+            "blossoms?"
+          ]
+        },
+        {
+          "family": "list",
+          "say": "Tokyo, Kyoto, Osaka in 14 days. Here's the whole plan.",
+          "hl": [
+            "the",
+            "whole",
+            "plan."
+          ]
+        },
+        {
+          "family": "scenario",
+          "say": "31 March. Haneda, 6:30am. Two weeks of Japan starts now.",
+          "hl": [
+            "starts",
+            "now."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "day-one",
+      "name": "Day one in Tokyo",
+      "theme": "light",
+      "claims": [
+        "one-screen",
+        "offline"
+      ],
+      "open": {
+        "type": "flap",
+        "text": "06:30",
+        "label": "HANEDA, DAY ONE",
+        "kicker": "WED 31 MAR"
+      },
+      "body": [
+        {
+          "say": "Limousine bus to Shinjuku. Drop the bags. First ramen.",
+          "hl": [
+            "First",
+            "ramen."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "one",
+            "zoom": 1.15,
+            "focus": [
+              206,
+              420
+            ],
+            "cy": 1080,
+            "box": "one.list",
+            "tag": "Day one, planned"
+          }
+        },
+        {
+          "say": "Shinjuku Gyoen before it closes at six. Stay awake until nine.",
+          "hl": [
+            "Stay",
+            "awake"
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.5,
+            "focus": [
+              206,
+              560
+            ],
+            "cy": 1080,
+            "box": [
+              14,
+              530,
+              384,
+              74
+            ],
+            "tag": "Notes on every stop"
+          }
+        },
+        {
+          "say": "The whole day, readable with no signal.",
+          "hl": [
+            "no",
+            "signal."
+          ],
+          "scene": {
+            "type": "stamps",
+            "items": [
+              "Times",
+              "Costs in yen",
+              "Notes",
+              "No signal needed"
+            ],
+            "every": 0.45
+          }
+        }
+      ],
+      "ctaLine": "Every day of the trip, planned like this.",
+      "caption": "An example first day in Tokyo after an overnight flight: Haneda at 6:30, the limousine bus to Shinjuku, bags at the hotel, first ramen, Shinjuku Gyoen before it closes, then stay awake until nine. Planned in TabiPlanner, readable with no signal.",
+      "hashtags": [
+        "tokyo",
+        "tokyotravel",
+        "japantravel",
+        "haneda",
+        "shinjuku"
+      ],
+      "hooks": [
+        {
+          "family": "scenario",
+          "say": "You land at Haneda at 6:30am. Now what?",
+          "hl": [
+            "Now",
+            "what?"
+          ]
+        },
+        {
+          "family": "list",
+          "say": "Day one in Tokyo, planned around jet lag.",
+          "hl": [
+            "jet",
+            "lag."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "What do you do on your first day in Tokyo?",
+          "hl": [
+            "first",
+            "day"
+          ]
+        },
+        {
+          "family": "pov",
+          "say": "POV: overnight flight, Haneda at dawn, check in at 3pm.",
+          "hl": [
+            "check",
+            "in",
+            "at",
+            "3pm."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "import-preview",
+      "name": "It asks before it adds",
+      "theme": "light",
+      "claims": [
+        "import"
+      ],
+      "open": {
+        "type": "phone",
+        "shot": "import",
+        "zoom": 1.1,
+        "focus": "import.preview",
+        "cy": 1100,
+        "box": "import.preview"
+      },
+      "body": [
+        {
+          "say": "Days across the columns. Labelled rows. Times buried in the text.",
+          "hl": [
+            "Times",
+            "buried"
+          ],
+          "scene": {
+            "type": "sheet",
+            "mode": "laptop"
+          }
+        },
+        {
+          "say": "It shows the layout it found and what each row will become.",
+          "hl": [
+            "each",
+            "row"
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "import",
+            "zoom": 1.25,
+            "focus": [
+              206,
+              300
+            ],
+            "cy": 1050,
+            "box": [
+              14,
+              178,
+              384,
+              290
+            ],
+            "tag": "Correct any of it"
+          }
+        },
+        {
+          "say": "Nothing is added until you say so.",
+          "hl": [
+            "until",
+            "you",
+            "say",
+            "so."
+          ],
+          "scene": {
+            "continue": true,
+            "zoom": 1.1,
+            "focus": "import.preview",
+            "cy": 1100,
+            "box": "import.preview",
+            "tag": "Preview first"
+          }
+        }
+      ],
+      "ctaLine": "Bring the messy spreadsheet.",
+      "caption": "TabiPlanner reads CSV, Excel and JSON and handles the awkward shapes: days running across the columns, labelled rows down the side, times buried in the text. It shows you the layout it detected and what each column will become, and lets you correct any of it before a single row is added.",
+      "hashtags": [
+        "spreadsheet",
+        "excel",
+        "travelplanning",
+        "japantravel",
+        "itinerary"
+      ],
+      "hooks": [
+        {
+          "family": "recognition",
+          "say": "Your trip spreadsheet is a mess. That's fine.",
+          "hl": [
+            "That's",
+            "fine."
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "Days across the top. Times in the cells. Notes everywhere.",
+          "hl": [
+            "Notes",
+            "everywhere."
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Will your weird trip spreadsheet import?",
+          "hl": [
+            "weird"
+          ]
+        },
+        {
+          "family": "demo",
+          "say": "Watch it read a spreadsheet with one column per day.",
+          "hl": [
+            "one",
+            "column",
+            "per",
+            "day."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "versus",
+      "name": "Sheet versus app",
+      "theme": "light",
+      "claims": [
+        "import",
+        "export",
+        "one-screen",
+        "booking-paste",
+        "buy-list"
+      ],
+      "open": {
+        "type": "compare",
+        "a": {
+          "title": "Sheet on a phone",
+          "items": [
+            "Pinch, zoom, scroll",
+            "Bookings copied cell by cell",
+            "One long shopping column"
+          ]
+        },
+        "b": {
+          "title": "TabiPlanner",
+          "items": [
+            "Whole trip on one screen",
+            "Paste a booking, get rows",
+            "Buy list by shop"
+          ]
+        },
+        "min": 3.6
+      },
+      "body": [
+        {
+          "say": "Same trip. Same data. Built for the phone.",
+          "hl": [
+            "Built",
+            "for",
+            "the",
+            "phone."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "month",
+            "box": "month.grid",
+            "tag": "One screen"
+          }
+        },
+        {
+          "say": "Bring your sheet in, and you can always take it back out.",
+          "hl": [
+            "back",
+            "out."
+          ],
+          "scene": {
+            "type": "phone",
+            "shot": "export",
+            "zoom": 1.25,
+            "focus": "export.free",
+            "cy": 1000,
+            "box": "export.free",
+            "tag": "Free forever"
+          }
+        }
+      ],
+      "ctaLine": "Keep the sheet. Travel with the app.",
+      "caption": "The spreadsheet is fine on a laptop. On a phone, TabiPlanner shows the same trip on one screen, turns pasted bookings into rows and groups the buy list by shop. Bring your sheet in and take it back out any time, free.",
+      "hashtags": [
+        "spreadsheet",
+        "googlesheets",
+        "japantravel",
+        "travelplanning",
+        "itinerary"
+      ],
+      "hooks": [
+        {
+          "family": "contrarian",
+          "say": "Keep your spreadsheet. Just stop reading it on your phone.",
+          "hl": [
+            "stop",
+            "reading",
+            "it"
+          ]
+        },
+        {
+          "family": "question",
+          "say": "Spreadsheet or app for planning Japan?",
+          "hl": [
+            "Spreadsheet",
+            "or",
+            "app"
+          ]
+        },
+        {
+          "family": "recognition",
+          "say": "Your spreadsheet did nothing wrong. Your phone did.",
+          "hl": [
+            "Your",
+            "phone",
+            "did."
+          ]
+        },
+        {
+          "family": "number",
+          "say": "Same trip. Three things a sheet can't do on a phone.",
+          "hl": [
+            "can't",
+            "do"
+          ]
+        }
+      ]
+    }
+  ]
+}

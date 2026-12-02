@@ -1,0 +1,113 @@
+{
+  "id": "r019",
+  "title": "No sign up: Tired of travel apps that want your email first?",
+  "angle": "no-account",
+  "persona": "privacy-minded",
+  "hook": {
+    "family": "pain",
+    "line": "Tired of travel apps that want your email first?",
+    "index": 0
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "no-account",
+    "family": "pain",
+    "ending": "plain",
+    "open": "big",
+    "hookLength": "medium",
+    "theme": "dark",
+    "pro": "free"
+  },
+  "claims": [
+    "offline",
+    "export"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "Tired of travel apps that want your email first?",
+      "hl": [
+        "your",
+        "email",
+        "first?"
+      ],
+      "scene": {
+        "type": "big",
+        "lines": [
+          "No sign up.",
+          "No email.",
+          {
+            "text": "No password.",
+            "hl": true
+          }
+        ]
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "Open the app and the trip is right there.",
+      "hl": [
+        "right",
+        "there."
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "fit": true
+      }
+    },
+    {
+      "say": "There's nothing to log in to, because there's no server.",
+      "hl": [
+        "no",
+        "server."
+      ],
+      "theme": "dark",
+      "scene": {
+        "type": "stamps",
+        "items": [
+          "No account",
+          "No server",
+          "Your trip stays on your phone"
+        ]
+      }
+    },
+    {
+      "say": "And you can take every byte back out, any time.",
+      "hl": [
+        "every",
+        "byte"
+      ],
+      "theme": "light",
+      "scene": {
+        "type": "phone",
+        "shot": "export",
+        "zoom": 1.25,
+        "focus": "export.buttons",
+        "cy": 950,
+        "box": "export.buttons",
+        "tag": "Free, always"
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Open it. Your trip is there."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "No account, no sign in, no server. The trip lives on your phone in two copies, and you can export every byte of it as Excel, CSV or a plain JSON backup whenever you like.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "privacy",
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "noaccount"
+  ]
+}

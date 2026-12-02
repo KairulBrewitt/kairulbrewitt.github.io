@@ -1,0 +1,96 @@
+{
+  "id": "r038",
+  "title": "Never a subscription: One payment. Every trip, forever.",
+  "angle": "pricing",
+  "persona": "privacy-minded",
+  "hook": {
+    "family": "number",
+    "line": "One payment. Every trip, forever.",
+    "index": 1
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "pricing",
+    "family": "number",
+    "ending": "plain",
+    "open": "big",
+    "hookLength": "short",
+    "theme": "dark",
+    "pro": "free"
+  },
+  "claims": [
+    "pricing"
+  ],
+  "theme": "dark",
+  "beats": [
+    {
+      "say": "One payment. Every trip, forever.",
+      "hl": [
+        "forever."
+      ],
+      "scene": {
+        "type": "big",
+        "lines": [
+          "Free.",
+          "One payment.",
+          {
+            "text": "Never a subscription.",
+            "hl": true
+          }
+        ]
+      },
+      "theme": "dark"
+    },
+    {
+      "say": "The free version has a small banner, and everything you need for one trip.",
+      "hl": [
+        "everything"
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "Free",
+            "sub": "One trip, import, every export, restore points"
+          },
+          {
+            "text": "Pro, paid once",
+            "sub": "No banner, every trip, print, calendar, routes"
+          }
+        ]
+      }
+    },
+    {
+      "say": "Your trip lasts two weeks. Your planner shouldn't bill you every month.",
+      "hl": [
+        "every",
+        "month."
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "1",
+        "label": "PAYMENT, EVER",
+        "kicker": "PRO"
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Free. Pay once if you want more."
+      },
+      "theme": "dark"
+    }
+  ],
+  "caption": "TabiPlanner is free with a small banner: one trip with everything in it, import, all three export formats and dated restore points. One payment, once, never a subscription, removes the banner and adds every trip, sending to another phone, printing, calendar export, day routes and all ten themes.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "nosubscription",
+    "travelplanning",
+    "japantravel",
+    "itinerary",
+    "indiedev"
+  ]
+}

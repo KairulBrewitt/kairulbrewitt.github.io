@@ -1,0 +1,88 @@
+{
+  "note": "Hook families. A trial reel is shown to strangers first, and most of them decide in the first second and a half whether to keep watching, so the hook line and the first frame carry the whole reel. Each family is one psychological lever. The learning loop (bin/reels.mjs learn) scores every family from real views and the queue is re-ordered towards the winners, while still giving untested families a turn.",
+  "rules": [
+    "Under 12 words. The first frame must already show something: never open on an empty screen.",
+    "Talk to one person: 'your trip', not 'travellers'.",
+    "Be specific: a place, a number, a time. 'Nikko, 08:00, zero bars' beats 'when you have no signal'.",
+    "Recognise the reader's situation; do not argue with other apps.",
+    "Every claim must be one a viewer could check on their own phone inside a minute.",
+    "No dashes, no emoji, none of the giveaway vocabulary."
+  ],
+  "families": [
+    {
+      "id": "recognition",
+      "name": "Recognition",
+      "lever": "Self reference effect: people stop for a description of themselves before they stop for a product.",
+      "template": "Your [trip] is already in a [thing they use].",
+      "examples": ["Your Japan trip is already in a spreadsheet.", "You have the whole trip planned. On a laptop."]
+    },
+    {
+      "id": "pain",
+      "name": "Pain, named",
+      "lever": "Problem agitation: naming a small daily frustration exactly creates a 'that is me' moment and a need for the fix.",
+      "template": "Stop [annoying thing they do] by hand.",
+      "examples": ["Stop copying booking emails into your itinerary by hand.", "Pinch. Zoom. Scroll sideways. Find today."]
+    },
+    {
+      "id": "number",
+      "name": "Specific number",
+      "lever": "Concreteness: specific numbers read as true and are easy to picture.",
+      "template": "[N] [things] on [surprising constraint].",
+      "examples": ["14 days of Japan on one phone screen.", "One line. Four fields filled in."]
+    },
+    {
+      "id": "scenario",
+      "name": "Scenario, mid scene",
+      "lever": "In medias res: dropping the viewer into a moment borrows the tension of a story.",
+      "template": "[Place]. [Time]. [Problem].",
+      "examples": ["Day trip to Nikko. Zero bars of signal.", "Kyoto Station, 9:20, and the booking is in an email."]
+    },
+    {
+      "id": "demo",
+      "name": "Watch this",
+      "lever": "Show, do not tell: a visible transformation in the first seconds is its own proof and its own payoff.",
+      "template": "Watch [input] turn into [output].",
+      "examples": ["Watch one line turn into an itinerary row.", "Watch a hotel email turn into two rows."]
+    },
+    {
+      "id": "contrarian",
+      "name": "Contrarian",
+      "lever": "Expectation violation: a line that contradicts the obvious advice forces a second look.",
+      "template": "Do not [obvious advice]. [Twist].",
+      "examples": ["Do not move your trip out of the spreadsheet. Bring the spreadsheet with you.", "You do not need a travel app. You need your plan on one screen."]
+    },
+    {
+      "id": "founder",
+      "name": "Founder confession",
+      "lever": "Authenticity and liking: a person who built something for themselves is trusted more than a brand.",
+      "template": "I built [thing] because [personal reason].",
+      "examples": ["I built a trip planner with one goal: stop opening my spreadsheet.", "I made this for my own trip to Japan."]
+    },
+    {
+      "id": "question",
+      "name": "Direct question",
+      "lever": "Call out plus open loop: a yes or no question selects the right viewer and makes them answer it in their head.",
+      "template": "[Doing the thing] in a [tool]?",
+      "examples": ["Planning Japan in a spreadsheet?", "Still pasting booking numbers into cells?"]
+    },
+    {
+      "id": "pov",
+      "name": "POV",
+      "lever": "Simulation: 'POV' asks the viewer to imagine being there, which is more involving than being told.",
+      "template": "POV: [specific moment on the trip].",
+      "examples": ["POV: you are on the Shinkansen and you need the hotel address.", "POV: the trip spreadsheet, on your phone, in a queue."]
+    },
+    {
+      "id": "list",
+      "name": "Things nobody tells you",
+      "lever": "Curiosity gap plus utility: the promise of a short list of insider facts holds attention to the end.",
+      "template": "[N] things your trip planner should do. Most do one.",
+      "examples": ["Three things a Japan itinerary needs on a phone.", "What your trip plan needs when there is no signal."]
+    }
+  ],
+  "endings": [
+    { "id": "plain", "say": "TabiPlanner. Free on Google Play.", "hl": ["TabiPlanner."] },
+    { "id": "question", "say": "Still planning in a spreadsheet?", "hl": ["spreadsheet?"], "note": "Ends on a question to invite comments." },
+    { "id": "bio", "say": "It is free. The link is in my bio.", "hl": ["free."] }
+  ]
+}

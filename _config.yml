@@ -1,0 +1,4 @@
+# GitHub Pages: publish the site files only. The reels toolkit in marketing/
+# is source, not part of the site.
+exclude:
+  - marketing

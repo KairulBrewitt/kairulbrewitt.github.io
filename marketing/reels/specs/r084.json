@@ -1,0 +1,123 @@
+{
+  "id": "r084",
+  "title": "The day as one route: Five stops. One tap to route them.",
+  "angle": "route",
+  "persona": "rural-explorer",
+  "hook": {
+    "family": "number",
+    "line": "Five stops. One tap to route them.",
+    "index": 3
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "route",
+    "family": "number",
+    "ending": "bio",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "pro"
+  },
+  "claims": [
+    "route",
+    "pricing"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Five stops. One tap to route them.",
+      "hl": [
+        "One",
+        "tap"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "one",
+        "box": "one.list"
+      }
+    },
+    {
+      "say": "With Pro, the whole day opens in Google Maps as one route.",
+      "hl": [
+        "one",
+        "route."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.6,
+        "focus": [
+          330,
+          266
+        ],
+        "cy": 950,
+        "box": [
+          338,
+          252,
+          52,
+          30
+        ],
+        "tag": "The route chip, on every day"
+      }
+    },
+    {
+      "say": "Stop by stop, in the order you planned them.",
+      "hl": [
+        "in",
+        "the",
+        "order"
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.2,
+        "focus": [
+          206,
+          440
+        ],
+        "cy": 1100,
+        "box": "one.list",
+        "tag": "5 stops"
+      }
+    },
+    {
+      "say": "Free users still open every place on its own. Pro just saves the taps.",
+      "hl": [
+        "saves",
+        "the",
+        "taps."
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          {
+            "text": "Every place opens in Maps",
+            "sub": "Free"
+          },
+          {
+            "text": "The whole day as one route",
+            "sub": "Pro, one payment"
+          }
+        ]
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "The whole day, one route.",
+        "fine": "Shown: TabiPlanner Pro features. The app itself is free."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Every place in TabiPlanner opens in Google Maps, free. With Pro, the route chip on each day opens the whole day as one route, stop by stop, in the order you planned. One payment, never a subscription.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "kyoto",
+    "japantravel",
+    "googlemaps",
+    "travelplanning",
+    "itinerary"
+  ]
+}

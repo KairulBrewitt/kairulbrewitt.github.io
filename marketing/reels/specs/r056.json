@@ -1,0 +1,108 @@
+{
+  "id": "r056",
+  "title": "On paper: Fourteen days on one sheet of A4.",
+  "angle": "print",
+  "persona": "couple-planner",
+  "hook": {
+    "family": "number",
+    "line": "Fourteen days on one sheet of A4.",
+    "index": 2
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "print",
+    "family": "number",
+    "ending": "plain",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "pro"
+  },
+  "claims": [
+    "print"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Fourteen days on one sheet of A4.",
+      "hl": [
+        "one",
+        "sheet",
+        "of",
+        "A4."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "print",
+        "zoom": 1.25,
+        "focus": "print.buttons",
+        "cy": 900,
+        "box": "print.buttons",
+        "tag": "Pro"
+      }
+    },
+    {
+      "say": "With Pro, the whole trip prints on one A4 page. Or a PDF.",
+      "hl": [
+        "one",
+        "A4",
+        "page."
+      ],
+      "scene": {
+        "continue": true,
+        "focus": "print.why",
+        "cy": 1000,
+        "box": "print.why",
+        "tag": "Days never split across a page"
+      }
+    },
+    {
+      "say": "It's one file with nothing to fetch, so it prints with no signal.",
+      "hl": [
+        "no",
+        "signal."
+      ],
+      "scene": {
+        "type": "flap",
+        "text": "1",
+        "label": "PAGE, WHOLE TRIP",
+        "kicker": "A4 OR PDF"
+      }
+    },
+    {
+      "say": "For the hotel desk, the hire car counter, or your mum.",
+      "hl": [
+        "your",
+        "mum."
+      ],
+      "scene": {
+        "type": "stamps",
+        "items": [
+          "The hotel desk",
+          "The hire car counter",
+          "Your mum"
+        ]
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "The whole trip, on one page.",
+        "fine": "Shown: TabiPlanner Pro features. The app itself is free."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "TabiPlanner Pro prints the whole trip on one A4 page, black on white, with days that never break across a page. Save it as a PDF, send it to a printer on the wifi, or keep the file to hand to whoever is meeting you.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "travelplanning",
+    "itinerary",
+    "printable",
+    "familytravel"
+  ]
+}

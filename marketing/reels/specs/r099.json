@@ -1,0 +1,101 @@
+{
+  "id": "r099",
+  "title": "One developer, one trip: I didn't want an app. I wanted my spreadsheet on a phone.",
+  "angle": "founder",
+  "persona": "sheet-planner",
+  "hook": {
+    "family": "contrarian",
+    "line": "I didn't want an app. I wanted my spreadsheet on a phone.",
+    "index": 3
+  },
+  "ending": "question",
+  "features": {
+    "angle": "founder",
+    "family": "contrarian",
+    "ending": "question",
+    "open": "spreadsheet",
+    "hookLength": "long",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "import",
+    "one-screen"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "I didn't want an app. I wanted my spreadsheet on a phone.",
+      "hl": [
+        "on",
+        "a",
+        "phone."
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "laptop"
+      }
+    },
+    {
+      "say": "One developer, no funding. I built it for my own trip to Japan.",
+      "hl": [
+        "my",
+        "own",
+        "trip"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "The real plan"
+      }
+    },
+    {
+      "say": "The only test that mattered: do I stop opening the spreadsheet?",
+      "hl": [
+        "stop",
+        "opening"
+      ],
+      "scene": {
+        "type": "sheet",
+        "mode": "phone",
+        "min": 3.4
+      }
+    },
+    {
+      "say": "So it reads your spreadsheet too.",
+      "hl": [
+        "your",
+        "spreadsheet"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "import",
+        "zoom": 1.1,
+        "focus": "import.preview",
+        "cy": 1100,
+        "box": "import.preview",
+        "tag": "Preview before anything is added"
+      }
+    },
+    {
+      "say": "Still planning in a spreadsheet?",
+      "hl": [
+        "spreadsheet?"
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Made by one person, for one trip."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "TabiPlanner is made by one developer with no funding. It started as a planner for my own trip to Japan, with one test of success: I stop opening the spreadsheet. It reads yours too.\n\nStill planning in a spreadsheet? Tell me how you plan in the comments.",
+  "hashtags": [
+    "indiedev",
+    "buildinpublic",
+    "japantravel",
+    "travelplanning",
+    "solofounder"
+  ]
+}

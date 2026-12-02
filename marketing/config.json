@@ -1,0 +1,15 @@
+{
+  "timezone": "Australia/Sydney",
+  "perDay": 3,
+  "slots": ["07:30", "12:30", "19:30"],
+  "start": "tomorrow",
+  "graduation": "MANUAL",
+  "graphHost": "graph.instagram.com",
+  "graphVersion": "v23.0",
+  "attributionWindowDays": 3,
+  "landingUrl": "https://kairulbrewitt.github.io/tabiplanner/",
+  "research": {
+    "tags": ["japantravel", "japanitinerary", "tokyotravel", "japantrip", "kyototravel"],
+    "accounts": []
+  }
+}

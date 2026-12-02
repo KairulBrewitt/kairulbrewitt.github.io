@@ -1,0 +1,120 @@
+{
+  "id": "r037",
+  "title": "Every place, one tap: 39 places. One tap each.",
+  "angle": "places",
+  "persona": "rural-explorer",
+  "hook": {
+    "family": "number",
+    "line": "39 places. One tap each.",
+    "index": 1
+  },
+  "ending": "bio",
+  "features": {
+    "angle": "places",
+    "family": "number",
+    "ending": "bio",
+    "open": "app",
+    "hookLength": "short",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "maps"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "39 places. One tap each.",
+      "hl": [
+        "One",
+        "tap",
+        "each."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "places",
+        "zoom": 1.15,
+        "focus": "places.head",
+        "cy": 820,
+        "box": "places.head"
+      }
+    },
+    {
+      "say": "Every place in the trip, grouped by where you're staying.",
+      "hl": [
+        "where",
+        "you're",
+        "staying."
+      ],
+      "scene": {
+        "continue": true,
+        "zoom": 1.2,
+        "focus": [
+          206,
+          330
+        ],
+        "cy": 1050,
+        "box": [
+          16,
+          200,
+          380,
+          250
+        ],
+        "tag": "39 places, 3 stays"
+      }
+    },
+    {
+      "say": "Tap one and it opens in Google Maps.",
+      "hl": [
+        "opens"
+      ],
+      "scene": {
+        "continue": true,
+        "tap": [
+          360,
+          268
+        ],
+        "box": [
+          16,
+          255,
+          380,
+          34
+        ],
+        "tag": "Opens in Maps"
+      }
+    },
+    {
+      "say": "No coordinates. No setup. Just tap.",
+      "scene": {
+        "type": "big",
+        "lines": [
+          "No coordinates.",
+          "No setup.",
+          {
+            "text": "Just tap.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "It is free. The link is in my bio.",
+      "hl": [
+        "free."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Every place, one tap from Maps."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Tap any location to open it in Google Maps, using the offline areas already on your phone. No coordinates to enter and nothing to set up. The Places sheet lists every location in the trip, grouped by leg.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "googlemaps",
+    "travelhacks",
+    "travelplanning",
+    "tokyo"
+  ]
+}

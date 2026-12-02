@@ -1,0 +1,99 @@
+{
+  "id": "r068",
+  "title": "The maybes: Stop squeezing maybes into days you haven't planned.",
+  "angle": "shortlist",
+  "persona": "first-timer",
+  "hook": {
+    "family": "pain",
+    "line": "Stop squeezing maybes into days you haven't planned.",
+    "index": 2
+  },
+  "ending": "plain",
+  "features": {
+    "angle": "shortlist",
+    "family": "pain",
+    "ending": "plain",
+    "open": "app",
+    "hookLength": "medium",
+    "theme": "light",
+    "pro": "free"
+  },
+  "claims": [
+    "shortlist"
+  ],
+  "theme": "light",
+  "beats": [
+    {
+      "say": "Stop squeezing maybes into days you haven't planned.",
+      "hl": [
+        "maybes"
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "shortlist",
+        "zoom": 1.2,
+        "focus": "shortlist.list",
+        "cy": 880,
+        "box": "shortlist.list"
+      }
+    },
+    {
+      "say": "Not every idea has a day yet. That's what the shortlist is for.",
+      "hl": [
+        "shortlist"
+      ],
+      "scene": {
+        "continue": true,
+        "tag": "Three maybes"
+      }
+    },
+    {
+      "say": "Onsen night. Golden Gai. A baseball game.",
+      "scene": {
+        "type": "big",
+        "size": 110,
+        "lines": [
+          "Onsen night.",
+          "Golden Gai.",
+          {
+            "text": "Baseball game.",
+            "hl": true
+          }
+        ]
+      }
+    },
+    {
+      "say": "When you pick a day, move it into the plan.",
+      "hl": [
+        "into",
+        "the",
+        "plan."
+      ],
+      "scene": {
+        "type": "phone",
+        "shot": "month",
+        "box": "month.grid",
+        "tag": "Assign it to a day"
+      }
+    },
+    {
+      "say": "TabiPlanner. Free on Google Play.",
+      "hl": [
+        "TabiPlanner."
+      ],
+      "scene": {
+        "type": "cta",
+        "line": "Somewhere for the maybes."
+      },
+      "theme": "light"
+    }
+  ],
+  "caption": "Every trip has a list of maybes. TabiPlanner keeps them on a shortlist with no date, and when you decide which day, you assign it and it joins the plan.\n\nFree on Google Play. The link is in my bio.",
+  "hashtags": [
+    "japantravel",
+    "tokyo",
+    "travelplanning",
+    "itinerary",
+    "japantrip"
+  ]
+}
