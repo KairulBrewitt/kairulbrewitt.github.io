@@ -93,5 +93,15 @@
     "japantravel",
     "itinerary",
     "indiedev"
-  ]
+  ],
+  "render": {
+    "hash": "bf36ca6282",
+    "at": "2026-12-02T20:53:20.417Z",
+    "seconds": 16.1,
+    "fps": 30,
+    "bytes": 2121350,
+    "file": "out/reels/r021.mp4",
+    "cover": "out/reels/r021.jpg",
+    "coverAt": 3.19
+  }
 }

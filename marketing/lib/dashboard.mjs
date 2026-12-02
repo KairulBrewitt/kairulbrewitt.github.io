@@ -8,7 +8,7 @@
  *   reels dashboard --demo   the same page filled with simulated numbers,
  *                            clearly marked, to see how it reads with data
  */
-import { existsSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, writeFileSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { P, allSpecs, strategy, config, loadData, renderState } from './data.mjs'
@@ -64,7 +64,8 @@ function demoData(specs, plan) {
   return { posts, funnel, account }
 }
 
-export async function buildDashboard({ demo = false } = {}) {
+/** Everything the page shows, from real data or (demo) simulated history. */
+export async function collect({ demo = false } = {}) {
   const cfg = config()
   const specList = allSpecs()
   const specs = Object.fromEntries(specList.map((s) => [s.id, s]))
@@ -137,8 +138,45 @@ export async function buildDashboard({ demo = false } = {}) {
     series, reels, families: famRows, personas, feed,
     queue: plan.queue.filter((id) => !posted.has(id)).slice(0, 12),
   }
-  const html = readFileSync(join(P.root, 'lib', 'dashboard.html'), 'utf8').replace('/*__DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'))
+  return data
+}
+
+const template = () => readFileSync(join(P.root, 'lib', 'dashboard.html'), 'utf8')
+
+export async function buildDashboard({ demo = false } = {}) {
+  const data = await collect({ demo })
+  const html = template().replace('/*__DATA__*/null', JSON.stringify(data).replace(/</g, '\\u003c'))
   const file = join(P.out, demo ? 'dashboard-demo.html' : 'dashboard.html')
   writeFileSync(file, html)
   return file
+}
+
+/**
+ * out/hub/: the same page as a shareable bundle (a claude.ai Artifact or any
+ * static host). Data sits beside the page as JSON, videos are re-encoded to
+ * 720p so all of them fit, and there is a switch to the simulated preview.
+ */
+export async function buildHub() {
+  const dir = join(P.out, 'hub')
+  mkdirSync(join(dir, 'thumbs'), { recursive: true })
+  mkdirSync(join(dir, 'reels'), { recursive: true })
+  const real = await collect({ demo: false })
+  const demo = await collect({ demo: true })
+  for (const r of real.reels) {
+    if (r.thumb && !existsSync(join(dir, r.thumb))) writeFileSync(join(dir, r.thumb), readFileSync(join(P.out, r.thumb)))
+    const src = join(P.reelsOut, `${r.id}.mp4`), dst = join(dir, 'reels', `${r.id}.mp4`)
+    if (r.video && (!existsSync(dst) || statSync(dst).mtimeMs < statSync(src).mtimeMs)) {
+      spawnSync('ffmpeg', ['-loglevel', 'error', '-y', '-i', src, '-vf', 'scale=720:-2', '-c:v', 'libx264', '-preset', 'medium', '-crf', '27', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst])
+    }
+  }
+  // the viewer wraps the page in its own document: keep only title, styles and body
+  const t = template()
+  const head = t.slice(t.indexOf('<head>') + 6, t.indexOf('</head>')).replace(/<meta charset[^>]*>\s*/, '').replace(/<meta name="viewport"[^>]*>\s*/, '')
+  const body = t.slice(t.indexOf('<body>') + 6, t.indexOf('</body>'))
+  const fonts = '<meta name="claude:viewport-fit-sides" content="cover">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">\n'
+  const page = (head.trim().replace('</title>', '</title>\n' + fonts) + '\n' + body.trim()).replace('/*__HUB__*/false', 'true')
+  writeFileSync(join(dir, 'index.html'), page + '\n')
+  writeFileSync(join(dir, 'data.json'), JSON.stringify(real))
+  writeFileSync(join(dir, 'demo.json'), JSON.stringify(demo))
+  return dir
 }

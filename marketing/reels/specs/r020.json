@@ -98,5 +98,15 @@
     "japantravel",
     "travelplanning",
     "solofounder"
-  ]
+  ],
+  "render": {
+    "hash": "72c64a5c53",
+    "at": "2026-12-02T20:52:43.606Z",
+    "seconds": 17.35,
+    "fps": 30,
+    "bytes": 4467608,
+    "file": "out/reels/r020.mp4",
+    "cover": "out/reels/r020.jpg",
+    "coverAt": 3.4
+  }
 }

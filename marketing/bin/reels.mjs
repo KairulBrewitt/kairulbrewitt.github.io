@@ -22,6 +22,7 @@
  *   reels funnel import <file.csv> [--filter instagram]
  *   reels funnel add <YYYY-MM-DD> [--visits n] [--installs n] [--pro n]
  *   reels dashboard [--demo]          out/dashboard.html
+ *   reels dashboard --hub             out/hub/: the page plus data, thumbs and 720p videos, to share
  */
 import { spawnSync } from 'node:child_process'
 import { join } from 'node:path'
@@ -259,9 +260,8 @@ const C = {
   },
 
   async dashboard() {
-    const { buildDashboard } = await import('../lib/dashboard.mjs')
-    const f = await buildDashboard({ demo: Boolean(flags.demo) })
-    console.log(f)
+    const { buildDashboard, buildHub } = await import('../lib/dashboard.mjs')
+    console.log(flags.hub ? await buildHub() : await buildDashboard({ demo: Boolean(flags.demo) }))
   },
 }
 

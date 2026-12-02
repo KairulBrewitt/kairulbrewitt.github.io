@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trial Reels Dashboard</title>
+<title>TabiPlanner Trial Reels</title>
 <style>
 :root {
   --bg: #F6F1E7; --panel: #FFFCF6; --ink: #141F35; --soft: #5B6478; --faint: #8C93A3; --line: #E4DccE;
@@ -21,7 +21,15 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-size: 15px; line-height: 1.45; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 28px 16px 80px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 80px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.toggle { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.toggle button { background: transparent; color: var(--soft); border: 0; padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.toggle button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 14px; }
+@media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+.steps .panel b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+.steps .panel p { margin: 0; color: var(--soft); font-size: 13.5px; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
 header { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
 h1 { font-size: 28px; margin: 0; letter-spacing: -0.02em; }
 h1 small { display: block; font-size: 13px; font-weight: 600; color: var(--verm); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 4px; }
@@ -106,15 +114,20 @@ dialog::backdrop { background: rgba(11,18,34,.6); }
 <div id="tip"></div>
 <dialog id="dlg"></dialog>
 <script>
-const D = /*__DATA__*/null
+const INLINE = /*__DATA__*/null
+const HUB = /*__HUB__*/false
+let D, tz, byId, posted, REAL = null, DEMO = null
 const $ = (s, r = document) => r.querySelector(s)
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
 const fmt = (n) => (n == null ? '–' : n >= 10000 ? (n / 1000).toFixed(n >= 1e5 ? 0 : 1) + 'k' : Math.round(n).toLocaleString('en-GB'))
 const pct = (x, d = 1) => (x == null ? '–' : (x * 100).toFixed(d) + '%')
-const tz = D.timezone
 const when = (iso, o = {}) => iso ? new Intl.DateTimeFormat('en-GB', { timeZone: tz, weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', ...o }).format(new Date(iso)) : 'not scheduled'
-const byId = Object.fromEntries(D.reels.map((r) => [r.id, r]))
-const posted = D.reels.filter((r) => r.posted).sort((a, b) => a.posted.at.localeCompare(b.posted.at))
+function setData(d) {
+  D = d; tz = d.timezone
+  byId = Object.fromEntries(D.reels.map((r) => [r.id, r]))
+  posted = D.reels.filter((r) => r.posted).sort((a, b) => a.posted.at.localeCompare(b.posted.at))
+  render()
+}
 
 /* tooltip: any element with data-tip */
 const tip = $('#tip')
@@ -183,7 +196,7 @@ function openReel(id) {
     <h2 style="margin:10px 0 4px;font-size:20px;letter-spacing:-.01em">${esc(r.hook)}</h2>
     <div class="hint">${esc(r.angleName)} · ${r.seconds}s · ${r.posted ? 'posted ' + when(r.posted.at) + (r.posted.views != null ? ' · ' + fmt(r.posted.views) + ' views' : '') : 'scheduled ' + when(r.at)}</div>
     <pre id="capt">${esc(cap)}</pre>
-    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="copy">Copy caption</button>${r.video ? `<a class="btn ghost" href="${r.video}" download>Download MP4</a>` : ''}<button class="btn ghost" onclick="document.getElementById('dlg').close()">Close</button></div></div></div>`
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="copy">Copy caption</button>${r.video && !HUB ? `<a class="btn ghost" href="${r.video}" download>Download MP4</a>` : ''}<button class="btn ghost" onclick="document.getElementById('dlg').close()">Close</button></div></div></div>`
   $('#copy', dlg).onclick = async (e) => { try { await navigator.clipboard.writeText(cap); e.target.textContent = 'Copied' } catch { e.target.textContent = 'Select the text to copy' } }
   dlg.showModal()
 }
@@ -219,12 +232,18 @@ function render() {
   const fmax = Math.max(T.views, 1)
 
   $('#app').innerHTML = `
-  ${D.demo ? '<div class="banner">Simulated data. These numbers are made up to show how the dashboard reads once reels are posted. Run <code>reels dashboard</code> for your real numbers.</div>' : ''}
+  ${D.demo ? '<div class="banner">Simulated data. These numbers are made up to show how the dashboard reads once reels are posted. Nothing here has been posted.</div>' : ''}
   <header>
     <div><h1><small>${esc(D.app.name)} · Instagram trial reels</small>Reels that find your next users</h1>
     <div class="sub">${D.counts.scripts} scripts · ${D.counts.rendered} rendered · ${D.counts.posted} posted · ${D.counts.perDay} a day at ${D.counts.slots.join(', ')} (${esc(tz)}) · updated ${when(D.generatedAt)}</div></div>
     <div class="sub"><a href="${esc(D.app.landingUrl)}">Landing page</a> · <a href="${esc(D.app.playUrl)}">Google Play</a></div>
   </header>
+  ${DEMO ? `<div style="margin-bottom:14px" class="toggle" role="group" aria-label="Which numbers"><button id="t-real" aria-pressed="${!D.demo}">Your numbers</button><button id="t-demo" aria-pressed="${D.demo}">Simulated preview</button></div>` : ''}
+  ${HUB && !D.demo ? `<div class="steps">
+    <div class="panel"><b>1. Post the first reel</b><p>${byId[D.queue[0]] ? `${esc(D.queue[0])} is due ${when(byId[D.queue[0]].at)}. ` : ''}Open it below, copy the caption, post it from the Instagram app with Trial switched on.</p></div>
+    <div class="panel"><b>2. Record it and its views</b><p>In marketing/: <code>reels posted ${esc(D.queue[0] || 'r001')}</code>, then a day later <code>reels views ${esc(D.queue[0] || 'r001')} 1234</code>. With an Instagram token, <code>reels post --due</code> and <code>reels insights</code> do both.</p></div>
+    <div class="panel"><b>3. Let it learn</b><p><code>reels learn</code> turns views into lessons and re-orders the queue. Switch to the simulated preview above to see how this page reads after twelve days.</p></div>
+  </div>` : ''}
 
   <div class="grid kpis">
     <div class="panel kpi"><div class="l">Trial reels</div><div class="v">${D.counts.scripts}</div><div class="s">${D.counts.rendered} ready to post</div></div>
@@ -300,8 +319,17 @@ function render() {
   }
   for (const id of ['fa', 'ff', 'fs']) $('#' + id).onchange = draw
   draw()
+  if (DEMO) { $('#t-real').onclick = () => setData(REAL); $('#t-demo').onclick = () => setData(DEMO) }
 }
-render()
+;(async () => {
+  try {
+    REAL = INLINE || await fetch('data.json').then((r) => r.json())
+    if (HUB) DEMO = await fetch('demo.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    setData(REAL)
+  } catch (e) {
+    $('#app').innerHTML = '<div class="panel">Could not load the reel data: ' + esc(e.message) + '</div>'
+  }
+})()
 </script>
 </body>
 </html>
