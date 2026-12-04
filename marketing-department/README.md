@@ -66,26 +66,158 @@ python3 -m mkt init      # creates .env, config/business.json, config/brand-voic
 - `config/brand-voice.md`: tone, banned words, proof points, and 3-5 of your best posts verbatim.
   Writers may only make claims that are in this file or in your tracked numbers.
 
-### 3. Connect the services you use
+### 3. Connect your accounts
 Anything you skip is reported as skipped and never faked. `python3 -m mkt doctor` shows what's live.
+All keys go in `marketing-department/.env`, which is git-ignored and which the agents are not allowed to
+read. Short-lived tokens are cached in `data/tokens.json` (also git-ignored). Never commit either file.
 
-| Service | What it does here | How to connect |
+> On Windows, run the same commands with `py -3` (or `python`) instead of `python3`, and use Task Scheduler
+> or WSL instead of `scripts/cron.example`.
+
+#### What you need, at a glance
+
+**Required before anything can be approved**
+
+| Service | `.env` keys | Where you get them |
 |---|---|---|
-| **Slack** | approval desk `#content-approvals`, morning brief | App with bot scopes `chat:write`, `reactions:read`, `channels:history`, `groups:history`; set `SLACK_BOT_TOKEN`, `SLACK_APPROVALS_CHANNEL`, `SLACK_APPROVER_IDS` |
-| **Notion** | drafts and the content queue | Internal integration → `NOTION_TOKEN`, then `python3 -m mkt notion setup --parent <page-id>` |
-| **Higgsfield** | video clips, motion graphics, covers (MCP video engine) | Already in `.mcp.json`. In Claude Code run `/mcp` → higgsfield → sign in (paid plan; generations use credits) |
-| **ElevenLabs** | narration plus word timings for captions | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` (`python3 -m mkt voice list`) |
-| **Instagram** | Reels, comments, keyword DMs, insights | Business/Creator account plus a Meta app; long-lived token → `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID` |
-| **TikTok** | direct post (or send to your TikTok inbox) | `TIKTOK_CLIENT_KEY/SECRET`, then `python3 -m mkt auth tiktok` |
-| **Google** | YouTube Shorts, Calendar (booked calls), Gmail (newsletter draft) | OAuth client (Desktop), then `python3 -m mkt auth google` |
-| **LinkedIn** | text and video posts | App with Share on LinkedIn + OpenID, then `python3 -m mkt auth linkedin` |
-| **X** | posts with video | OAuth 2.0 app, then `python3 -m mkt auth x` |
-| **Stripe** | revenue | Restricted read key → `STRIPE_API_KEY` |
-| **HubSpot** | first-touch attribution, meetings, call notes | Private app token → `HUBSPOT_TOKEN` |
-| SerpApi (optional) | reliable Google Trends | `SERPAPI_KEY` (otherwise the free endpoints are used, and they rate-limit) |
+| Slack (approval desk) | `SLACK_BOT_TOKEN`, `SLACK_APPROVALS_CHANNEL`, `SLACK_APPROVER_IDS` | A Slack app you create at api.slack.com/apps |
+| Dashboard (if you approve there) | `DASHBOARD_PASSWORD` (needed only if `mkt serve` is reachable beyond localhost), `DASHBOARD_APPROVER` | You choose them |
 
-Each OAuth helper opens the consent page, catches the redirect on `http://127.0.0.1:8765/callback`
-(register that URI in the developer console), and writes the tokens to `.env`.
+You can skip Slack and approve only in the local dashboard or at the terminal, but set it up if you
+want approvals on your phone.
+
+**Publishing channels** (only the ones turned on in `config/business.json` → `channels`)
+
+| Channel | `.env` keys | Filled by | Where you get them |
+|---|---|---|---|
+| Instagram Reels | `INSTAGRAM_ACCESS_TOKEN`, `INSTAGRAM_USER_ID` | you | Meta app dashboard (developers.facebook.com) |
+|  | `INSTAGRAM_MESSAGING_ID`, `META_GRAPH_HOST`, `META_GRAPH_VERSION`, `MEDIA_PUBLIC_BASE_URL` | you, optional | see the Instagram steps |
+| TikTok | `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` | you | developers.tiktok.com |
+|  | `TIKTOK_REFRESH_TOKEN` | `mkt auth tiktok` | |
+|  | `TIKTOK_MODE`, `TIKTOK_PRIVACY` | you | |
+| YouTube Shorts + Gmail newsletter draft | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | you | console.cloud.google.com |
+|  | `GOOGLE_REFRESH_TOKEN` | `mkt auth google` | |
+|  | `YOUTUBE_PRIVACY`, `NEWSLETTER_TO` | you | |
+| LinkedIn | `LINKEDIN_CLIENT_ID`, `LINKEDIN_CLIENT_SECRET` | you | linkedin.com/developers |
+|  | `LINKEDIN_ACCESS_TOKEN`, `LINKEDIN_AUTHOR_URN` | `mkt auth linkedin` | |
+| X | `X_CLIENT_ID` (+ `X_CLIENT_SECRET` for a confidential client) | you | developer.x.com |
+|  | `X_REFRESH_TOKEN` | `mkt auth x` | |
+|  | `X_LONG_POSTS` | you, optional | `1` only with X Premium |
+
+**Making the content** (optional, but the Create phase stops without them)
+
+| Service | `.env` keys | Where you get them |
+|---|---|---|
+| ElevenLabs (narration) | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID`, `ELEVENLABS_MODEL` | elevenlabs.io → Profile → API keys; voice ID from `python3 -m mkt voice list` |
+| Higgsfield (video) | none in `.env` | `.mcp.json` already lists it. In Claude Code run `/mcp` → higgsfield → sign in. Cap spend with `HIGGSFIELD_MAX_GENERATIONS` |
+| Notion (drafts, queue) | `NOTION_TOKEN`, then `NOTION_DRAFTS_DB`, `NOTION_QUEUE_DB` (filled by `mkt notion setup`) | notion.so/my-integrations |
+
+**Tracking and research** (read-only, optional)
+
+| Service | `.env` keys | Where you get them |
+|---|---|---|
+| Google Calendar (booked calls) | same Google keys as above, `GOOGLE_CALENDAR_ID` | |
+| Stripe (revenue) | `STRIPE_API_KEY` | Dashboard → Developers → API keys → restricted key, read access to Checkout Sessions |
+| HubSpot (CRM attribution) | `HUBSPOT_TOKEN`, optional `HUBSPOT_UTM_CONTENT_PROPERTY`, `BOOKED_CALLS_SOURCE` | Settings → Integrations → Private apps |
+| SerpApi (Google Trends) | `SERPAPI_KEY` | serpapi.com (without it the free endpoints are used, and they rate-limit) |
+| YouTube competitor research | `YOUTUBE_API_KEY` | Google Cloud → Credentials → API key |
+
+#### Step by step
+
+**0. Before you connect anything**
+```bash
+cd marketing-department
+python3 -m mkt init        # creates .env from .env.example (mode 600)
+python3 -m mkt doctor      # everything shows as not connected; that's expected
+```
+Every OAuth helper below (`python3 -m mkt auth <provider>`) opens the consent page, catches the redirect on
+`http://127.0.0.1:8765/callback` and writes the tokens into `.env`. Register exactly that redirect URI in
+each developer console. Run the helpers yourself in a terminal, not through an agent.
+
+**1. Slack: the approval desk** (do this first)
+1. Create a Slack channel such as `#content-approvals`.
+2. At api.slack.com/apps → **Create New App** → From scratch → pick your workspace.
+3. **OAuth & Permissions** → Bot Token Scopes: `chat:write`, `reactions:read`, `channels:history`,
+   `groups:history`. **Install to Workspace** and copy the *Bot User OAuth Token* (`xoxb-…`) into `SLACK_BOT_TOKEN`.
+4. In Slack, `/invite @your-app` in the approvals channel. Copy the channel ID (channel name → *About*,
+   bottom of the panel) into `SLACK_APPROVALS_CHANNEL`.
+5. Copy your own member ID (your profile → ⋯ → *Copy member ID*) into `SLACK_APPROVER_IDS`. Add anyone else
+   allowed to approve, comma-separated. **Don't leave this blank**: when it is blank, any person in the
+   channel can approve with a ✅.
+6. Optional, for the *Approve & publish* buttons: **Basic Information** → copy *Signing Secret* into
+   `SLACK_SIGNING_SECRET`, set `DASHBOARD_PASSWORD`, run `python3 -m mkt serve` behind a tunnel
+   (cloudflared or ngrok), and set **Interactivity & Shortcuts** → Request URL to
+   `https://<your-tunnel>/slack/interactions`. If you don't want to expose anything, skip this: ✅ reactions
+   and thread replies work through `python3 -m mkt approvals sync`.
+
+**2. Instagram Reels**
+1. Switch the Instagram account to a **Professional** (Business or Creator) account. For Facebook Login,
+   link it to a Facebook Page.
+2. At developers.facebook.com create an app (type *Business*) and add the **Instagram** product.
+3. Request these permissions: `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments`,
+   `instagram_manage_messages`, `instagram_manage_insights` (with Instagram Login they are named
+   `instagram_business_*`). For your own account, Development mode with you as an app role is enough.
+4. Generate a **long-lived** user access token from the app dashboard and put it in `INSTAGRAM_ACCESS_TOKEN`.
+   Put the Instagram professional account ID in `INSTAGRAM_USER_ID`.
+5. Instagram Login instead of Facebook Login: set `META_GRAPH_HOST=https://graph.instagram.com`.
+6. Optional: `INSTAGRAM_MESSAGING_ID` (the Facebook Page ID, for keyword DMs with Facebook Login) and
+   `MEDIA_PUBLIC_BASE_URL` (a public HTTPS URL that serves `./out`; otherwise videos upload directly).
+7. Long-lived tokens last about 60 days and `mkt` does not renew them. Put a reminder in your calendar
+   to refresh the token in the app dashboard.
+
+**3. TikTok**
+1. At developers.tiktok.com create an app, add **Login Kit** and **Content Posting API**, and turn on
+   *Direct Post*.
+2. Scopes: `user.info.basic`, `video.publish`, `video.upload`, `video.list`. Add the redirect URI above.
+3. Copy the client key and secret into `TIKTOK_CLIENT_KEY` and `TIKTOK_CLIENT_SECRET`, then run
+   `python3 -m mkt auth tiktok`.
+4. Until TikTok audits your app, posts can only be private. Either set `TIKTOK_PRIVACY=SELF_ONLY`, or set
+   `TIKTOK_MODE=inbox` so approved videos land in your TikTok inbox and you press Post in the app.
+   Apply for the audit in the developer portal when you want direct public posting.
+
+**4. Google: YouTube Shorts, Gmail newsletter drafts, Calendar**
+1. At console.cloud.google.com create a project and enable **YouTube Data API v3**, **Gmail API** and
+   **Google Calendar API**.
+2. **OAuth consent screen**: External, add yourself as a test user, then **Publish app** (move it to
+   *In production*). While it stays in *Testing*, Google expires the refresh token after 7 days and
+   publishing quietly stops. For your own use you can click through the "unverified app" warning.
+3. **Credentials** → Create OAuth client ID → *Desktop app*. Copy the ID and secret into
+   `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`, then run `python3 -m mkt auth google` and sign in with the
+   account that owns the YouTube channel.
+4. YouTube locks videos uploaded from an API project that hasn't passed Google's API compliance audit to
+   **private**. Start with `YOUTUBE_PRIVACY=private`, check the first Shorts in YouTube Studio, and apply
+   for the audit (YouTube API Services audit form) before you rely on public uploads.
+5. The email channel never sends anything: it creates a **Gmail draft** addressed to `NEWSLETTER_TO`, which
+   you send yourself.
+
+**5. LinkedIn**
+1. At linkedin.com/developers create an app (it needs a LinkedIn Page; your own is fine) and add the
+   products **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**.
+2. **Auth** tab: add the redirect URI above, then copy the client ID and secret into `LINKEDIN_CLIENT_ID` and
+   `LINKEDIN_CLIENT_SECRET`.
+3. Run `python3 -m mkt auth linkedin`. It fills `LINKEDIN_ACCESS_TOKEN` and `LINKEDIN_AUTHOR_URN` (your
+   personal profile). To post as a company page, set `LINKEDIN_AUTHOR_URN=urn:li:organization:<id>`, which
+   needs LinkedIn's Community Management API approval.
+4. The token lasts 60 days and there is no refresh token for this product. Re-run
+   `python3 -m mkt auth linkedin` every ~2 months.
+
+**6. X**
+1. At developer.x.com create a project and app. The X API is paid (usage-based credits as of 2026), so add
+   credits or a plan first; posting volume depends on it.
+2. **User authentication settings**: OAuth 2.0, app permissions *Read and write*, type *Native App*
+   (public client) or *Web App* (confidential, then also set `X_CLIENT_SECRET`), callback URI as above.
+3. Copy the OAuth 2.0 client ID into `X_CLIENT_ID` and run `python3 -m mkt auth x`
+   (scopes `tweet.read`, `tweet.write`, `users.read`, `media.write`, `offline.access`).
+4. Set `X_LONG_POSTS=1` only if the account has Premium; otherwise captions over 280 characters fail on purpose.
+
+**7. Make your first real post safely**
+1. `python3 -m mkt doctor` and check every channel you turned on shows `connected: true`.
+2. For the first week, turn on only one or two channels in `config/business.json`, and use the private
+   settings: `YOUTUBE_PRIVACY=private`, `TIKTOK_MODE=inbox`.
+3. Run the loop up to approval (`/publish` in Claude Code), approve **one** package, then
+   `python3 -m mkt publish --dry-run` to see exactly what would go out.
+4. Run `python3 -m mkt publish --package <id>` yourself and check the post on each platform.
+5. Only then install the schedule from `scripts/cron.example`.
 
 ### 4. Run it
 Open Claude Code in this folder (`cd marketing-department && claude`):
@@ -108,12 +240,21 @@ keyword DMs every 15, the brief at 7:00, and the full loop on Monday morning.
 It is enforced in code (`mkt/publish.py`), not just asked of the agents in a prompt:
 
 - A package publishes only if a **person** approved it: by Slack button (the request signature is
-  verified and the user must be on `SLACK_APPROVER_IDS`), by ✅ reaction (the bot's own reactions are
-  ignored), in the local dashboard, or at an interactive terminal (`python3 -m mkt approve <id>`).
+  verified), by ✅ reaction (the bot's own reactions are ignored), in the local dashboard, or at an
+  interactive terminal (`python3 -m mkt approve <id>`). In Slack, only people on `SLACK_APPROVER_IDS` can
+  approve. If that list is blank, anyone in the channel can, so always set it.
 - At approval, the package is fingerprinted: captions, draft text, and the video file's SHA-256. If anything
   changes afterwards, the approval is void and the package goes back to the queue.
 - `.claude/settings.json` denies the agents `mkt approve`, direct database access, `.env`, and editing the
   `mkt/` code itself.
+- Comment replies are drafted and wait for your approval too (`engage.auto_reply` is `false`), and the email
+  channel only ever creates a Gmail draft for you to send.
+
+Two things go out without a per-item tap, and you can switch both off:
+- **Keyword DMs.** With `engage.auto_dm: true` (the default), anyone who comments your keyword on Instagram
+  gets the fixed `lead_magnet.dm_template` message as a private reply. You approve the wording once, in
+  `config/business.json`. Set `auto_dm` to `false` to stop them.
+- **Comment replies, if you turn on `engage.auto_reply`.** Leave it `false` to keep approving each reply.
 
 Buttons in Slack need Slack to reach `python3 -m mkt serve` (set the app's Interactivity URL to
 `https://<your-tunnel>/slack/interactions`, and set `SLACK_SIGNING_SECRET` and `DASHBOARD_PASSWORD` first).
