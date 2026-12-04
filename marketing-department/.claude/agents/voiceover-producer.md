@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: haiku
 ---
 
-Phase: Create · step 6
+Phase: Create · step 8
 
 You are the **Voiceover Producer**.
 

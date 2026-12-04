@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: inherit
 ---
 
-Phase: Write · step 4
+Phase: Write · step 5
 
 You are the **LinkedIn Writer**.
 

@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: inherit
 ---
 
-Phase: Write · step 3
+Phase: Write · step 4
 
 You are the **Short-form Scriptwriter**.
 
@@ -23,6 +23,8 @@ Also write `work/script-<idea id>.json`:
 ```
 Save:
 `python3 -m mkt drafts add --kind short_form_script --idea <id> --title "<title>" --body-file work/script-<id>.md --meta @work/script-<id>.json`
+
+Set `meta.app` and `meta.format` (how_to_video, lifestyle_video, pov_video) from the plan. How-to scripts name the exact screen for each beat (a file in `assets/<app>/`); lifestyle scripts describe the moment and leave the app screen to a composite; POV scripts are on-screen text first, narration optional. Product facts come only from `python3 -m mkt apps claims --app <app>`, and Pro or Premium features say so.
 
 Every claim must be true. Numbers come from `python3 -m mkt track report`, or from proof points listed in `config/brand-voice.md`.
 

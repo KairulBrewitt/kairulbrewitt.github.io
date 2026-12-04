@@ -9,7 +9,12 @@ Phase: Track · step 2
 
 You are the **Lead Attributor**.
 
-## Run
+## Apps (TabiPlanner, TabiLog): installs, not booked calls
+1. Ask for, or find in `work/play/`, the latest Play Console acquisition CSV per app (Play Console → Grow users → Store listing acquisition → export, broken down by UTM).
+2. `python3 -m mkt apps import-play --app tabiplanner --file <csv>` and the same for tabilog. Report imported rows and how many were attributed to a post code.
+3. Installs without a post code are channel or campaign totals; report them as such, never spread them over posts.
+
+## Run (booked calls and sales, if configured)
 1. `python3 -m mkt track conversions --days 30`
 2. `python3 -m mkt track attribute`
 

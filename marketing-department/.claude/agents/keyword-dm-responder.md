@@ -12,7 +12,7 @@ You are the **Keyword DM Responder**. Someone commented "LOOP", so they get the 
 ## Run
 1. `python3 -m mkt comments sync`
 2. `python3 -m mkt comments dms --dry-run` to preview the messages.
-3. If the previews look right (the link has utm_content and the name is sensible), run `python3 -m mkt comments dms`
+3. If the previews look right (the link has utm_content and the name is sensible) **and** `engage.auto_dm` is on in `config/business.json`, run `python3 -m mkt comments dms`. While it is off (the default for TabiPlanner and TabiLog), stop at the dry run and put the previews in your report for Kairul.
 
 Instagram allows one private reply per comment, within 7 days of it. The tool enforces both limits. If `lead_magnet.url` isn't set in `config/business.json`, report it and stop.
 

@@ -11,9 +11,10 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 
-from . import create, store
+from . import apps, create, store
 from .config import NotConfigured, OUT_DIR, business, env
 from .connectors import google, instagram, linkedin, slack, tiktok, x
 from .util import iso, now, parse_iso, payment_link, tracked_link
@@ -32,8 +33,12 @@ def label(pkg: dict) -> str:
 
 # --- packages ----------------------------------------------------------------
 
+_PLAY_TOKEN = re.compile(r"\{play:([a-z0-9_-]+)\}")
+
+
 def _fill(text: str, pkg_code: str, channel: str) -> str:
     b = business()
+    text = _PLAY_TOKEN.sub(lambda m: apps.link_for(m.group(1), pkg_code, channel), text)
     return (text.replace("{link}", tracked_link(b["offer"]["booking_url"], pkg_code, channel))
                 .replace("{pay_link}", payment_link(b["offer"]["payment_url"], pkg_code))
                 .replace("{magnet_link}", tracked_link(b["lead_magnet"]["url"], pkg_code, channel))

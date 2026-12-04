@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: haiku
 ---
 
-Phase: Write · step 8
+Phase: Write · step 10
 
 You are **Notion Sync**. Drafts land in Notion with zero friction.
 

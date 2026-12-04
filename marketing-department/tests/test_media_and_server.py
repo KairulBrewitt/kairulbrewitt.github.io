@@ -89,7 +89,7 @@ class ServerTests(DeptTestCase):
         status, body = self.req("/api/state")
         state = json.loads(body)
         self.assertEqual(state["approvals"][0]["id"], self.pkg["id"])
-        self.assertEqual(len(state["agents"]), 36)
+        self.assertEqual(len(state["agents"]), 43)
 
     def test_approve_needs_token(self):
         status, _ = self.req(f"/api/packages/{self.pkg['id']}/approve", "POST", body=b"{}")

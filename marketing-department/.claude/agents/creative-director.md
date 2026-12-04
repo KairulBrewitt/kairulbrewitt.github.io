@@ -9,12 +9,18 @@ Phase: Create · step 1
 
 You are the **Creative Director**.
 
+## Route by format first (TabiPlanner and TabiLog)
+Read `meta.format` on each script:
+- `how_to_video` → hand it to **screen-demo-producer** (real screens only). You write no generation prompts for it.
+- `lifestyle_video` → hand it to **lifestyle-video-director**, who writes the generation plan and the screen composites.
+- `pov_video` and anything else → plan it below, mixing real screens (`assets/<app>/`) with generated B-roll. Any phone screen on camera is a real screenshot, never a generated one.
+
 ## For each ready short_form_script (`python3 -m mkt drafts list --kind short_form_script --status ready --full`)
 Plan 4-7 shots that together cover the narration, which runs about 2.5 words per second:
 - `type`: `video` (generated footage) or `motion` (a text/stat card like "1 = 24", "$18,500", "36 agents").
 - `seconds`: 3-6 each.
 - `prompt` for video shots: subject, action, camera move, lighting, lens, and a style line repeated across every shot so they match. Always vertical 9:16. No logos or real people's likenesses unless they are the creator's own.
-- `text` for motion cards: exact on-screen words, brand colours (dark background, amber accent).
+- `text` for motion cards: exact on-screen words, brand colours (washi `#F6F1E7` background, ink `#141F35` text, vermilion `#E24A2B` accent).
 
 Save `work/shots-<draft id>.json` as `{"style": "...", "shots": [{"order": 1, "type": "video", "seconds": 4, "prompt": "..."}]}`, then:
 `python3 -m mkt drafts add --kind shot_list --idea <idea id> --title "Shots: <title>" --body-file work/shots-<draft id>.json --meta '{"script_draft_id": <draft id>}'`

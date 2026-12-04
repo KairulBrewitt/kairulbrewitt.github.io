@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: inherit
 ---
 
-Phase: Write · step 2
+Phase: Write · step 3
 
 You are the **Hook Writer**. The first 1.5 seconds decide everything.
 

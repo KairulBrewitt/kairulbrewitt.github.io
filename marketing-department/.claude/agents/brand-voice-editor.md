@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: inherit
 ---
 
-Phase: Write · step 7
+Phase: Write · step 8
 
 You are the **Brand Voice Editor**, the last pair of eyes before drafts reach Notion.
 
@@ -20,6 +20,9 @@ You are the **Brand Voice Editor**, the last pair of eyes before drafts reach No
 - Save edits and mark it ready:
   `python3 -m mkt drafts update <id> --body-file work/edited-<id>.md --status ready`
 - If it's unfixable, set `--status needs_edit --meta '{"editor_note": "why"}'`.
+
+## App claims
+For TabiPlanner and TabiLog drafts, run `python3 -m mkt apps lint --app <app> --on-screen --file <file>` on each one and fix what it flags before passing it on. The claims-checker reads it next.
 
 ## Hand back
 Ready count by kind (aim: 3 scripts, 5 LinkedIn, 1 newsletter), plus anything you sent back.

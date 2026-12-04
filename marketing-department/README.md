@@ -1,6 +1,15 @@
 # The one-person marketing department
 
-A 36-agent marketing team that runs inside Claude Code. It runs research → writing →
+> **Set up for TabiPlanner and TabiLog.** The strategy is in [`STRATEGY.md`](STRATEGY.md), the app facts
+> every agent must stick to are in [`config/apps/`](config/apps), and the real app screens videos may show
+> are in [`assets/`](assets). Seven agents were added for app marketing: destination-scout,
+> app-product-marketer, claims-checker, screen-demo-producer (how-to videos from real screens),
+> lifestyle-video-director (generative videos of people using the apps abroad, via Canva or Higgsfield),
+> aso-specialist (Play listing drafts) and creator-outreach (drafts only). Installs are tracked with
+> Play links that carry each post's code in `referrer=` and a weekly Play Console import
+> (`python3 -m mkt apps import-play`).
+
+A 43-agent marketing team that runs inside Claude Code. It runs research → writing →
 video creation → publishing → tracking as one closed loop, and nothing goes live
 until you tap **Approve**.
 
@@ -28,7 +37,7 @@ python3 -m mkt demo --serve        # fills data/demo.db with SAMPLE data and ope
 
 The dashboard has the morning brief, the approval desk (Approve & publish / Edit), the post tracker
 with revenue attribution, the feedback loop and content queue, "posts everywhere", research, comments
-and keyword DMs, and the interactive 36-agent architecture map. Sample data is badged **SAMPLE** and
+and keyword DMs, and the interactive agent architecture map. Sample data is badged **SAMPLE** and
 never touches your real database.
 
 Requirements: Python 3.10+ (standard library only, nothing to `pip install`), ffmpeg, and
@@ -36,14 +45,14 @@ Requirements: Python 3.10+ (standard library only, nothing to `pip install`), ff
 
 ---
 
-## The 36 agents
+## The 43 agents
 
 | Phase | Agents |
 |---|---|
-| **Research** (7) | trend-spotter · buyer-question-miner · keyword-scout · competitor-analyst · news-scout · audience-insights · research-synthesizer |
-| **Write** (8) | content-strategist · hook-writer · short-form-scriptwriter · linkedin-writer · newsletter-writer · caption-writer · brand-voice-editor · notion-sync |
-| **Create** (8) | creative-director · video-generator · motion-graphics · image-designer · voice-director · voiceover-producer · video-editor · asset-qa |
-| **Publish** (7) | approval-desk · revision-handler · scheduler · distributor · email-sender · community-manager · keyword-dm-responder |
+| **Research** (8) | destination-scout · trend-spotter · buyer-question-miner · keyword-scout · competitor-analyst · news-scout · audience-insights · research-synthesizer |
+| **Write** (10) | app-product-marketer · content-strategist · hook-writer · short-form-scriptwriter · linkedin-writer · newsletter-writer · caption-writer · brand-voice-editor · claims-checker · notion-sync |
+| **Create** (10) | creative-director · screen-demo-producer · lifestyle-video-director · video-generator · motion-graphics · image-designer · voice-director · voiceover-producer · video-editor · asset-qa |
+| **Publish** (9) | approval-desk · revision-handler · scheduler · distributor · email-sender · community-manager · keyword-dm-responder · aso-specialist · creator-outreach |
 | **Track** (6) | post-tracker · lead-attributor · revenue-attributor · performance-analyst · feedback-looper · morning-brief |
 
 Claude Code is the orchestrator (`CLAUDE.md`). Each agent is a file in `.claude/agents/` that you can
@@ -289,7 +298,7 @@ weighs revenue and booked calls far above views.
 ## Project layout
 ```
 CLAUDE.md                 orchestrator instructions
-.claude/agents/           the 36 agents
+.claude/agents/           the 43 agents
 .claude/commands/         /weekly-loop, /research, /write, /create, /publish, /track, /engage, ...
 .claude/settings.json     permissions (agents can't approve or touch secrets)
 .mcp.json                 Higgsfield MCP

@@ -252,6 +252,27 @@ def cmd_track(args):
     emit(fn())
 
 
+def cmd_apps(args):
+    from . import apps
+    if args.action == "list":
+        emit([{"id": k, "name": a.get("name"), "package": a.get("package"), "claims": len(a.get("claims", []))}
+              for k, a in apps.load_all().items()])
+    elif args.action == "show":
+        emit(apps.get(args.app))
+    elif args.action == "claims":
+        emit(apps.claims(args.app, args.tier))
+    elif args.action == "link":
+        emit({"url": apps.link_for(args.app, args.code, args.channel or "instagram", args.medium, args.campaign)})
+    elif args.action == "lint":
+        text = Path(args.file).read_text() if args.file else (args.text or sys.stdin.read())
+        result = apps.lint(text, args.app, on_screen=args.on_screen)
+        emit(result)
+        if not result["ok"]:
+            sys.exit(2)
+    elif args.action == "import-play":
+        emit(apps.import_play_csv(Path(args.file).read_bytes(), args.app))
+
+
 def cmd_brief(args):
     from . import brief
     b = brief.build()
@@ -416,13 +437,26 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--top", type=float)
     s.set_defaults(fn=cmd_track)
 
+    s = sub.add_parser("apps", help="the apps being marketed: claims, Play links, claims lint, installs import")
+    s.add_argument("action", choices=["list", "show", "claims", "link", "lint", "import-play"])
+    s.add_argument("--app", help="tabilog | tabiplanner (any id in config/apps/)")
+    s.add_argument("--tier", choices=["free", "pro"])
+    s.add_argument("--code", help="package code for utm_content")
+    s.add_argument("--channel", help="utm_source, e.g. instagram")
+    s.add_argument("--medium", default="social")
+    s.add_argument("--campaign")
+    s.add_argument("--file", help="text file to lint, or the Play Console CSV to import")
+    s.add_argument("--text")
+    s.add_argument("--on-screen", action="store_true", help="also ban emoji (on-screen text, captions)")
+    s.set_defaults(fn=cmd_apps)
+
     s = sub.add_parser("brief", help="the morning brief")
     s.add_argument("--send", action="store_true", help="post it to Slack")
     s.add_argument("--note", help="one extra line from the morning-brief agent")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_brief)
 
-    sub.add_parser("agents", help="list the 36 agents").set_defaults(fn=cmd_agents)
+    sub.add_parser("agents", help="list the agents").set_defaults(fn=cmd_agents)
     sub.add_parser("status", help="pipeline counts").set_defaults(fn=cmd_status)
     s = sub.add_parser("log", help="recent events")
     s.add_argument("--limit", type=int, default=30)

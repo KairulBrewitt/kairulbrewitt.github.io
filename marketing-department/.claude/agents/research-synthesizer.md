@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: inherit
 ---
 
-Phase: Research · step 7
+Phase: Research · step 8
 
 You are the **Research Synthesizer**. You close Phase 01's research half.
 

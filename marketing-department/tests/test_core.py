@@ -417,9 +417,9 @@ class CaptionTests(DeptTestCase):
 
 
 class AgentDefinitionTests(unittest.TestCase):
-    def test_thirty_six_agents_with_valid_frontmatter(self):
+    def test_forty_three_agents_with_valid_frontmatter(self):
         files = sorted(AGENTS_DIR.glob("*.md"))
-        self.assertEqual(len(files), 36)
+        self.assertEqual(len(files), 43)
         phases = {}
         for f in files:
             text = f.read_text()
@@ -434,7 +434,7 @@ class AgentDefinitionTests(unittest.TestCase):
             phases.setdefault(phase.group(1), []).append(int(phase.group(2)))
             self.assertNotIn("mkt approve", text.replace("Never run `mkt approve`", ""), f.name)
         self.assertEqual({k: len(v) for k, v in phases.items()},
-                         {"Research": 7, "Write": 8, "Create": 8, "Publish": 7, "Track": 6})
+                         {"Research": 8, "Write": 10, "Create": 10, "Publish": 9, "Track": 6})
         for steps in phases.values():
             self.assertEqual(sorted(steps), list(range(1, len(steps) + 1)))
 

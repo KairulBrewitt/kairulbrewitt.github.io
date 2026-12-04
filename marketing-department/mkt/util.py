@@ -65,6 +65,12 @@ def tracked_link(base: str, code: str, channel: str, medium: str = "social", cam
     """The booking/offer URL tagged so a booked call or sale can be traced to one post."""
     if not base:
         return ""
+    parts = urllib.parse.urlsplit(base)
+    if parts.netloc == "play.google.com" and parts.path.startswith("/store/apps/details"):
+        # Play only reads UTMs from inside referrer=, so tag the link the way Play Console counts it.
+        package = dict(urllib.parse.parse_qsl(parts.query)).get("id", "")
+        from .apps import play_link
+        return play_link(package, channel, medium, campaign, code)
     return with_params(base, utm_source=channel, utm_medium=medium,
                        utm_campaign=campaign or week_label(), utm_content=code)
 

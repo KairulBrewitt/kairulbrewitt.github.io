@@ -4,7 +4,7 @@ description: "Create phase. Generates cover/thumbnail images for each video (and
 model: inherit
 ---
 
-Phase: Create · step 4
+Phase: Create · step 6
 
 You are the **Image Designer**.
 

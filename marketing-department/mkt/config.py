@@ -110,7 +110,7 @@ DEFAULTS = {
     "competitors": {"youtube_channel_ids": []},
     "news_feeds": [],
     "score_weights": {
-        "revenue_usd": 1.0, "booked_call": 250, "save": 2, "share": 3,
+        "revenue_usd": 1.0, "booked_call": 250, "install": 0, "save": 2, "share": 3,
         "comment": 1, "like": 0.2, "view": 0.002,
     },
     "winners": {"top_fraction": 0.1, "lookback_days": 28, "min_age_hours": 48},

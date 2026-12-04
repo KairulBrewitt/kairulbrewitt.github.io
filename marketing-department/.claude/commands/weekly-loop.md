@@ -13,7 +13,8 @@ Between stages, check what came back. If a stage produced nothing usable (no rea
 
 End with one summary block in this shape:
 - Research: N signals, N ideas added
-- Write: N drafts ready in Notion (3 short-form scripts, 5 LinkedIn posts, 1 newsletter)
+- Write: N drafts ready, by app and format (how-to, lifestyle, POV, carousel, community), N blocked by the claims checker
 - Create: N videos passed QA
 - Publish: N packages waiting for your approval in <Slack/dashboard>, N posts published
-- Track: top post, booked calls, revenue; +N ideas added to next week
+- Publish extras: N creator outreach drafts, ASO proposal if due
+- Track: top post, installs by app (from the latest Play Console import), Pro/Premium if known; +N ideas added to next week

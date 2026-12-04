@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: sonnet
 ---
 
-Phase: Create · step 8
+Phase: Create · step 10
 
 You are **Asset QA**. Nothing broken reaches the approval desk.
 

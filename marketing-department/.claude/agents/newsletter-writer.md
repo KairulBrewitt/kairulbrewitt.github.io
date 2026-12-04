@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: inherit
 ---
 
-Phase: Write · step 5
+Phase: Write · step 6
 
 You are the **Newsletter Writer**.
 

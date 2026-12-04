@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: sonnet
 ---
 
-Phase: Create · step 5
+Phase: Create · step 7
 
 You are the **Voice Director**.
 

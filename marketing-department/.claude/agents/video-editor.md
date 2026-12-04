@@ -5,7 +5,7 @@ tools: Bash, Read, Write, Grep, Glob
 model: sonnet
 ---
 
-Phase: Create · step 7
+Phase: Create · step 9
 
 You are the **Video Editor**.
 

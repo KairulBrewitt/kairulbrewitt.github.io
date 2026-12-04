@@ -1,0 +1,38 @@
+{
+  "business_name": "Minato Studio",
+  "niche": "Offline-first Android travel apps: trip itineraries (TabiPlanner) and family travel budgets (TabiLog)",
+  "niche_terms": ["japan itinerary", "travel itinerary app", "trip planner app", "travel budget app", "family travel budget", "japan trip planning", "travel spreadsheet", "kids spending money holiday", "offline travel app", "split travel expenses"],
+  "geo": "AU",
+  "language": "en",
+  "timezone": "Australia/Sydney",
+  "icp": "Android users planning or on an international trip, Japan first. Two groups: spreadsheet planners who want the whole itinerary on one screen offline (TabiPlanner), and parents or friend groups who need a separate holiday budget per person and per currency (TabiLog). Both dislike accounts and subscriptions.",
+  "apps": ["tabiplanner", "tabilog"],
+  "offer": {
+    "name": "Free on Google Play",
+    "booking_url": "https://play.google.com/store/apps/details?id=com.tabiplanner.app",
+    "payment_url": ""
+  },
+  "lead_magnet": {
+    "keyword": "TABI",
+    "name": "TabiPlanner and TabiLog on Google Play",
+    "url": "https://play.google.com/store/apps/details?id=com.tabiplanner.app",
+    "dm_template": "Here you go, {name}! {magnet}: {link}"
+  },
+  "content_mix": {
+    "how_to_video": 3,
+    "lifestyle_video": 2,
+    "pov_video": 2,
+    "carousel": 2,
+    "community_post": 1
+  },
+  "app_split": {"tabiplanner": 0.5, "tabilog": 0.4, "both": 0.1},
+  "channels": {"instagram": true, "tiktok": true, "youtube": true, "linkedin": false, "x": false, "email": false},
+  "posting_times": {"instagram": "19:30", "tiktok": "19:00", "youtube": "12:30", "linkedin": "08:30", "x": "12:00", "email": "07:00"},
+  "competitors": {"youtube_channel_ids": []},
+  "news_feeds": [],
+  "score_weights": {"revenue_usd": 1.0, "booked_call": 0, "install": 40, "save": 3, "share": 4, "comment": 1, "like": 0.2, "view": 0.002},
+  "winners": {"top_fraction": 0.1, "lookback_days": 28, "min_age_hours": 72},
+  "booked_call_pattern": "(?!x)x",
+  "engage": {"auto_reply": false, "auto_dm": false},
+  "approval": {"minutes_per_item": 0.7}
+}

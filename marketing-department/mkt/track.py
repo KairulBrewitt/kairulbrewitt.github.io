@@ -7,7 +7,7 @@ import math
 import re
 from datetime import timedelta
 
-from . import store
+from . import apps, store
 from .config import NotConfigured, business, env
 from .connectors import google, hubspot, instagram, linkedin, stripe, tiktok, x
 from .util import iso, now, parse_iso, utm_from_text
@@ -196,13 +196,14 @@ def report(days: int | None = None) -> list[dict]:
         calls = store.scalar("SELECT COUNT(*) FROM conversions WHERE package_id=? AND kind='booked_call'", pkg["id"]) or 0
         revenue = store.scalar("SELECT COALESCE(SUM(amount_cents),0) FROM conversions WHERE package_id=? AND kind='revenue'",
                                pkg["id"]) or 0
+        installs = apps.installs_for_package(pkg["id"])
         currency = store.scalar("SELECT currency FROM conversions WHERE package_id=? AND kind='revenue' LIMIT 1", pkg["id"]) or "usd"
-        score = (w["revenue_usd"] * revenue / 100 + w["booked_call"] * calls + w["save"] * totals["saves"]
+        score = (w["revenue_usd"] * revenue / 100 + w["booked_call"] * calls + w.get("install", 0) * installs + w["save"] * totals["saves"]
                  + w["share"] * totals["shares"] + w["comment"] * totals["comments"] + w["like"] * totals["likes"]
                  + w["view"] * totals["views"])
         rows.append({"package_id": pkg["id"], "code": pkg["code"], "label": f"{_kind_label(pkg)} #{pkg['id']}",
                      "title": pkg["title"], "kind": pkg["kind"], "posted_at": iso(first) if first else None,
-                     **totals, "booked_calls": calls, "revenue_cents": revenue, "currency": currency,
+                     **totals, "booked_calls": calls, "installs": installs, "revenue_cents": revenue, "currency": currency,
                      "score": round(score, 1), "channels": per_channel})
     ranked = sorted(rows, key=lambda r: r["score"])
     for i, r in enumerate(ranked):
