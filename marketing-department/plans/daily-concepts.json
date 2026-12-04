@@ -1,0 +1,31 @@
+{
+  "note": "Starting ideas for the daily videos. The daily run picks one unused concept per app per day (see plans/DAILY.md), and adds new ones when these run out. Each lifestyle concept has a 4-6 second first-person close-up where the phone screen is a flat green plate, so the real app screen can be composited in.",
+  "tabiplanner": [
+    {"id": "tp-station", "format": "lifestyle", "place": "misty rural station in the Japanese Alps", "hook": "Mountain station. Zero bars.", "screen": "month.png", "claim": "offline"},
+    {"id": "tp-hotel-desk", "format": "lifestyle", "place": "small Kyoto ryokan front desk at night", "hook": "Check-in. They ask for the booking number.", "screen": "one.png", "claim": "ref"},
+    {"id": "tp-shinkansen", "format": "lifestyle", "place": "shinkansen platform at Tokyo Station, morning rush", "hook": "Which train was it again?", "screen": "one.png", "claim": "one-screen"},
+    {"id": "tp-sakura", "format": "lifestyle", "place": "cherry blossom river path in Kyoto, spring", "hook": "Sakura season. Every day already planned.", "screen": "month.png", "claim": "one-screen"},
+    {"id": "tp-snow", "format": "lifestyle", "place": "snowy Hokkaido village street at dusk", "hook": "No signal in the snow. Still on plan.", "screen": "places.png", "claim": "maps"},
+    {"id": "tp-cafe-laptop", "format": "lifestyle", "place": "a home kitchen table with a laptop spreadsheet and a coffee", "hook": "Your Japan trip is already in a spreadsheet.", "screen": "import.png", "claim": "import"},
+    {"id": "tp-couple", "format": "lifestyle", "place": "two travellers on a bench in a Tokyo park", "hook": "Two phones. One itinerary.", "screen": "merge.png", "claim": "merge"},
+    {"id": "tp-howto-booking", "format": "how_to", "beats": ["booking.png", "one.png"], "hook": "Stop copying booking emails into your itinerary.", "claim": "booking-paste"},
+    {"id": "tp-howto-import", "format": "how_to", "beats": ["import.png", "month.png", "one.png"], "hook": "Bring the spreadsheet. Get one screen.", "claim": "import"},
+    {"id": "tp-howto-quickadd", "format": "how_to", "beats": ["month.png", "quick-done.png"], "hook": "Type one line. Four fields filled in.", "claim": "quick-add"},
+    {"id": "tp-howto-costs", "format": "how_to", "beats": ["costs.png", "one.png"], "hook": "Yen stays yen. Dollars stay dollars.", "claim": "costs"},
+    {"id": "tp-howto-buylist", "format": "how_to", "beats": ["buylist.png", "places.png"], "hook": "Your shopping list, grouped by shop.", "claim": "buy-list"},
+    {"id": "tp-howto-export", "format": "how_to", "beats": ["export.png", "grid.png"], "hook": "Your trip, back to Excel any time. Free.", "claim": "export"},
+    {"id": "tp-howto-night", "format": "how_to", "beats": ["night.png", "month.png"], "hook": "Planning at midnight? Night mode is free.", "claim": "themes"}
+  ],
+  "tabilog": [
+    {"id": "tl-konbini", "format": "lifestyle", "place": "Kyoto convenience store counter at dusk", "hook": "Three kids. Three budgets. One counter.", "claim": "per-person"},
+    {"id": "tl-souvenir", "format": "lifestyle", "place": "a souvenir stall on a Kyoto shopping street", "hook": "Can I afford it? Check your own budget.", "claim": "left"},
+    {"id": "tl-night-market", "format": "lifestyle", "place": "a night market in Taipei with friends", "hook": "One receipt. Four friends. One step.", "claim": "split"},
+    {"id": "tl-grandma", "format": "lifestyle", "place": "a toy shop in Tokyo, a child holding a small gift", "hook": "Grandma's holiday money, kept separate.", "claim": "multi-budget"},
+    {"id": "tl-receipt", "format": "lifestyle", "place": "a ramen counter in Osaka, receipt on the counter", "hook": "Snap the receipt. It stays with the expense.", "claim": "receipt-photo"},
+    {"id": "tl-hotel-evening", "format": "lifestyle", "place": "a family hotel room in the evening, kids on the bed", "hook": "End of day one. Everyone knows what's left.", "claim": "left"},
+    {"id": "tl-airport", "format": "lifestyle", "place": "an airport departure gate with a family and backpacks", "hook": "Before you fly: one budget per person.", "claim": "per-person"},
+    {"id": "tl-europe", "format": "lifestyle", "place": "a bakery in Paris with a family", "hook": "Euros, yen, dollars. Each in its own currency.", "claim": "currencies"},
+    {"id": "tl-pov-yen", "format": "pov", "hook": "POV: you're holding everyone's yen.", "claim": "per-person"},
+    {"id": "tl-pov-settle", "format": "pov", "hook": "POV: last night of the trip and nobody knows who paid for what.", "claim": "export-csv"}
+  ]
+}
