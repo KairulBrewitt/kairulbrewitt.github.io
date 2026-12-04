@@ -1,0 +1,265 @@
+{
+  "id": "tabiplanner",
+  "name": "TabiPlanner",
+  "storeName": "TabiPlanner: Trip Itinerary",
+  "package": "com.tabiplanner.app",
+  "platform": "Android (Google Play)",
+  "studio": "Minato Studio",
+  "playUrl": "https://play.google.com/store/apps/details?id=com.tabiplanner.app",
+  "landingUrl": "https://kairulbrewitt.github.io/tabiplanner/",
+  "oneLiner": "Your whole trip itinerary on one screen. No account, no server, no signal.",
+  "thesis": "The competitor is Google Sheets, not other trip apps. Recognise the reader's spreadsheet; never argue with other apps.",
+  "category": "Trip itinerary planner",
+  "jobToBeDone": "Before and during a trip: hold the whole plan in one place that works with no signal.",
+  "pricing": {
+    "free": "Free with a small banner ad. One trip with everything in it.",
+    "pro": "One payment, once, never a subscription. Removes the banner and adds every trip, sending a trip to another phone, the printable itinerary, calendar export, a whole day in Maps as one route, copying a trip, all ten themes and the Journey view."
+  },
+  "claims": [
+    {
+      "id": "one-screen",
+      "text": "The whole trip itinerary on one screen: a month grid on a phone, the dense grid on a tablet or laptop.",
+      "tier": "free"
+    },
+    {
+      "id": "import",
+      "text": "Reads CSV, Excel and JSON, including days across the columns and labelled rows, and shows the layout it detected before adding anything.",
+      "tier": "free"
+    },
+    {
+      "id": "booking-paste",
+      "text": "Paste a hotel, flight, train, hire car or restaurant confirmation and it becomes rows with dates, times, costs and reference numbers. Where it cannot be sure, it asks.",
+      "tier": "free"
+    },
+    {
+      "id": "quick-add",
+      "text": "Type a line like \"16:45 Kanda Shrine @Chiyoda ¥1200\" and get a row with time, activity, place and cost. A cost needs a currency sign or code.",
+      "tier": "free"
+    },
+    {
+      "id": "maps",
+      "text": "Tap any location to open it in Google Maps, using the offline areas already on the phone. The Places sheet lists every location grouped by leg.",
+      "tier": "free"
+    },
+    {
+      "id": "buy-list",
+      "text": "A buy list grouped by shop, each shop opens in Maps.",
+      "tier": "free"
+    },
+    {
+      "id": "costs",
+      "text": "Costs in the currency you paid, subtotals per currency. No exchange rates, no network call.",
+      "tier": "free"
+    },
+    {
+      "id": "offline",
+      "text": "Works offline. No account and no server; the trip is never uploaded anywhere.",
+      "tier": "free"
+    },
+    {
+      "id": "safety",
+      "text": "Every change written to two copies on the phone, dated snapshots to go back to, and undo.",
+      "tier": "free"
+    },
+    {
+      "id": "export",
+      "text": "Export to CSV, JSON or a formatted Excel workbook any time, free forever. The Excel file has a frozen header, filters, currency formats, status colours and per-day subtotals, and re-imports cleanly.",
+      "tier": "free"
+    },
+    {
+      "id": "shortlist",
+      "text": "A shortlist for undated maybes, assign them to a day later.",
+      "tier": "free"
+    },
+    {
+      "id": "countdown",
+      "text": "A countdown to departure, and a stamp on everything booked.",
+      "tier": "free"
+    },
+    {
+      "id": "ref",
+      "text": "A booking reference field on each row.",
+      "tier": "free"
+    },
+    {
+      "id": "merge",
+      "text": "Two phones, no accounts: send the trip as a file however you like; changes merge field by field and conflicts are shown, not hidden.",
+      "tier": "pro",
+      "note": "Sending is Pro, receiving is free."
+    },
+    {
+      "id": "print",
+      "text": "The whole trip on one A4 page, or a PDF.",
+      "tier": "pro"
+    },
+    {
+      "id": "calendar",
+      "text": "Add the trip to your calendar as an .ics file.",
+      "tier": "pro"
+    },
+    {
+      "id": "route",
+      "text": "Open a whole day in Google Maps as one route.",
+      "tier": "pro"
+    },
+    {
+      "id": "themes",
+      "text": "Ten themes, each with a measured dark palette. One theme and night mode are free; the other nine are Pro.",
+      "tier": "pro"
+    },
+    {
+      "id": "pricing",
+      "text": "Free with a banner. One payment, once, never a subscription, removes it.",
+      "tier": "free"
+    }
+  ],
+  "neverSay": [
+    {
+      "pattern": "nothing leaves your phone",
+      "why": "AdMob takes device identifiers on the free tier; Play checks the listing against Data safety."
+    },
+    {
+      "pattern": "no ads",
+      "why": "The free tier carries a banner."
+    },
+    {
+      "pattern": "ad[- ]free",
+      "why": "Only true for Pro."
+    },
+    {
+      "pattern": "\\brecommend",
+      "why": "The app deliberately makes no recommendations."
+    },
+    {
+      "pattern": "\\bAI\\b",
+      "why": "The app has no AI features; do not imply any."
+    },
+    {
+      "pattern": "sync(s|ing)? (live|in real time|instantly)",
+      "why": "Two phone merge is a file transfer, not live sync."
+    },
+    {
+      "pattern": "exchange rate|convert(s|ed)? currenc",
+      "why": "There is deliberately no conversion. Saying there is none (\"No exchange rates\") is fine.",
+      "allowNegated": true
+    },
+    {
+      "pattern": "packing list",
+      "why": "Out of scope on purpose."
+    },
+    {
+      "pattern": "@Chiyoda 1200",
+      "why": "A bare number is not parsed as a cost. Write ¥1200."
+    }
+  ],
+  "houseStyle": {
+    "noDashes": "No em dashes or en dashes anywhere. Use a comma, colon, full stop or brackets.",
+    "noEmoji": "No emoji in on-screen copy or captions.",
+    "bannedWords": [
+      "seamless",
+      "seamlessly",
+      "leverage",
+      "delve",
+      "robust",
+      "elevate",
+      "cutting-edge",
+      "game-changer",
+      "unlock your",
+      "revolutionize",
+      "effortless"
+    ]
+  },
+  "personas": [
+    {
+      "id": "sheet-planner",
+      "name": "The spreadsheet planner",
+      "who": "Planning a Japan trip (or any multi-city trip) in Google Sheets or Excel, colour coded, proud of it.",
+      "pains": [
+        "The sheet is miserable on a phone",
+        "Pinch, zoom, scroll sideways to find today",
+        "Copying booking emails into cells",
+        "FINAL v3 (2).xlsx"
+      ],
+      "wants": [
+        "See the whole trip at once",
+        "Keep the spreadsheet as a way back",
+        "Add things fast while on the move"
+      ],
+      "usedInScripts": true
+    },
+    {
+      "id": "first-timer",
+      "name": "First trip to Japan",
+      "who": "Two weeks, Tokyo then Kyoto then Osaka, booked flights, half the hotels, a long list of maybes.",
+      "pains": [
+        "Too many tabs: emails, screenshots, notes, maps",
+        "Worried about no signal and no data",
+        "Losing the plan halfway through"
+      ],
+      "wants": [
+        "One place for the whole plan",
+        "Works with no signal",
+        "Costs in yen without maths"
+      ],
+      "usedInScripts": true
+    },
+    {
+      "id": "couple-planner",
+      "name": "Planning with a partner",
+      "who": "Two people, two phones, one itinerary, and one of them always has the latest version.",
+      "pains": [
+        "Whose copy is right",
+        "Sharing means accounts and logins",
+        "Edits overwritten"
+      ],
+      "wants": [
+        "Both phones in step without accounts",
+        "See what changed before accepting"
+      ],
+      "usedInScripts": true
+    },
+    {
+      "id": "privacy-minded",
+      "name": "No more accounts",
+      "who": "Tired of apps that want a login, an email and a signal before they show anything.",
+      "pains": [
+        "Sign up walls",
+        "Apps that hold your data hostage",
+        "Subscriptions for a trip that lasts two weeks"
+      ],
+      "wants": [
+        "Open it and use it",
+        "Export everything any time",
+        "Pay once or not at all"
+      ],
+      "usedInScripts": true
+    },
+    {
+      "id": "rural-explorer",
+      "name": "Off the rail line",
+      "who": "Day trips to Nikko, Hakone, Kumano Kodo, the Japan Alps. Signal is a rumour.",
+      "pains": [
+        "Zero bars on a mountain",
+        "Maps that need data",
+        "Booking details buried in email"
+      ],
+      "wants": [
+        "The whole day readable offline",
+        "Every place one tap from offline maps"
+      ],
+      "usedInScripts": true
+    }
+  ],
+  "bestDemoMoments": [
+    "Paste a booking confirmation email, rows appear with dates, times and the reference number",
+    "Type '16:45 Kanda Shrine @Chiyoda ¥1200' and watch four fields fill",
+    "A messy Google Sheet imported: the app shows the detected layout, then the month grid",
+    "Airplane mode on, the whole itinerary still opens; tap a place, offline Google Maps opens",
+    "Two phones: one sends the trip file, the other shows field by field changes before accepting"
+  ],
+  "screens": "assets/tabiplanner/ (real screenshots). Anything shown on a phone screen in a video must be one of these or a real screen recording.",
+  "sources": [
+    "Google Play listing (read 2026-12-04)",
+    "marketing/strategy/product.json on the trial reels branch"
+  ]
+}

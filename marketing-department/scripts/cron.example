@@ -1,0 +1,24 @@
+# The department on autopilot. Install with: crontab -e. Cron does not expand $HOME in variables, so use absolute paths.
+# Times are the machine's local time.
+# `claude -p` runs Claude Code headless with this folder's agents, commands and permissions.
+DEPT=/absolute/path/to/marketing-department
+# Add the folder that holds `claude` (see: which claude). No comments after values in cron.
+PATH=/usr/local/bin:/usr/bin:/bin
+
+# Every 5 min: pick up approvals (✅ reactions / thread edits) and post whatever is approved and due
+*/5 * * * *   cd $DEPT && python3 -m mkt approvals sync >/dev/null && python3 -m mkt publish >> data/publish.log 2>&1
+
+# Every 15 min: keyword DMs ("Comment LOOP") - deterministic, no LLM needed
+*/15 * * * *  cd $DEPT && python3 -m mkt comments sync >/dev/null && python3 -m mkt comments dms >> data/dms.log 2>&1
+
+# Twice a day: replies in brand voice (drafted for your approval unless auto_reply is on)
+40 9,16 * * * cd $DEPT && claude -p "/engage" >> data/engage.log 2>&1
+
+# 7:00 every day: the morning brief in Slack
+0 7 * * *     cd $DEPT && claude -p "/morning-brief" >> data/brief.log 2>&1
+
+# Monday 5:30: the whole loop (track last week -> research -> write -> create -> send to approval)
+30 5 * * 1    cd $DEPT && claude -p "/weekly-loop" >> data/loop.log 2>&1
+
+# Thursday 18:00: revisions you asked for during the week
+0 18 * * 4    cd $DEPT && claude -p "Run the revision-handler agent for every package in changes_requested." >> data/revise.log 2>&1

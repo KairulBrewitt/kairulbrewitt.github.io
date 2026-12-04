@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m mkt:*)",
+      "Bash(ffmpeg:*)",
+      "Bash(ffprobe:*)",
+      "Bash(mkdir -p work:*)",
+      "Bash(date:*)",
+      "Read",
+      "Edit(./work/**)",
+      "Edit(./out/**)",
+      "mcp__higgsfield"
+    ],
+    "deny": [
+      "Bash(python3 -m mkt approve:*)",
+      "Bash(python3 -m mkt --demo approve:*)",
+      "Bash(python3 -m mkt comments approve-replies:*)",
+      "Bash(sqlite3:*)",
+      "Read(./.env)",
+      "Read(./data/tokens.json)",
+      "Edit(./.env)",
+      "Edit(./data/**)",
+      "Edit(./mkt/**)",
+      "Edit(./.claude/settings.json)"
+    ]
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "id": "tabilog",
+  "name": "TabiLog",
+  "storeName": "TabiLog: Travel Budget Tracker",
+  "package": "com.tabilog.app",
+  "platform": "Android (Google Play)",
+  "studio": "Minato Studio",
+  "playUrl": "https://play.google.com/store/apps/details?id=com.tabilog.app",
+  "landingUrl": "https://kairulbrewitt.github.io/minato-studio/tabilog.html",
+  "oneLiner": "A holiday budget for each person, in each currency. Works offline.",
+  "thesis": "The competitor is the shared note, the envelope of cash and the end-of-trip argument about who spent what, not other budget apps. Show a family trip where everyone can see what is left, without a spreadsheet and without accounts.",
+  "category": "Family travel expense tracker",
+  "jobToBeDone": "During a trip: know what each person has left to spend, in the currency they are spending it in.",
+  "pricing": {
+    "free": "Free with a small banner ad. Up to 2 people and 2 budgets per trip, CSV export.",
+    "premium": "One payment, once, no subscription. Removes the people and budget limits and the banner, adds Excel and PDF export."
+  },
+  "claims": [
+    {
+      "id": "per-person",
+      "text": "Each person on the trip gets their own holiday budget.",
+      "tier": "free"
+    },
+    {
+      "id": "multi-budget",
+      "text": "A person can have several budgets, for example one from each parent, a grandparent's gift and their own spending money, each tracked separately.",
+      "tier": "free",
+      "note": "Free allows 2 budgets per trip; more needs Premium."
+    },
+    {
+      "id": "tagged",
+      "text": "Every expense is tagged to a budget and a person.",
+      "tier": "free"
+    },
+    {
+      "id": "split",
+      "text": "Split one shop receipt across several people in one step.",
+      "tier": "free"
+    },
+    {
+      "id": "left",
+      "text": "See what is left in each budget at a glance.",
+      "tier": "free"
+    },
+    {
+      "id": "receipt-photo",
+      "text": "Attach a photo of the receipt to the expense.",
+      "tier": "free"
+    },
+    {
+      "id": "currencies",
+      "text": "Multiple currencies for international trips.",
+      "tier": "free",
+      "note": "Do not claim live exchange rates or conversion unless Kairul confirms it."
+    },
+    {
+      "id": "shopping-list",
+      "text": "A shopping list.",
+      "tier": "free"
+    },
+    {
+      "id": "no-account",
+      "text": "No sign-up, no shared login, no cloud account. The trip data stays on the phone.",
+      "tier": "free"
+    },
+    {
+      "id": "export-csv",
+      "text": "Export a shareable spending record as CSV.",
+      "tier": "free"
+    },
+    {
+      "id": "export-premium",
+      "text": "Excel and PDF export of the spending record.",
+      "tier": "premium"
+    },
+    {
+      "id": "limits",
+      "text": "Free covers 2 people and 2 budgets per trip; Premium removes the limits.",
+      "tier": "free"
+    },
+    {
+      "id": "pricing",
+      "text": "Free with a small banner. One payment, once, never a subscription, removes it.",
+      "tier": "free"
+    }
+  ],
+  "neverSay": [
+    {
+      "pattern": "no ads",
+      "why": "The free tier carries a banner."
+    },
+    {
+      "pattern": "ad[- ]free",
+      "why": "Only true for Premium."
+    },
+    {
+      "pattern": "no trackers|no tracking|no analytics",
+      "why": "The free tier serves AdMob banners and Play Data safety declares device IDs shared. Do not repeat this listing line until Kairul confirms it."
+    },
+    {
+      "pattern": "nothing leaves your phone|never leaves your (phone|device)",
+      "why": "AdMob takes device identifiers on the free tier."
+    },
+    {
+      "pattern": "\\bAI\\b",
+      "why": "The app has no AI features; do not imply any."
+    },
+    {
+      "pattern": "\\bsync(s|ed|ing)?\\b",
+      "why": "There is no sync between phones; each phone holds its own data."
+    },
+    {
+      "pattern": "exchange rate|convert(s|ed|ing)? (the )?currenc",
+      "why": "Conversion is not a confirmed feature. Saying there is none is fine.",
+      "allowNegated": true
+    },
+    {
+      "pattern": "\\bbank (account|connection|feed)s?\\b|connects? to your (card|bank)|import(s)? (your )?transactions",
+      "why": "Expenses are entered by hand; there is no bank connection."
+    },
+    {
+      "pattern": "\\b(iphone|ios|app store)\\b",
+      "why": "Android only, on Google Play."
+    },
+    {
+      "pattern": "unlimited (people|budgets)",
+      "why": "Only with Premium; say so when you say it."
+    }
+  ],
+  "houseStyle": {
+    "noDashes": "No em dashes or en dashes anywhere. Use a comma, colon, full stop or brackets.",
+    "noEmoji": "No emoji in on-screen copy or captions.",
+    "bannedWords": [
+      "seamless",
+      "seamlessly",
+      "leverage",
+      "delve",
+      "robust",
+      "elevate",
+      "cutting-edge",
+      "game-changer",
+      "unlock your",
+      "revolutionize",
+      "effortless"
+    ]
+  },
+  "personas": [
+    {
+      "id": "family-treasurer",
+      "name": "The parent holding the money",
+      "who": "One parent with two or three kids abroad, each child with holiday money from home.",
+      "pains": [
+        "Kids asking 'how much do I have left?' ten times a day",
+        "Mixing up whose money paid for what",
+        "Coins and notes in three currencies"
+      ],
+      "wants": [
+        "Each child sees their own number",
+        "A fair record at the end"
+      ]
+    },
+    {
+      "id": "grandparent-gift",
+      "name": "Spending money from grandma",
+      "who": "A child whose grandparents gave holiday money and want to know what it bought.",
+      "pains": [
+        "Gift money vanishing into the family pot"
+      ],
+      "wants": [
+        "Keep each gift separate",
+        "Show grandma the receipt photos afterwards"
+      ]
+    },
+    {
+      "id": "friends-split",
+      "name": "Friends splitting a trip",
+      "who": "Two to four friends on a trip who split shared shops and meals.",
+      "pains": [
+        "One receipt, four people",
+        "Settling up awkwardly on the last night"
+      ],
+      "wants": [
+        "Split a receipt in one step",
+        "A CSV everyone can see"
+      ]
+    },
+    {
+      "id": "two-households",
+      "name": "Two households, one trip",
+      "who": "Separated parents, or two families travelling together, each funding different budgets.",
+      "pains": [
+        "Whose budget paid",
+        "Arguments after the trip"
+      ],
+      "wants": [
+        "Separate budgets per source",
+        "An exportable record"
+      ]
+    },
+    {
+      "id": "no-accounts",
+      "name": "No more accounts",
+      "who": "Tired of travel apps that need a login and a signal.",
+      "pains": [
+        "Sign-up walls",
+        "Subscriptions for a two week trip"
+      ],
+      "wants": [
+        "Open it and use it offline",
+        "Pay once or not at all"
+      ]
+    }
+  ],
+  "bestDemoMoments": [
+    "A child's budget card with what is left, in yen, after a snack stop",
+    "One supermarket receipt split across three kids in one step",
+    "Snap the receipt, it is attached to the expense",
+    "End of trip: export the record as CSV and send it to the family chat",
+    "Grandma's gift budget kept separate from pocket money"
+  ],
+  "screens": "assets/tabilog/ (real screenshots; add them, see assets/README.md). Anything shown on a phone screen in a video must be a real screenshot or screen recording.",
+  "sources": [
+    "Google Play listing (read 2026-12-04)"
+  ]
+}
