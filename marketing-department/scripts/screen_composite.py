@@ -57,48 +57,147 @@ def order(pts: np.ndarray) -> np.ndarray:
     return np.array([pts[s.argmin()], pts[d.argmin()], pts[s.argmax()], pts[d.argmax()]], dtype=np.float32)
 
 
-def find_plate(frame: np.ndarray, min_area: float):
+def green_key(frame: np.ndarray) -> np.ndarray:
+    """0..1 'how green-screen is this pixel', soft at the edges so fingers and bezels blend."""
+    f = frame.astype(np.int16)
+    g_excess = f[..., 1] - np.maximum(f[..., 0], f[..., 2])
+    return np.clip((g_excess - 40) / 50.0, 0, 1).astype(np.float32)
+
+
+def _fit(ts: np.ndarray, vs: np.ndarray):
+    """Robust line v = m*t + c (drop the worst third, then least squares)."""
+    m, c = np.polyfit(ts, vs, 1)
+    err = np.abs(vs - (m * ts + c))
+    keep = err <= np.percentile(err, 66)
+    if keep.sum() >= 4:
+        m, c = np.polyfit(ts[keep], vs[keep], 1)
+    return m, c
+
+
+def measure_plate(frame: np.ndarray, min_area: float):
+    """The plate's four corners (tl, tr, br, bl) as a flat array of 8, or None.
+
+    Hands hold a phone by its lower half and its sides, so the side edges are fitted on the upper
+    rows of the green and the top and bottom edges on its middle columns, away from the rounded
+    corners; the four lines are intersected. A thumb over the screen does not move the quad."""
     hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
     mask = cv2.inRange(hsv, GREEN_LO, GREEN_HI)
-    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
-    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    if not contours:
-        return None, mask
-    c = max(contours, key=cv2.contourArea)
-    if cv2.contourArea(c) < min_area:
-        return None, mask
-    # the plate faces the camera, so the smallest rotated rectangle round the green is the screen
-    quad = order(cv2.boxPoints(cv2.minAreaRect(c)).astype(np.float32))
-    centre = quad.mean(0)
-    return (centre + (quad - centre) * 1.03).astype(np.float32), mask
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+    n, lab, stats, _ = cv2.connectedComponentsWithStats(mask)
+    if n < 2:
+        return None
+    k = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+    if stats[k, cv2.CC_STAT_AREA] < min_area:
+        return None
+    m = lab == k
+    x, y, w, h = stats[k, :4]
+    rows = np.arange(y + int(h * 0.12), y + int(h * 0.45))
+    lx, rx, ry = [], [], []
+    for r in rows:
+        xs = np.flatnonzero(m[r])
+        if xs.size:
+            lx.append(xs[0]); rx.append(xs[-1]); ry.append(r)
+    cols = np.arange(x + int(w * 0.25), x + int(w * 0.75))
+    ty, by, cx = [], [], []
+    for c in cols:
+        ys = np.flatnonzero(m[:, c])
+        if ys.size:
+            ty.append(ys[0]); by.append(ys[-1]); cx.append(c)
+    if len(ry) < 6 or len(cx) < 6:
+        return None
+    ry, cx = np.array(ry, float), np.array(cx, float)
+    L, R = _fit(ry, np.array(lx, float)), _fit(ry, np.array(rx, float) + 1)
+    T, B = _fit(cx, np.array(ty, float)), _fit(cx, np.array(by, float) + 1)
+
+    def meet(v, hz):  # x = v.m*y + v.c ; y = hz.m*x + hz.c
+        yy = (hz[0] * v[1] + hz[1]) / (1 - hz[0] * v[0])
+        return [v[0] * yy + v[1], yy]
+    q = np.array([meet(L, T), meet(R, T), meet(R, B), meet(L, B)], np.float64)
+    return list(q.ravel())
 
 
-def paste_screen(frame: np.ndarray, screen: np.ndarray, quad: np.ndarray, mask: np.ndarray) -> np.ndarray:
-    # a margin in the screen's own background colour, so the plate's rounded corners never clip the UI
-    pad = int(screen.shape[1] * 0.04)
-    screen = cv2.copyMakeBorder(screen, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=screen[2, 2].tolist())
+def smooth_track(rows: list, sigma: float = 2.5) -> list:
+    """Steady the corners: drop frames whose plate size jumps, fill gaps, Gaussian-smooth in time."""
+    idx = [i for i, r in enumerate(rows) if r is not None]
+    if not idx:
+        return rows
+    arr = np.array([rows[i] for i in idx], dtype=np.float64)
+    areas = np.array([cv2.contourArea(a.reshape(4, 2).astype(np.float32)) for a in arr])
+    ok = np.abs(areas / np.median(areas) - 1) < 0.08
+    idx, arr = [i for i, o in zip(idx, ok) if o], arr[ok]
+    full = np.zeros((len(rows), 8))
+    for k in range(8):
+        full[:, k] = np.interp(np.arange(len(rows)), idx, arr[:, k])
+    xs = np.arange(-int(3 * sigma), int(3 * sigma) + 1)
+    kern = np.exp(-xs ** 2 / (2 * sigma ** 2))
+    kern /= kern.sum()
+    pad = len(xs) // 2
+    for k in range(8):
+        full[:, k] = np.convolve(np.pad(full[:, k], pad, mode="edge"), kern, mode="valid")
+    return [list(r) for r in full]
+
+
+def rect_quad(r: list) -> np.ndarray:
+    return np.array(r, np.float32).reshape(4, 2)
+
+
+def prepare_screen(screen: np.ndarray, aspect: float, out_h: int) -> tuple[np.ndarray, np.ndarray]:
+    """Fit the screenshot to the plate's aspect (w/h) by keeping the top and cropping the bottom,
+    never stretching; resize near the size it will show at; give it rounded corners."""
     h, w = screen.shape[:2]
-    # fit the screenshot to the plate's aspect by cropping from the top (status bar end), never stretching
-    qw = (np.linalg.norm(quad[1] - quad[0]) + np.linalg.norm(quad[2] - quad[3])) / 2
-    qh = (np.linalg.norm(quad[3] - quad[0]) + np.linalg.norm(quad[2] - quad[1])) / 2
-    want_h = int(w * qh / qw)
-    if want_h < h:
+    want_h = int(round(w / aspect))
+    if want_h <= h:
         screen = screen[:want_h]
     else:
-        want_w = int(h * qw / qh)
+        want_w = int(round(h * aspect))
         x0 = (w - want_w) // 2
-        screen = screen[:, max(0, x0):x0 + want_w]
+        screen = screen[:, x0:x0 + want_w]
+    th = max(64, int(out_h * 1.5))
+    tw = int(round(th * aspect))
+    screen = cv2.resize(screen, (tw, th), interpolation=cv2.INTER_AREA)
+    alpha = np.zeros((th, tw), np.uint8)
+    r = int(tw * 0.11)
+    cv2.rectangle(alpha, (r, 0), (tw - 1 - r, th - 1), 255, -1)
+    cv2.rectangle(alpha, (0, r), (tw - 1, th - 1 - r), 255, -1)
+    for x, y in ((r, r), (tw - 1 - r, r), (r, th - 1 - r), (tw - 1 - r, th - 1 - r)):
+        cv2.circle(alpha, (x, y), r, 255, -1, lineType=cv2.LINE_AA)
+    return screen, alpha
+
+
+def paste_screen(frame: np.ndarray, screen: np.ndarray, salpha: np.ndarray, quad: np.ndarray,
+                 rng: np.random.Generator) -> np.ndarray:
     h, w = screen.shape[:2]
     src = np.array([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]], dtype=np.float32)
     M = cv2.getPerspectiveTransform(src, quad)
-    warped = cv2.warpPerspective(screen, M, (frame.shape[1], frame.shape[0]), flags=cv2.INTER_AREA)
-    quad_mask = np.zeros(mask.shape, np.uint8)
-    cv2.fillConvexPoly(quad_mask, quad.astype(np.int32), 255)
-    # green pixels inside the screen quad get the app; anything not green (a thumb) stays in front
-    keep = cv2.bitwise_and(cv2.dilate(mask, np.ones((5, 5), np.uint8)), quad_mask)
-    alpha = cv2.GaussianBlur(keep, (5, 5), 0).astype(np.float32)[..., None] / 255.0
-    out = (warped * alpha + frame * (1 - alpha)).astype(np.uint8)
-    return out
+    size = (frame.shape[1], frame.shape[0])
+    warped = cv2.warpPerspective(screen, M, size, flags=cv2.INTER_LINEAR).astype(np.float32)
+    shape_a = cv2.warpPerspective(salpha, M, size, flags=cv2.INTER_LINEAR).astype(np.float32) / 255.0
+    # match the footage: a touch soft, a little dimmer than paper-white, glass lifts the blacks,
+    # a faint diagonal reflection and the clip's own grain
+    warped = cv2.GaussianBlur(warped, (0, 0), 0.8)
+    x0, y0 = quad[:, 0].min(), quad[:, 1].min()
+    x1, y1 = quad[:, 0].max(), quad[:, 1].max()
+    ring = frame[int(max(0, y0 - 40)):int(min(size[1], y1 + 40)), int(max(0, x0 - 40)):int(min(size[0], x1 + 40))]
+    tint = ring.reshape(-1, 3).mean(0) if ring.size else np.array([128, 128, 128])
+    warped = warped * 0.86 + 10 + (tint - tint.mean()) * 0.10
+    yy, xx = np.mgrid[0:size[1], 0:size[0]].astype(np.float32)
+    diag = ((xx - x0) / max(1, x1 - x0) + (yy - y0) / max(1, y1 - y0)) / 2
+    warped += (np.clip(1 - np.abs(diag - 0.3) / 0.18, 0, 1) * 10)[..., None]
+    warped += rng.normal(0, 2.5, warped.shape).astype(np.float32)
+    # where the plate is green the app shows; fingers over it (not green) stay in front, softly
+    key = green_key(frame)
+    key = cv2.GaussianBlur(cv2.morphologyEx(key, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)), (0, 0), 1.0)
+    alpha = (np.minimum(key, 1.0) * shape_a)[..., None]
+    out = warped * alpha + frame.astype(np.float32) * (1 - alpha)
+    return np.clip(out, 0, 255).astype(np.uint8)
+
+
+def despill(frame: np.ndarray) -> np.ndarray:
+    """Take the green glow of the plate off hands and edges."""
+    f = frame.astype(np.int16)
+    m = np.maximum(f[..., 0], f[..., 2])
+    f[..., 1] = np.minimum(f[..., 1], m + 6)
+    return f.astype(np.uint8)
 
 
 def overlay_layer(texts_now: list[str], app_name: str | None, label: str | None) -> Image.Image:
@@ -137,31 +236,63 @@ def main(spec_path: str) -> None:
     texts = spec.get("texts", [])
     app_name, label = spec.get("app_name"), spec.get("label")
 
-    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
-                           stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", "-i", src, "-map", "0:v", "-map", "1:a?",
+                            "-r", str(fps), "-i", "-", "-i", src, "-map", "0:v", "-map", "1:a?",
                             "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-preset", "medium",
                             "-c:a", "aac", "-af", "apad", "-shortest", "-movflags", "+faststart", str(out)],
                            stdin=subprocess.PIPE)
     frame_bytes = sw * sh * 3
-    n_in, n_out, plates = 0, 0, 0
     min_area = sw * sh * 0.01
-    cache = {}
-    while True:
-        raw = dec.stdout.read(frame_bytes)
-        if len(raw) < frame_bytes:
-            break
-        t = n_in / fps
-        n_in += 1
-        frame = np.frombuffer(raw, np.uint8).reshape(sh, sw, 3).copy()
-        for start, end, img in screens:
-            if start <= t < end:
-                quad, mask = find_plate(frame, min_area)
-                if quad is not None:
-                    frame = paste_screen(frame, img, quad, mask)
-                    plates += 1
+
+    def frames():
+        d = subprocess.Popen(["ffmpeg", "-v", "error", "-i", src, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+                             stdout=subprocess.PIPE)
+        i = 0
+        while True:
+            raw = d.stdout.read(frame_bytes)
+            if len(raw) < frame_bytes:
                 break
+            yield i, np.frombuffer(raw, np.uint8).reshape(sh, sw, 3).copy()
+            i += 1
+        d.wait()
+
+    def window_of(t: float):
+        for k, (start, end, _) in enumerate(screens):
+            if start <= t < end:
+                return k
+        return None
+
+    # pass 1: measure the plate in every frame of each screen window, then steady the track
+    raw_rows: dict[int, list] = {}
+    for i, frame in frames():
+        k = window_of(i / fps)
+        if k is not None:
+            raw_rows.setdefault(k, []).append((i, measure_plate(frame, min_area)))
+    track: dict[int, np.ndarray] = {}
+    prepared: dict[int, tuple] = {}
+    for k, rows in raw_rows.items():
+        sm = smooth_track([r for _, r in rows])
+        good = [r for _, r in rows if r is not None]
+        if not good:
+            continue
+        qs = [rect_quad(r) for r in good]
+        aspect = float(np.median([np.linalg.norm(q[1] - q[0]) / np.linalg.norm(q[3] - q[0]) for q in qs]))
+        prepared[k] = prepare_screen(screens[k][2], aspect, int(np.median([np.linalg.norm(q[3] - q[0]) for q in qs])))
+        for (i, r), s_ in zip(rows, sm):
+            # keep frames where the plate really is on screen (the track only fills short gaps)
+            track[i] = rect_quad(s_)
+
+    rng = np.random.default_rng(7)
+    n_out, plates = 0, 0
+    cache = {}
+    for n_in, frame in frames():
+        t = n_in / fps
+        k = window_of(t)
+        if k is not None and k in prepared and n_in in track:
+            scr, sa = prepared[k]
+            frame = paste_screen(frame, scr, sa, track[n_in], rng)
+            frame = despill(frame)
+            plates += 1
         # cover-fit to 1080x1920
         scale = max(W / sw, H / sh)
         rs = cv2.resize(frame, (int(sw * scale + 0.5), int(sh * scale + 0.5)), interpolation=cv2.INTER_CUBIC)
@@ -172,16 +303,11 @@ def main(spec_path: str) -> None:
         if now not in cache:
             cache[now] = overlay_layer(list(now), app_name, label)
         img.alpha_composite(cache[now])
-        rgb = img.convert("RGB")
-        # resample 24 -> 30 fps by repeating frames on schedule
-        target = int(round((t + 1 / fps) * FPS))
-        while n_out < target:
-            enc.stdin.write(rgb.tobytes())
-            n_out += 1
-    dec.wait()
+        enc.stdin.write(img.convert("RGB").tobytes())
+        n_out += 1
     end = spec.get("end")
     if end:
-        for fr in end_frames(end, base, end.get("icon"), end.get("seconds", 2.5)):
+        for fr in end_frames(end, base, end.get("icon"), end.get("seconds", 2.5) * fps / FPS):
             enc.stdin.write(fr.tobytes())
             n_out += 1
     enc.stdin.close()
@@ -189,7 +315,7 @@ def main(spec_path: str) -> None:
         sys.exit("ffmpeg failed")
     if screens and plates == 0 and not app_name:
         sys.exit("no green plate found and no app name: this video would not show or mention the app")
-    print(json.dumps({"out": str(out), "seconds": round(n_out / FPS, 2), "frames_with_app_screen": plates}))
+    print(json.dumps({"out": str(out), "seconds": round(n_out / fps, 2), "frames_with_app_screen": plates}))
 
 
 if __name__ == "__main__":
