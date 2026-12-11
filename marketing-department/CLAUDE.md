@@ -45,7 +45,8 @@ Slash commands run each stage: `/research`, `/write`, `/create`, `/publish`, `/t
 5. **Demo data stays in the demo.** `--demo` uses `data/demo.db`; never mix it into real runs.
 6. **Real app, real screens.** No app screen is ever generated, drawn or mocked. Generated people and places are labelled as AI-generated when posted.
 7. **Facts come from `config/apps/*.json`.** `python3 -m mkt apps lint` must pass on every script and caption. Pro and Premium features are labelled as paid.
-8. **Drafts only beyond our channels.** Store listing changes, creator messages and forum posts are drafted for Kairul, never sent or changed by an agent.
+8. **Every generated video shows or mentions the app.** Real screen composited on the green phone plate (`scripts/screen_composite.py`), app name on screen and on the end card.
+9. **Drafts only beyond our channels.** Store listing changes, creator messages and forum posts are drafted for Kairul, never sent or changed by an agent.
 
 ## Useful commands
 ```
@@ -58,5 +59,7 @@ python3 -m mkt apps link --app tabilog --code p12 --channel youtube   # Play lin
 python3 -m mkt apps lint --app tabiplanner --on-screen --file work/script-12.md
 python3 -m mkt apps import-play --app tabiplanner --file work/play/acquisition.csv
 python3 scripts/screen_demo.py work/demo-12.json   # how-to video from real screens
+python3 scripts/screen_composite.py work/comp-12.json   # real app screen onto a generated clip's green phone
+plans/DAILY.md                   # the daily run: one unique video per app per day
 python3 -m mkt log               # recent events
 ```

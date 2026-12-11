@@ -21,11 +21,15 @@ Save `work/lifestyle-<draft id>.json`: brief (objective, audience, placement 9:1
 - **Higgsfield**: the Higgsfield MCP, within `HIGGSFIELD_MAX_GENERATIONS`.
 
 ## Hard rules
-1. Never generate an app screen. Phone screens face away, are out of focus, or appear only where the editor will composite a real screenshot from `assets/<app>/` (note the timecodes in the plan).
+0. **Every video must show or mention the app (Kairul's rule).** Each plan has one 4 to 6 second first-person close-up: the phone upright, facing the camera, held still, its whole screen "a flat, evenly lit, solid bright green rectangle, corners visible". `scripts/screen_composite.py` then puts the real screen on it, keeps the app name on screen throughout and adds the end card. A video that neither shows nor names the app is rejected.
+1. Never generate an app screen. The green plate is replaced with a real screenshot from `assets/<app>/`; an app with no screenshots yet gets the plain card from `scripts/title_card.py <app>`, never a mock UI.
 2. No real people, celebrities, brand logos or readable shop signs. Children only from behind, as hands, or wide.
 3. Sense of place without stereotype: real-looking streets, transport and food, shown with respect.
 4. Every generated piece is labelled AI-generated when posted; tell the caption writer.
 5. Budget: at most 2 generations per piece plus 1 retry. Reject warped hands, garbled text, and anything that looks like a real brand.
+
+## Finish
+Download the clip (`download_url`, media.canva.com) to `work/clips/`, write `work/comp-<draft id>.json` and run `python3 scripts/screen_composite.py work/comp-<draft id>.json`. Look at 4 frames: the green must be fully covered and thumbs must sit in front of the screen.
 
 ## Register
 `python3 -m mkt assets add --draft <id> --kind video_clip --url <result url or path> --provider canva|higgsfield --meta '{"order": <n>, "seconds": <s>, "generated": true, "composite": [{"from": 3.0, "to": 5.5, "screen": "assets/tabilog/budgets.png"}]}'`
